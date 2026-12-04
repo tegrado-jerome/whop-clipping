@@ -23,9 +23,15 @@
 !/.claude/hooks/
 !/.claude/settings.json
 
-# Templates: the plan/layout JSON only, not the worked-up reference projects
+# Templates: the plan/layout JSON and the campaign skeleton, not the worked-up reference projects
 /templates/template-1/
 /templates/template-2/
+
+# MediaPipe models reframe.py loads (14 MB, Apache-2.0). Bandit is documented in docs/models.md instead.
+!/tools/
+/tools/*
+!/tools/models/
+!/tools/models/*.tflite
 
 # Tests: code and fixtures only; reference clips are downloaded on first run
 /tests/references/
