@@ -1,0 +1,275 @@
+{
+ "T1": {
+  "name": "Podcast bars",
+  "framing": "band",
+  "band": {
+   "height": 0.56,
+   "center_y": 0.0
+  },
+  "caption_y": 0.05,
+  "hook_y": -0.34,
+  "hook_stays": true,
+  "punch_scale": 1.2,
+  "style": "S1",
+  "recipe": "0-2 zoom_punch, only on the punchline or reveal. Cutaways from the creator's own video on the things he names; no emojis in captions (only at the hook's end). No shakes. At most 1 whip-pan transition at a topic change."
+ },
+ "T2": {
+  "name": "Full screen",
+  "framing": "fill",
+  "caption_y": 0.17,
+  "hook_y": -0.37,
+  "hook_stays": false,
+  "punch_scale": 1.2,
+  "style": "S2",
+  "recipe": "0-2 zoom_punch, only on the punchline or reveal. Cutaways from the creator's own video on the things he names; no emojis in captions. At most 1 shake, only on the punchline."
+ },
+ "T3": {
+  "name": "Blur frame",
+  "framing": "fit_blur",
+  "caption_y": 0.24,
+  "hook_y": -0.25,
+  "hook_stays": true,
+  "punch_scale": 1.0,
+  "style": "S4",
+  "recipe": "No shakes; the whole picture stays visible: only ONE zoom_punch (content 1.12), on the payoff moment. 3-5 emoji_popup on concrete words. At most 1 dissolve transition at a topic change."
+ },
+ "T4": {
+  "name": "Clean minimal",
+  "framing": "fill",
+  "caption_y": 0.17,
+  "hook_y": -0.37,
+  "hook_stays": false,
+  "punch_scale": 1.0,
+  "style": "S3",
+  "recipe": "Exactly one zoom_smooth over the whole edit (time = trim_start, duration_s = the edit's length, content 1.08). 2-3 emoji_popup on the most important words. No shakes, no transitions; only ONE zoom_punch (content 1.1), on the payoff moment."
+ },
+ "T5": {
+  "name": "Meme punch",
+  "framing": "fill",
+  "caption_y": 0.19,
+  "hook_y": -0.37,
+  "hook_stays": false,
+  "punch_scale": 1.3,
+  "style": "S5",
+  "recipe": "4-6 hard zoom_punch (content 1.3) on punchlines, reactions and funny words. 2-3 shake on the hardest hits. 4-6 emoji_popup. Meme sounds welcome where the meme fits."
+ },
+ "T6": {
+  "name": "Split gameplay",
+  "framing": "band",
+  "band": {
+   "height": 0.5,
+   "center_y": -0.25
+  },
+  "gameplay": "gameplay-library",
+  "caption_y": 0.0,
+  "hook_y": -0.42,
+  "hook_stays": false,
+  "punch_scale": 1.15,
+  "style": "S1",
+  "recipe": "Clip on the top half, muted gameplay on the bottom half (added by the script, never plan it). 0-2 zoom_punch, only on the punchline or reveal.15). 2-4 emoji_popup on concrete words, kept in the top half beside the face. No shakes, no transitions."
+ },
+ "T7": {
+  "name": "Split screen share",
+  "framing": "band",
+  "band": {
+   "height": 0.5,
+   "center_y": -0.25
+  },
+  "lower": "screen share",
+  "caption_y": 0.0,
+  "hook_y": -0.42,
+  "hook_stays": false,
+  "punch_scale": 1.15,
+  "style": "S1",
+  "lower_find": "shots of what the creator shows on his screen or monitor (a chart, a trade, an app, a website) that fit what he says in the clip; screen-only shots first, over-the-shoulder shots of the screen next",
+  "recipe": "Clip on the top half, the creator's screen share on the bottom half (added by the script, never plan it). 0-2 zoom_punch, only on the punchline or reveal.15). 2-4 emoji_popup on concrete words, kept in the top half beside the face. No shakes, no transitions."
+ },
+ "T8": {
+  "name": "Split two people",
+  "framing": "band",
+  "band": {
+   "height": 0.5,
+   "center_y": -0.25
+  },
+  "lower": "other person",
+  "caption_y": 0.0,
+  "hook_y": -0.42,
+  "hook_stays": false,
+  "punch_scale": 1.15,
+  "style": "S1",
+  "lower_find": "shots of the person the creator is talking to in the clip (listening, reacting, answering), best at the same moment as the clip; when both share one shot, that shot with subject_x on the other person",
+  "recipe": "Main speaker on the top half, the person he talks to on the bottom half (added by the script, never plan it). 0-2 zoom_punch, only on the punchline or reveal.15). 2-4 emoji_popup on concrete words, kept in the top half beside the face. No shakes, no transitions."
+ },
+ "T9": {
+  "name": "Promo panels",
+  "framing": "fill",
+  "captions": false,
+  "caption_y": 0.17,
+  "hook_y": 0.36,
+  "hook_stays": false,
+  "punch_scale": 1.0,
+  "style": "S1",
+  "recipe": "The footage is a sponsor's 2-panel promo (game board on top, streamer camera below) with its own burned-in captions. The whole picture must stay visible and uncropped: NO zoom_punch, NO zoom_smooth, NO shake, NO cutaway_video, NO text_popup. 0-2 emoji_popup at most, only on the streamer's biggest reaction. Sounds carry the edit: busy, word-tied, never over his words. Trim before the footage's own end card (logo / PLAY NOW screen): the campaign's own CTA video is added after the edit.",
+  "cut_pauses_over_s": null
+ },
+ "T10": {
+  "name": "Stacked call",
+  "framing": "fill",
+  "caption_y": 0.0,
+  "hook_y": -0.4,
+  "hook_stays": false,
+  "punch_scale": 1.1,
+  "style": "S1",
+  "recipe": "Input is a pre-stacked 9:16 video call: the creator's box on top, the other person's box below, a black gap in the middle where the captions sit. 0-2 zoom_punch, only on the punchline or reveal.1). 3-5 emoji_popup on concrete words, placed in the black gaps, never over a face. No shakes."
+ },
+ "T11": {
+  "name": "Streamer cam stack",
+  "framing": "fill",
+  "caption_y": 0.0,
+  "hook_y": -0.4,
+  "hook_stays": true,
+  "punch_scale": 1.1,
+  "style": "S1",
+  "recipe": "Input is a pre-stacked 9:16 streamer clip: black top bar with the hook (stays all clip), the streamer's webcam below it, the gameplay (character centred) on the bottom; captions on the seam. 0-2 zoom_punch, only on the punchline or reveal. No shakes."
+ },
+ "T12": {
+  "name": "Full screen, low captions",
+  "framing": "fill",
+  "caption_y": 0.25,
+  "hook_y": -0.37,
+  "hook_stays": false,
+  "punch_scale": 1.2,
+  "style": "S2",
+  "recipe": "0-2 zoom_punch, only on the punchline or reveal. Cutaways from the creator's own video on the things he names; no emojis in captions. At most 1 shake, only on the punchline. Captions sit low so the show's own burned-in name labels stay clear (vertical TV drama)."
+ },
+ "T13": {
+  "name": "Face top, phrase captions",
+  "framing": "band",
+  "band": {
+   "height": 0.56,
+   "center_y": -0.06
+  },
+  "caption_y": 0.31,
+  "hook_y": -0.41,
+  "hook_stays": true,
+  "punch_scale": 1.15,
+  "style": "S7",
+  "recipe": "Book-riff talking head (Alex Trent): face in the upper frame, phrase captions in the bottom bar. 1-2 zoom_punch only on the take and the payoff. Moody B-roll cut-aways (plan event cutaway_video with file) over every splice. No shakes, no emojis on captions, no flashes."
+ },
+ "T14": {
+  "name": "Face full screen, phrase captions",
+  "framing": "fill",
+  "caption_y": 0.31,
+  "hook_y": -0.4,
+  "hook_stays": true,
+  "punch_scale": 1.15,
+  "style": "S7",
+  "recipe": "Book-riff talking head full screen (Alex Trent v10): no black bars, face fills the frame, hook over the top of the video, phrase captions in the bottom third. B-roll pre-composited into the input over every quote splice; riff cuts hidden by zoom switches. No shakes, no emojis on captions, no flashes."
+ },
+ "T15": {
+  "name": "Epiphany bars",
+  "framing": "band",
+  "band": {
+   "height": 0.677,
+   "center_y": 0.0167
+  },
+  "caption_y": 0.055,
+  "hook_y": -0.3355,
+  "hook_stays": true,
+  "punch_scale": 1.08,
+  "style": "S8",
+  "cut_pauses_over_s": 0.35,
+  "sfx_vs_voice_db": -12.0,
+  "recipe": "Epiphany Clips (measured 11-28): picture band 18-86% with black bars, 2-line hook in the top bar all clip, a photo_card of the famous person at 0 s (~2.4 s, pop sound), cutaway_video b-roll (file) every 1.5-2.5 s showing exactly what the line says (whoosh on each, zoom-blur in), quick step punches on a still, 1.08 punches on the speaker on key words, a boom on the big beat; no meme sounds, no flashes, zero dead air, 11-18 s.",
+  "bars_overlay": true,
+  "broll_check": {
+   "share": [
+    0.3,
+    0.5
+   ],
+   "piece": [
+    1.2,
+    1.9
+   ],
+   "first": [
+    2.0,
+    5.0
+   ],
+   "end_speaker_s": 1.5
+  },
+  "plan_defaults": {
+   "vivid_colour": 12,
+   "sharpen": 4.0,
+   "sfx_on_peak": true,
+   "caption_on_word": true,
+   "caption_solo_s": 0.35,
+   "caption_pop_curve": [
+    0.8,
+    1.1,
+    0.167
+   ],
+   "speaker_push": 1.055,
+   "auto_look": {
+    "y": [
+     55,
+     84
+    ],
+    "sat": [
+     8,
+     18
+    ]
+   }
+  },
+  "density_per_10s": {
+   "cuts": 5.48,
+   "zooms": 2.43,
+   "sounds": 8.52
+  },
+  "fit_check": false,
+  "music": "in_app",
+  "sfx_per_10s": [
+   7,
+   11
+  ],
+  "length_s": [
+   11,
+   21
+  ]
+ },
+ "T16": {
+  "name": "Film scene, 9:16 source",
+  "framing": "band",
+  "band": {
+   "height": 0.85,
+   "center_y": 0.075,
+   "picture_y": 0.0
+  },
+  "caption_y": 0.055,
+  "hook_y": -0.415,
+  "hook_stays": true,
+  "punch_scale": 1.0,
+  "style": "S8",
+  "captions": false,
+  "cut_pauses_over_s": null,
+  "sfx_vs_voice_db": -12.0,
+  "recipe": "A film scene already cut to 9:16 (owner 2026-12-02, Blade Runner): the scene plays whole in its own picture (no upscale, no grade, light sharpen), a thin black top bar covers the picture's top for the 2-line hook + a small film label; no captions of ours (the film's burned-in subtitles), no b-roll/cards, pauses kept, hard cuts only on the film's own shots, a slow push on the close-ups, the song mixed under the film audio.",
+  "bars_overlay": true,
+  "plan_defaults": {
+   "vivid_colour": 0,
+   "vignette": 0,
+   "sharpen": 1.5,
+   "sfx_on_peak": true,
+   "speaker_push": 1.05
+  },
+  "fit_check": false,
+  "music": "in_app",
+  "sfx_per_10s": [
+   0,
+   2
+  ],
+  "length_s": [
+   10,
+   60
+  ]
+ }
+}

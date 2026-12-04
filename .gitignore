@@ -1,0 +1,49 @@
+# Workflow code only. Every top-level entry is ignored unless re-included below,
+# so per-campaign folders, footage, libraries, caches and sessions never reach git.
+
+/*
+!.gitignore
+!/*.py
+!/README.md
+!/requirements.txt
+!/accounts.example.json
+!/AGENTS.md
+!/CLAUDE.md
+!/.mcp.json
+!/docs/
+!/fonts/
+!/templates/
+!/tests/
+!/secrets/
+
+# Agent config: hooks + settings only (no usage backups, no session state)
+/.claude/*
+!/.claude/
+/.claude/hooks/*.bak*
+!/.claude/hooks/
+!/.claude/settings.json
+
+# Templates: the plan/layout JSON only, not the worked-up reference projects
+/templates/template-1/
+/templates/template-2/
+
+# Tests: code and fixtures only; reference clips are downloaded on first run
+/tests/references/
+
+# Secrets: documentation only
+/secrets/*
+!/secrets/README.md
+
+# Never, even if a rule above would let them through
+/accounts.json
+/.browser-profile/
+/.cache/
+/.tmp/
+/.scratch/
+__pycache__/
+*.bak
+*.bak-*
+*.log
+*.tmp
+progress.txt
+publish-log.jsonl

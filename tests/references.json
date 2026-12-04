@@ -1,0 +1,98 @@
+{
+  "_how": "Known answers for reference Shorts, checked by eye on their frames. Add one entry per new kind of edit style. any_of = at least one of these types must be found; must_not = none of these may be found.",
+  "kpzPqkyOTyY": {
+    "url": "https://www.youtube.com/shorts/kpzPqkyOTyY",
+    "about": "podcast clip: black-bar band, hook in the top bar, logo pop-ups, product and store cut-aways, colour flashes, zoom punches, pop/whoosh sounds",
+    "framing": "band",
+    "band_top": [
+      0.19,
+      0.27
+    ],
+    "band_bottom": [
+      0.75,
+      0.83
+    ],
+    "must_use": [
+      "cut",
+      "zoom_punch",
+      "logo_popup",
+      "sound_effect"
+    ],
+    "any_of": [
+      [
+        "flash",
+        "transition"
+      ],
+      [
+        "cutaway_image",
+        "cutaway_video"
+      ]
+    ],
+    "must_not": [
+      "speed_change"
+    ],
+    "min_events": 12,
+    "hook": {
+      "center_y": [
+        -0.4,
+        -0.28
+      ],
+      "highlight": "green"
+    },
+    "captions": {
+      "center_y": [
+        0.0,
+        0.15
+      ],
+      "highlight": "yellow",
+      "words": [
+        2,
+        4
+      ],
+      "cycle": 0
+    },
+    "min_sound_hits": 6
+  },
+  "HgRzcFeynX8": {
+    "url": "https://www.youtube.com/shorts/HgRzcFeynX8",
+    "about": "TJR car-show clip: black-bar band, one-word captions cycling white/yellow/green/cyan, two hard cuts, no pop-ups or flashes",
+    "framing": "band",
+    "band_top": [
+      0.18,
+      0.26
+    ],
+    "band_bottom": [
+      0.74,
+      0.82
+    ],
+    "must_use": [
+      "cut"
+    ],
+    "any_of": [],
+    "must_not": [
+      "flash",
+      "logo_popup",
+      "cutaway_image",
+      "text_popup",
+      "speed_change"
+    ],
+    "min_events": 2,
+    "hook": {
+      "center_y": [
+        -0.42,
+        -0.28
+      ]
+    },
+    "captions": {
+      "center_y": [
+        -0.1,
+        0.15
+      ],
+      "words": [
+        1,
+        2
+      ],
+      "cycle": 4
+    }
+  }
+}

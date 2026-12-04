@@ -1,0 +1,402 @@
+{
+  "template": "T15",
+  "style": "S8",
+  "clips": [
+    {
+      "clip_number": 1,
+      "trim_start": 3.08,
+      "trim_end": 25.72,
+      "subject_x": 0.5,
+      "cut_out": [
+        {
+          "start": 7.9,
+          "end": 8.56,
+          "why": "Greg's 'I know' (8.06-8.40) + the faint breath before it (7.92-8.0): cut from the end of 'strong' to the host's 'And' (8.55)"
+        },
+        {
+          "start": 10.84,
+          "end": 15.92,
+          "why": "host's side line + scene join (43:28 answer next)"
+        }
+      ],
+      "keep_pauses": [],
+      "no_auto_zoom": true,
+      "reframe": [
+        {
+          "start": 0,
+          "end": 6.42,
+          "subject_x": 0.69,
+          "scale": 1.15,
+          "offset_y": -0.045,
+          "sharpen": 4.0,
+          "adjust": {
+            "brightness": -3,
+            "contrast": -5
+          }
+        },
+        {
+          "start": 15.72,
+          "end": 22.45,
+          "subject_x": 0.16,
+          "scale": 1.14,
+          "sharpen": 4.0,
+          "adjust": {
+            "brightness": -4,
+            "saturation": -3,
+            "contrast": -8,
+            "fade": 4
+          }
+        },
+        {
+          "start": 22.45,
+          "end": 29.1,
+          "subject_x": 0.405,
+          "sharpen": 3.6,
+          "adjust": {
+            "saturation": -5
+          }
+        }
+      ],
+      "word_fixes": [],
+      "hook_text": "Why did Logan Paul's Prime / fall off? 🤔",
+      "hook_highlight_words": [
+        "fall",
+        "off?"
+      ],
+      "hook_highlight_words2": [
+        "Logan",
+        "Paul's",
+        "Prime"
+      ],
+      "highlight_words": [
+        "strong",
+        "taper",
+        "once",
+        "decline",
+        "fundamental"
+      ],
+      "in_app_song": "Memory Reboot (Slowed) - added in the YouTube app",
+      "events": [
+        {
+          "type": "photo_card",
+          "time": 3.1,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 2.33,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0.244,
+          "size": 0.567,
+          "color": "#ff0000",
+          "border": 0.018,
+          "pop_s": 0.067,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/card_logan.jpg",
+          "sfx_file": "sfx/videoeditingsfx/ui/pop_sound.mp3",
+          "sfx_max_s": 0.5,
+          "copies": "Epiphany: red-bordered photo card of Logan with a Prime bottle at 0 s"
+        },
+        {
+          "type": "cutaway_video",
+          "time": 5.42,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.0,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/crowd_big2.mp4",
+          "subject_x": 0.5,
+          "sfx_max_s": 0.6,
+          "copies": "b-roll: the huge launch crowd on 'seemed like they started'",
+          "fx": "concat.zoom-blur",
+          "sfx_file": "sfx/videoeditingsfx/whoosh-transitions/fast_whoosh.mp3",
+          "adjust": {
+            "saturation": 15
+          },
+          "fx_s": 0.133
+        },
+        {
+          "type": "cutaway_video",
+          "time": 6.45,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 2.184,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/wwe_pan.mp4",
+          "subject_x": 0.5,
+          "sfx_max_s": 0.6,
+          "copies": "b-roll: Randy Orton RKOs the Prime mascot at WrestleMania, the hit on 'strong'",
+          "shake": [
+            0.9
+          ],
+          "sfx_file": "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_1.mp3",
+          "adjust": {
+            "brightness": 3,
+            "saturation": -20,
+            "temperature": 8500
+          }
+        },
+        {
+          "type": "cutaway_video",
+          "time": 9.19,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.84,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/warehouse_wall2.mp4",
+          "subject_x": 0.5,
+          "sfx_max_s": 0.6,
+          "copies": "b-roll: a warehouse wall of unsold Prime pallets on 'demand started to taper off' (J-cut back to Greg)",
+          "punches": [
+            1.0
+          ],
+          "punch_scale": 1.08,
+          "sfx_file": "sfx/videoeditingsfx/whoosh-transitions/swish_2.mp3",
+          "sfx_out": "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_2.mp3"
+        },
+        {
+          "type": "news_card",
+          "time": 9.19,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.833,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": -0.17,
+          "size": 0.74,
+          "outlet": "City A.M. · 23 Jun 2025",
+          "headline": "Prime: Logan Paul and KSI's energy drink runs out of juice",
+          "copies": "real headline (City A.M., 23 June 2025)"
+        },
+        {
+          "type": "name_tag",
+          "time": 16.07,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 2.13,
+          "content": "",
+          "source_time": -1,
+          "screen_x": -0.17,
+          "screen_y": 0.205,
+          "size": 0.6,
+          "name": "Greg LaVecchia",
+          "role": "Bloom founder",
+          "width_px": 700,
+          "copies": "who is talking, his first appearance"
+        },
+        {
+          "type": "cutaway_video",
+          "time": 18.19,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.4,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/speed3.mp4",
+          "subject_x": 0.5,
+          "sfx_max_s": 0.5,
+          "copies": "b-roll on 'where somebody bought your product': a buyer (IShowSpeed) holding up a Prime bottle; back to Greg on 'once'",
+          "fx": "concat.zoom-blur",
+          "sfx_file": "sfx/videoeditingsfx/whoosh-transitions/swish_1.mp3",
+          "fx_s": 0.133
+        },
+        {
+          "type": "cutaway_video",
+          "time": 20.99,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.5,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "file": "<edits dir>/benchmarks/broll/prime/pieces/stand_empty.jpg",
+          "punches": [
+            0.55
+          ],
+          "punch_scale": 1.08,
+          "subject_x": 0.5,
+          "sfx_file": "sfx/videoeditingsfx/whoosh-transitions/fast_whoosh.mp3",
+          "sfx_max_s": 0.5,
+          "sfx_out": "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_1.mp3",
+          "copies": "b-roll: an empty Prime stand on 'massive decline' (J-cut back to Greg)",
+          "adjust": {
+            "saturation": 5
+          }
+        },
+        {
+          "type": "counter",
+          "time": 20.99,
+          "sync_word": "",
+          "position": "on",
+          "duration_s": 1.5,
+          "content": "",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": -0.17,
+          "size": 0.6,
+          "from": 112.2,
+          "to": 32.8,
+          "prefix": "£",
+          "suffix": "m",
+          "decimals": 1,
+          "count_s": 0.55,
+          "steps": 12,
+          "label": "Prime UK sales, 2023 → 2024",
+          "source": "Source: City A.M.",
+          "width_px": 760,
+          "copies": "the real figure from the same article"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 24.01,
+          "sync_word": "issue",
+          "position": "on",
+          "duration_s": 0.54,
+          "content": "1.15",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "punch-in +15% on 'issue', out on 'the product'"
+        }
+      ],
+      "music_file": null,
+      "music_volume": 0.1,
+      "sfx": [
+        {
+          "time": 5.435,
+          "file": "sfx/meme/stadium-goal-cheer.mp3",
+          "sync_word": "",
+          "position": "on",
+          "max_s": 1.0,
+          "loudness": "soft",
+          "why": "the launch crowd on screen roars for the whole crowd shot (his edit has crowd cheer here too); it also covers Greg's faint off-mic 'I know' under 'seemed like they', which overlaps the host's words and can't be cut",
+          "on_peak": false,
+          "from_s": 1.3,
+          "layer": true
+        },
+        {
+          "time": 7.35,
+          "file": "sfx/videoeditingsfx/impacts/impact_hit_2.mp3",
+          "sync_word": "",
+          "position": "on",
+          "max_s": 0.6,
+          "loudness": "medium",
+          "why": "the RKO lands on the Prime mascot on screen (the hit frame): a body hit",
+          "gain_db": -3.0
+        },
+        {
+          "time": 10.19,
+          "file": "sfx/videoeditingsfx/impacts/deep_hit_3.mp3",
+          "sync_word": "taper",
+          "position": "on",
+          "max_s": 0.5,
+          "loudness": "soft",
+          "why": "the punch into the unsold stock on 'taper'"
+        },
+        {
+          "time": 10.69,
+          "file": "sfx/videoeditingsfx/cinematic/cinematic_boom.mp3",
+          "sync_word": "off.",
+          "position": "on",
+          "max_s": 1.0,
+          "loudness": "medium",
+          "why": "'taper off': the fall of the hype lands, a low boom like his"
+        },
+        {
+          "time": 21.55,
+          "file": "sfx/videoeditingsfx/impacts/impact_subdrop.mp3",
+          "sync_word": "decline,",
+          "position": "on",
+          "max_s": 1.0,
+          "loudness": "medium",
+          "why": "'massive decline' over the empty Prime stand: a sinking sub drop"
+        },
+        {
+          "time": 24.01,
+          "file": "sfx/videoeditingsfx/cinematic/cinematic_heavy_hit.mp3",
+          "sync_word": "issue",
+          "position": "on",
+          "max_s": 1.0,
+          "loudness": "medium",
+          "why": "the payoff 'fundamental issue with the product': a heavy hit on the answer"
+        },
+        {
+          "time": 19.59,
+          "file": "sfx/videoeditingsfx/impacts/deep_hit_2.mp3",
+          "sync_word": "once,",
+          "position": "on",
+          "max_s": 0.5,
+          "loudness": "medium",
+          "why": "the cut back to Greg lands on 'once' (bought it ONCE): a short deep hit on the cut"
+        }
+      ],
+      "preview_song": {
+        "file": "<edits dir>/benchmarks/broll/song-memory-reboot/BX7exLYSEy8.m4a",
+        "start_s": 158.0,
+        "vs_voice_db": -9.7,
+        "loop": true,
+        "duck": false,
+        "hush": {
+          "at": 12.834,
+          "len": 0.5,
+          "db": -10
+        },
+        "vs_voice_lufs": -9.5,
+        "why_level": "his stems: music -24.7 LUFS vs speech -14.9 = -9.8 LU; our edit mix also holds the sfx (~+0.3), so -9.5 vs the whole edit; steady, no ducking (the in-app sound plays at one level)"
+      },
+      "title": "Why did Logan Paul's Prime fall off? 🤔",
+      "caption": "Why did Logan Paul's Prime fall off? 🤔 #prime #loganpaul #business",
+      "skipped_for_rules": [
+        "white flashes (owner: no flashing) -> zoom-blur in/out",
+        "music not mixed: Memory Reboot (Slowed) is added in the app"
+      ],
+      "flash_forward": null,
+      "context_tag": "",
+      "word_doubts": [],
+      "no_music": true,
+      "hook_size": 0.0272,
+      "sharpen": 4.0,
+      "vivid_colour": 12,
+      "caption_size": 0.0405,
+      "sfx_on_peak": true,
+      "caption_solo_s": 0.35,
+      "word_replace": [
+        {
+          "start": 6.25,
+          "end": 7.6,
+          "why": "aligner put 'so' 0.12 s early and 'strong' 0.16 s late: hand-timed on the s-sounds (4-8 kHz)",
+          "words": [
+            {
+              "w": "started",
+              "s": 6.21,
+              "e": 6.5
+            },
+            {
+              "w": "so",
+              "s": 6.54,
+              "e": 7.22
+            },
+            {
+              "w": "strong.",
+              "s": 7.26,
+              "e": 7.84
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
