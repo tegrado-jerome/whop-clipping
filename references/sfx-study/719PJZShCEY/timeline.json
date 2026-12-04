@@ -1,0 +1,1000 @@
+{
+ "measured": {
+  "length_s": 27.5,
+  "band": {
+   "top": 0.219,
+   "bottom": 0.781
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "cut",
+    "t": 0.3,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 0.9,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "flash",
+    "t": 3.4,
+    "what": "red flash/tint"
+   },
+   {
+    "type": "cut",
+    "t": 10.1,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 10.6,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "popup",
+    "t": 12.8,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 15.2,
+    "what": "punch out x0.70"
+   },
+   {
+    "type": "flash",
+    "t": 16.8,
+    "what": "white flash/tint"
+   },
+   {
+    "type": "popup",
+    "t": 17.7,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 21.5,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 24.1,
+    "what": "same scene, new framing (punch-in/out or jump cut)"
+   },
+   {
+    "type": "popup",
+    "t": 26.3,
+    "what": "something appears/changes middle-left"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.45,
+    "strength": 6.3,
+    "in_word": false,
+    "vs_voice_db": -25.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 0.74,
+    "strength": 33.9,
+    "in_word": false,
+    "vs_voice_db": -16.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.64,
+    "strength": 4.0,
+    "in_word": false,
+    "vs_voice_db": -18.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.08,
+    "strength": 9.2,
+    "in_word": false,
+    "vs_voice_db": -7.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.34,
+    "strength": 39.1,
+    "in_word": false,
+    "vs_voice_db": -0.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.39,
+    "strength": 9.6,
+    "in_word": false,
+    "vs_voice_db": -8.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.1,
+    "strength": 8.1,
+    "in_word": false,
+    "vs_voice_db": 0.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.4,
+    "strength": 7.7,
+    "in_word": false,
+    "vs_voice_db": 0.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.95,
+    "strength": 33.5,
+    "in_word": false,
+    "vs_voice_db": -7.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.2,
+    "strength": 11.4,
+    "in_word": false,
+    "vs_voice_db": -14.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.7,
+    "strength": 5.3,
+    "in_word": false,
+    "vs_voice_db": -15.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 11.05,
+    "strength": 3.1,
+    "in_word": false,
+    "vs_voice_db": -19.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 11.75,
+    "strength": 6.0,
+    "in_word": false,
+    "vs_voice_db": -20.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.95,
+    "strength": 6.1,
+    "in_word": false,
+    "vs_voice_db": -19.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.25,
+    "strength": 6.8,
+    "in_word": false,
+    "vs_voice_db": -10.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.55,
+    "strength": 6.9,
+    "in_word": false,
+    "vs_voice_db": -7.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 15.09,
+    "strength": 8.0,
+    "in_word": false,
+    "vs_voice_db": -11.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 15.69,
+    "strength": 22.9,
+    "in_word": false,
+    "vs_voice_db": -4.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.14,
+    "strength": 3.8,
+    "in_word": false,
+    "vs_voice_db": -16.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.4,
+    "strength": 13.3,
+    "in_word": false,
+    "vs_voice_db": -17.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.68,
+    "strength": 7.6,
+    "in_word": false,
+    "vs_voice_db": -3.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.78,
+    "strength": 22.6,
+    "in_word": false,
+    "vs_voice_db": -9.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 22.67,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -15.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 23.7,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -10.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 24.09,
+    "strength": 13.5,
+    "in_word": false,
+    "vs_voice_db": -19.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 24.45,
+    "strength": 3.4,
+    "in_word": false,
+    "vs_voice_db": -20.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 26.89,
+    "strength": 8.2,
+    "in_word": false,
+    "vs_voice_db": 2.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 27.15,
+    "strength": 7.1,
+    "in_word": false,
+    "vs_voice_db": 4.5
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -11.2,
+   "music_vs_voice_db": -9.0,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.311,
+    "size": 0.0463,
+    "color": "#fbfbf8",
+    "highlight_color": "#f8ee73",
+    "uppercase": false,
+    "lines": 1,
+    "top": -0.311,
+    "bottom": -0.311,
+    "text": "Our Solar System Is Moving"
+   },
+   "captions": {
+    "center_y": -0.044,
+    "size": 0.0642,
+    "color": "#e87b6e",
+    "highlight_color": "#53ff17",
+    "uppercase": false,
+    "words_per_caption": 4,
+    "changes_per_s": 1.78,
+    "cycle": [
+     "#eae4e1",
+     "#e87b6e",
+     "#d39d4f"
+    ]
+   }
+  },
+  "per_10s": {
+   "cut": 0.7,
+   "zoom_punch": 0.7,
+   "flash": 0.7,
+   "popup": 2.2,
+   "sound_hit": 10.2
+  }
+ },
+ "words": [
+  {
+   "w": "Most",
+   "s": 0.14,
+   "e": 0.32
+  },
+  {
+   "w": "people",
+   "s": 0.34,
+   "e": 0.54
+  },
+  {
+   "w": "think",
+   "s": 0.56,
+   "e": 0.74
+  },
+  {
+   "w": "our",
+   "s": 0.82,
+   "e": 0.9
+  },
+  {
+   "w": "solar",
+   "s": 0.9,
+   "e": 1.1
+  },
+  {
+   "w": "system",
+   "s": 1.16,
+   "e": 1.34
+  },
+  {
+   "w": "looks",
+   "s": 1.36,
+   "e": 1.54
+  },
+  {
+   "w": "like",
+   "s": 1.54,
+   "e": 1.7
+  },
+  {
+   "w": "but",
+   "s": 1.72,
+   "e": 1.8
+  },
+  {
+   "w": "this",
+   "s": 1.82,
+   "e": 1.96
+  },
+  {
+   "w": "is",
+   "s": 2.02,
+   "e": 2.1
+  },
+  {
+   "w": "what",
+   "s": 2.12,
+   "e": 2.22
+  },
+  {
+   "w": "it",
+   "s": 2.28,
+   "e": 2.36
+  },
+  {
+   "w": "actually",
+   "s": 2.46,
+   "e": 2.74
+  },
+  {
+   "w": "is",
+   "s": 2.78,
+   "e": 2.86
+  },
+  {
+   "w": "doing",
+   "s": 2.88,
+   "e": 3.14
+  },
+  {
+   "w": "The",
+   "s": 3.42,
+   "e": 3.54
+  },
+  {
+   "w": "Sun's",
+   "s": 3.62,
+   "e": 3.92
+  },
+  {
+   "w": "hurling",
+   "s": 4.04,
+   "e": 4.48
+  },
+  {
+   "w": "through",
+   "s": 4.48,
+   "e": 4.74
+  },
+  {
+   "w": "space",
+   "s": 4.76,
+   "e": 5.1
+  },
+  {
+   "w": "and",
+   "s": 5.56,
+   "e": 5.64
+  },
+  {
+   "w": "all",
+   "s": 5.68,
+   "e": 5.78
+  },
+  {
+   "w": "the",
+   "s": 5.82,
+   "e": 5.92
+  },
+  {
+   "w": "planets",
+   "s": 5.94,
+   "e": 6.3
+  },
+  {
+   "w": "are",
+   "s": 6.34,
+   "e": 6.46
+  },
+  {
+   "w": "spinning",
+   "s": 6.54,
+   "e": 6.88
+  },
+  {
+   "w": "around",
+   "s": 6.96,
+   "e": 7.24
+  },
+  {
+   "w": "it",
+   "s": 7.3,
+   "e": 7.38
+  },
+  {
+   "w": "as",
+   "s": 7.42,
+   "e": 7.48
+  },
+  {
+   "w": "it",
+   "s": 7.56,
+   "e": 7.62
+  },
+  {
+   "w": "hurls",
+   "s": 7.64,
+   "e": 7.88
+  },
+  {
+   "w": "through",
+   "s": 7.9,
+   "e": 8.06
+  },
+  {
+   "w": "space",
+   "s": 8.08,
+   "e": 8.24
+  },
+  {
+   "w": "Oh,",
+   "s": 8.58,
+   "e": 8.66
+  },
+  {
+   "w": "isn't",
+   "s": 8.84,
+   "e": 9.02
+  },
+  {
+   "w": "that",
+   "s": 9.04,
+   "e": 9.18
+  },
+  {
+   "w": "crazy",
+   "s": 9.26,
+   "e": 10.02
+  },
+  {
+   "w": "stop",
+   "s": 10.2,
+   "e": 10.36
+  },
+  {
+   "w": "this",
+   "s": 10.46,
+   "e": 10.63
+  },
+  {
+   "w": "how",
+   "s": 10.97,
+   "e": 11.11
+  },
+  {
+   "w": "far",
+   "s": 11.29,
+   "e": 11.57
+  },
+  {
+   "w": "has",
+   "s": 11.75,
+   "e": 11.89
+  },
+  {
+   "w": "the",
+   "s": 11.93,
+   "e": 12.07
+  },
+  {
+   "w": "solar",
+   "s": 12.15,
+   "e": 12.43
+  },
+  {
+   "w": "system",
+   "s": 12.49,
+   "e": 12.79
+  },
+  {
+   "w": "moved",
+   "s": 12.89,
+   "e": 13.17
+  },
+  {
+   "w": "through",
+   "s": 13.19,
+   "e": 13.39
+  },
+  {
+   "w": "the",
+   "s": 13.41,
+   "e": 13.55
+  },
+  {
+   "w": "universe",
+   "s": 13.59,
+   "e": 13.95
+  },
+  {
+   "w": "since",
+   "s": 13.99,
+   "e": 14.17
+  },
+  {
+   "w": "1980?",
+   "s": 14.16,
+   "e": 14.84
+  },
+  {
+   "w": "Let's",
+   "s": 14.19,
+   "e": 15.23
+  },
+  {
+   "w": "ask",
+   "s": 15.35,
+   "e": 15.45
+  },
+  {
+   "w": "perplexity",
+   "s": 15.55,
+   "e": 16.07
+  },
+  {
+   "w": "that",
+   "s": 16.15,
+   "e": 16.41
+  },
+  {
+   "w": "two",
+   "s": 16.87,
+   "e": 16.99
+  },
+  {
+   "w": "to",
+   "s": 17.07,
+   "e": 17.11
+  },
+  {
+   "w": "three",
+   "s": 17.19,
+   "e": 17.47
+  },
+  {
+   "w": "light",
+   "s": 17.73,
+   "e": 17.93
+  },
+  {
+   "w": "years",
+   "s": 18.01,
+   "e": 18.33
+  },
+  {
+   "w": "through",
+   "s": 18.37,
+   "e": 18.61
+  },
+  {
+   "w": "space.",
+   "s": 18.63,
+   "e": 18.95
+  },
+  {
+   "w": "Okay,",
+   "s": 19.15,
+   "e": 19.35
+  },
+  {
+   "w": "how",
+   "s": 19.59,
+   "e": 19.73
+  },
+  {
+   "w": "many",
+   "s": 19.81,
+   "e": 19.99
+  },
+  {
+   "w": "miles",
+   "s": 20.09,
+   "e": 20.49
+  },
+  {
+   "w": "is",
+   "s": 20.59,
+   "e": 20.71
+  },
+  {
+   "w": "a",
+   "s": 20.75,
+   "e": 20.77
+  },
+  {
+   "w": "light",
+   "s": 20.85,
+   "e": 21.05
+  },
+  {
+   "w": "year",
+   "s": 21.09,
+   "e": 21.25
+  },
+  {
+   "w": "light",
+   "s": 21.67,
+   "e": 21.85
+  },
+  {
+   "w": "year",
+   "s": 21.87,
+   "e": 21.97
+  },
+  {
+   "w": "is",
+   "s": 22.03,
+   "e": 22.13
+  },
+  {
+   "w": "5:88",
+   "s": 22.1,
+   "e": 23.06
+  },
+  {
+   "w": "trillion",
+   "s": 23.27,
+   "e": 23.61
+  },
+  {
+   "w": "miles.",
+   "s": 23.69,
+   "e": 24.01
+  },
+  {
+   "w": "We're",
+   "s": 24.13,
+   "e": 24.33
+  },
+  {
+   "w": "in",
+   "s": 24.35,
+   "e": 24.45
+  },
+  {
+   "w": "a",
+   "s": 24.47,
+   "e": 24.53
+  },
+  {
+   "w": "different",
+   "s": 24.59,
+   "e": 24.93
+  },
+  {
+   "w": "place",
+   "s": 24.97,
+   "e": 25.23
+  },
+  {
+   "w": "in",
+   "s": 25.31,
+   "e": 25.35
+  },
+  {
+   "w": "the",
+   "s": 25.41,
+   "e": 25.47
+  },
+  {
+   "w": "fucking",
+   "s": 25.79,
+   "e": 26.15
+  },
+  {
+   "w": "universe",
+   "s": 26.35,
+   "e": 26.83
+  }
+ ],
+ "facts": "length 27.5 s\npicture is a band from 22% to 78% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 2 at 0.3, 10.1 s\nzoom_punch: 2 at 15.2, 24.1 s\nflash: 2 at 3.4 (red flash/tint), 16.8 (white flash/tint) s\npopup: 6 at 0.9, 10.6, 12.8, 17.7, 21.5, 26.3 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.45(x6.3,-26dB), 0.74(x33.9,-16dB), 1.64(x4.0,-18dB), 3.08(x9.2,-8dB), 3.34(x39.1,-1dB), 5.39(x9.6,-8dB), 8.10(x8.1,+1dB), 8.40(x7.7,+0dB), 9.95(x33.5,-8dB), 10.20(x11.4,-14dB), 10.70(x5.3,-16dB), 11.05(x3.1,-20dB), 11.75(x6.0,-20dB), 13.95(x6.1,-19dB), 14.25(x6.8,-10dB), 14.55(x6.9,-7dB), 15.09(x8.0,-12dB), 15.69(x22.9,-4dB), 16.14(x3.8,-16dB), 16.40(x13.3,-17dB), 16.68(x7.6,-4dB), 17.78(x22.6,-9dB), 22.67(x3.2,-16dB), 23.70(x3.2,-11dB), 24.09(x13.5,-19dB), 24.45(x3.4,-21dB), 26.89(x8.2,+3dB), 27.15(x7.1,+4dB)\nsound effects sit -11.2 dB against the voice; music -9.0 dB against the voice\nhook (OCR): centre -0.311 of the frame from the middle, font size 0.046 of the frame height, colour #fbfbf8, key words #f8ee73, normal case, 1 line(s), reads 'Our Solar System Is Moving'\ncaptions (OCR): centre -0.044 of the frame from the middle, font size 0.064 of the frame height, colour #e87b6e, key words #53ff17, normal case, 4 words at a time, changes 1.78x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 2,
+   "how": "Hard cuts between speaker profile shot and head-on camera angle."
+  },
+  "zoom_punch": {
+   "used": true,
+   "count": 2,
+   "how": "Instant punch-in zoom tighter onto the speaker's face for emphasis."
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": true,
+   "count": 2,
+   "how": "Saturated red chromatic flash across full frame or subtle white flash burst in corner."
+  },
+  "cutaway_image": {
+   "used": true,
+   "count": 3,
+   "how": "Picture-in-picture AI search result and calculation cards displayed in the lower-right quadrant."
+  },
+  "cutaway_video": {
+   "used": true,
+   "count": 2,
+   "how": "Picture-in-picture 3D simulation or CGI animation placed in the lower-right quadrant."
+  },
+  "logo_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "emoji_popup": {
+   "used": true,
+   "count": 1,
+   "how": "Red arrow graphic pop-up pointing directly to the on-screen text inset."
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": true,
+   "count": 1,
+   "how": "Full-frame glitch distortion transition paired with chromatic flashing."
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 6,
+   "how": "Glitch distortion whooshes, sub-bass drops/thuds, UI pops, and digital marker swipe sounds."
+  }
+ },
+ "layout": "16:9 widescreen landscape video framed as a centered horizontal band between 22% and 78% frame height, bounded by solid black letterboxing above and below. A static hook header stays pinned in the upper black space, while animated captions overlay the speaker's lower chest.",
+ "hook": "Top center black bar: 'Our Solar System Is Moving 😱' in bold white sans-serif with yellow accents, 1 line, persistent throughout the video.",
+ "captions": "1-3 spoken words displayed at a time centered below the middle of the screen. High-contrast bold sans-serif lettering in white, cyan, and neon green with a heavy dark drop stroke, punching slightly in scale on every new phrase.",
+ "music": "Deep atmospheric sci-fi synth drone with an ambient cosmic pulse under the speech to evoke a sense of scale and wonder.",
+ "events": [
+  {
+   "start": 0.3,
+   "end": 0.3,
+   "type": "cut",
+   "trigger_word": "people",
+   "what": "Hard cut to speaker profile shot (measured: new shot)",
+   "position": "main video frame",
+   "why": "Establishes the speaker talking directly into the podcast microphone."
+  },
+  {
+   "start": 0.3,
+   "end": 3.6999999999999997,
+   "type": "cutaway_video",
+   "trigger_word": "Most",
+   "what": "Picture-in-picture 3D simulation showing planetary orbital disc (checked: Picture-in-picture 3D simulation of planets and the solar system disc in the lower-right quadrant)",
+   "position": "lower-right quadrant",
+   "why": "Establishes the conventional textbook perception of how the solar system looks."
+  },
+  {
+   "start": 3.08,
+   "end": 3.58,
+   "type": "sound_effect",
+   "trigger_word": "The",
+   "what": "Digital glitch distortion whoosh paired with a heavy sub-bass impact hit",
+   "position": "",
+   "why": "Accompanies the red glitch flash transition into the dynamic 3D solar system simulation."
+  },
+  {
+   "start": 3.4,
+   "end": 3.6,
+   "type": "flash",
+   "trigger_word": "The",
+   "what": "Saturated red chromatic glitch flash transition (measured: red flash/tint)",
+   "position": "full frame",
+   "why": "Signals a dramatic shift from misconception to the shocking scientific truth."
+  },
+  {
+   "start": 3.4,
+   "end": 3.6,
+   "type": "transition",
+   "trigger_word": "The",
+   "what": "Glitch distortion transition (measured: red flash/tint)",
+   "position": "full frame",
+   "why": "Visually breaks reality to introduce the helical vortex model."
+  },
+  {
+   "start": 3.4,
+   "end": 10.1,
+   "type": "cutaway_video",
+   "trigger_word": "Sun's",
+   "what": "Animated CGI rendering showing the Sun rocketing forward trailing orbiting planets in helical spirals (checked: Picture-in-picture video showing the Sun moving through space with orbiting planets and spiral path lines in the lower-right quadrant)",
+   "position": "lower-right quadrant",
+   "why": "Directly demonstrates the real helical motion of the solar system as the speaker describes it."
+  },
+  {
+   "start": 9.95,
+   "end": 10.35,
+   "type": "sound_effect",
+   "trigger_word": "stop",
+   "what": "Deep low-end cinematic thud impact",
+   "position": "",
+   "why": "Emphasizes the hard cut to the centered front-angle shot as Joe Rogan pivots to asking an AI query."
+  },
+  {
+   "start": 10.1,
+   "end": 10.1,
+   "type": "cut",
+   "trigger_word": "stop",
+   "what": "Hard cut to alternate camera angle showing Joe Rogan head-on (measured: new shot)",
+   "position": "main video frame",
+   "why": "Refreshes visual pacing as the speaker transitions from explanation to asking a live question."
+  },
+  {
+   "start": 15.09,
+   "end": 15.49,
+   "type": "sound_effect",
+   "trigger_word": "ask",
+   "what": "Quick whoosh snap sound",
+   "position": "",
+   "why": "Syncs with the sudden punch-in zoom onto Joe's face."
+  },
+  {
+   "start": 15.2,
+   "end": 15.2,
+   "type": "zoom_punch",
+   "trigger_word": "ask",
+   "what": "Instant punch-in zoom closer onto the speaker's face (measured: punch out x0.70)",
+   "position": "main video frame",
+   "why": "Emphasizes the transition to querying AI for the exact astronomical distance."
+  },
+  {
+   "start": 16.4,
+   "end": 16.9,
+   "type": "sound_effect",
+   "trigger_word": "that",
+   "what": "Clean digital UI pop sound effect",
+   "position": "",
+   "why": "Highlights the sudden appearance and flash of the Perplexity AI search card graphic."
+  },
+  {
+   "start": 16.8,
+   "end": 17.0,
+   "type": "flash",
+   "trigger_word": "two",
+   "what": "Subtle white flash burst (measured: white flash/tint)",
+   "position": "lower-right quadrant",
+   "why": "Draws the viewer's eye to the newly appearing data card."
+  },
+  {
+   "start": 17.7,
+   "end": 21.7,
+   "type": "cutaway_image",
+   "trigger_word": "two",
+   "what": "Perplexity AI search result graphic card stating '2 to 3 light years through space' (checked: Perplexity AI search text card displayed in the lower-right quadrant)",
+   "position": "lower-right quadrant",
+   "why": "Provides empirical proof and visual reference for the calculation."
+  },
+  {
+   "start": 17.7,
+   "end": 18.0,
+   "type": "emoji_popup",
+   "trigger_word": "",
+   "what": "red arrow graphic appears pointing at the text inset",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 17.78,
+   "end": 18.18,
+   "type": "sound_effect",
+   "trigger_word": "light",
+   "what": "Subtle digital marker swipe sound",
+   "position": "",
+   "why": "Accentuates the green highlight graphic snapping across the text line."
+  },
+  {
+   "start": 21.5,
+   "end": 24.8,
+   "type": "cutaway_image",
+   "trigger_word": "miles",
+   "what": "Perplexity follow-up calculation graphic card showing '5.88 trillion miles' (checked: Perplexity interface screen showing calculation text about light years and trillion miles in the lower-right quadrant)",
+   "position": "lower-right quadrant",
+   "why": "Converts abstract light years into an unfathomable distance in miles for maximum impact."
+  },
+  {
+   "start": 21.5,
+   "end": 21.8,
+   "type": "cutaway_image",
+   "trigger_word": "",
+   "what": "picture-in-picture image changes to a new text search result",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 24.09,
+   "end": 24.490000000000002,
+   "type": "sound_effect",
+   "trigger_word": "We're",
+   "what": "Punchy low-frequency sub drop thud",
+   "position": "",
+   "why": "Amplifies the dramatic punch-in zoom on Joe's realization."
+  },
+  {
+   "start": 24.1,
+   "end": 24.1,
+   "type": "zoom_punch",
+   "trigger_word": "We're",
+   "what": "Sudden punch-in zoom tight on speaker's face (measured: same scene, new framing (punch-in/out or jump cut))",
+   "position": "main video frame",
+   "why": "Accentuates the speaker's existential shock and realization at the scale of the universe."
+  }
+ ],
+ "recipe": [
+  "WHEN introducing or discussing a visual concept -> DO display picture-in-picture cutaway_video in the lower-right quadrant",
+  "WHEN shifting to a dynamic motion or major scene reveal -> DO apply glitch distortion transition with a red flash overlay (+ SOUND digital glitch distortion whoosh paired with heavy sub-bass impact hit)",
+  "WHEN switching perspective or ending an explanation -> DO hard cut to an alternate camera angle (+ SOUND deep low-end cinematic thud impact)",
+  "WHEN asking a question or emphasizing a phrase -> DO apply an instant zoom_punch onto the speaker's face (+ SOUND quick whoosh snap sound)",
+  "WHEN introducing factual evidence or search results -> DO display a picture-in-picture cutaway_image card preceded by a flash with an emoji_popup arrow indicator (+ SOUND clean digital UI pop sound effect and marker swipe)",
+  "WHEN delivering a profound realization or summary point -> DO apply a sudden zoom_punch tight on the speaker's face (+ SOUND punchy low-frequency sub drop thud)"
+ ],
+ "check": {
+  "added_from_measured": 2,
+  "dropped_not_on_frames": [],
+  "dropped_sounds_not_heard": []
+ }
+}

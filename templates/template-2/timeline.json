@@ -1,0 +1,1184 @@
+{
+ "measured": {
+  "length_s": 23.0,
+  "band": {
+   "top": 0.219,
+   "bottom": 0.789
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "cut",
+    "t": 0.1,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 1.8,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 2.4,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 3.1,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "cut",
+    "t": 4.1,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 6.4,
+    "what": "new shot"
+   },
+   {
+    "type": "flash",
+    "t": 7.7,
+    "what": "white flash/tint"
+   },
+   {
+    "type": "popup",
+    "t": 8.4,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "cut",
+    "t": 9.3,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 9.8,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "cut",
+    "t": 11.7,
+    "what": "new shot"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 12.2,
+    "what": "same scene, new framing (punch-in/out or jump cut)"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 13.2,
+    "what": "punch out x0.56"
+   },
+   {
+    "type": "cut",
+    "t": 17.0,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 17.9,
+    "what": "something appears/changes top-right"
+   },
+   {
+    "type": "popup",
+    "t": 18.8,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "cut",
+    "t": 19.6,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 20.4,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "cut",
+    "t": 21.5,
+    "what": "new shot"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.81,
+    "strength": 2.9,
+    "in_word": false,
+    "vs_voice_db": -15.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.79,
+    "strength": 7.2,
+    "in_word": false,
+    "vs_voice_db": -40.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 2.4,
+    "strength": 19.0,
+    "in_word": false,
+    "vs_voice_db": -20.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 2.9,
+    "strength": 3.5,
+    "in_word": false,
+    "vs_voice_db": -50.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.58,
+    "strength": 5.6,
+    "in_word": false,
+    "vs_voice_db": -39.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.91,
+    "strength": 13.0,
+    "in_word": false,
+    "vs_voice_db": -36.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 4.54,
+    "strength": 12.3,
+    "in_word": false,
+    "vs_voice_db": -42.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 4.88,
+    "strength": 50.3,
+    "in_word": false,
+    "vs_voice_db": -44.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.83,
+    "strength": 12.3,
+    "in_word": false,
+    "vs_voice_db": -13.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.34,
+    "strength": 19.4,
+    "in_word": false,
+    "vs_voice_db": -0.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.74,
+    "strength": 22.4,
+    "in_word": false,
+    "vs_voice_db": -21.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.07,
+    "strength": 21.2,
+    "in_word": false,
+    "vs_voice_db": -21.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.02,
+    "strength": 18.9,
+    "in_word": false,
+    "vs_voice_db": -31.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.37,
+    "strength": 11.3,
+    "in_word": false,
+    "vs_voice_db": -43.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.43,
+    "strength": 9.7,
+    "in_word": false,
+    "vs_voice_db": -42.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.76,
+    "strength": 17.9,
+    "in_word": false,
+    "vs_voice_db": -37.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 11.26,
+    "strength": 18.3,
+    "in_word": false,
+    "vs_voice_db": -47.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.19,
+    "strength": 12.7,
+    "in_word": false,
+    "vs_voice_db": -20.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.5,
+    "strength": 6.3,
+    "in_word": false,
+    "vs_voice_db": -31.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.85,
+    "strength": 5.8,
+    "in_word": false,
+    "vs_voice_db": -37.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.24,
+    "strength": 8.6,
+    "in_word": false,
+    "vs_voice_db": -9.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.08,
+    "strength": 37.2,
+    "in_word": false,
+    "vs_voice_db": -16.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.45,
+    "strength": 6.1,
+    "in_word": false,
+    "vs_voice_db": -33.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.9,
+    "strength": 4.5,
+    "in_word": false,
+    "vs_voice_db": -49.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.2,
+    "strength": 3.9,
+    "in_word": false,
+    "vs_voice_db": -57.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.85,
+    "strength": 3.8,
+    "in_word": false,
+    "vs_voice_db": -44.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.91,
+    "strength": 54.3,
+    "in_word": false,
+    "vs_voice_db": -22.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 20.23,
+    "strength": 17.7,
+    "in_word": false,
+    "vs_voice_db": -47.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.42,
+    "strength": 15.5,
+    "in_word": false,
+    "vs_voice_db": -49.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.78,
+    "strength": 52.6,
+    "in_word": false,
+    "vs_voice_db": -39.0
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -37.5,
+   "music_vs_voice_db": -18.2,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.322,
+    "size": 0.0348,
+    "color": "#fafafa",
+    "highlight_color": "#dc070f",
+    "uppercase": false,
+    "lines": 1,
+    "top": -0.322,
+    "bottom": -0.322,
+    "text": "He only wear clothes once"
+   },
+   "captions": {
+    "center_y": 0.187,
+    "size": 0.029,
+    "color": "#fcfcfe",
+    "highlight_color": "#22ff14",
+    "uppercase": true,
+    "words_per_caption": 3,
+    "changes_per_s": 1.7,
+    "cycle": []
+   }
+  },
+  "per_10s": {
+   "cut": 4.3,
+   "zoom_punch": 0.9,
+   "flash": 0.4,
+   "popup": 2.6,
+   "sound_hit": 13.0
+  }
+ },
+ "words": [
+  {
+   "w": "So",
+   "s": 0.0,
+   "e": 0.12
+  },
+  {
+   "w": "you",
+   "s": 0.12,
+   "e": 0.24
+  },
+  {
+   "w": "only",
+   "s": 0.24,
+   "e": 0.44
+  },
+  {
+   "w": "wear",
+   "s": 0.44,
+   "e": 0.7
+  },
+  {
+   "w": "clothes",
+   "s": 0.7,
+   "e": 1.06
+  },
+  {
+   "w": "once?",
+   "s": 1.06,
+   "e": 1.5
+  },
+  {
+   "w": "I",
+   "s": 1.92,
+   "e": 2.0
+  },
+  {
+   "w": "buy",
+   "s": 2.0,
+   "e": 2.18
+  },
+  {
+   "w": "a",
+   "s": 2.18,
+   "e": 2.36
+  },
+  {
+   "w": "$7",
+   "s": 2.36,
+   "e": 2.72
+  },
+  {
+   "w": "Uniqlo",
+   "s": 2.72,
+   "e": 3.38
+  },
+  {
+   "w": "white",
+   "s": 3.38,
+   "e": 3.6
+  },
+  {
+   "w": "tee,",
+   "s": 3.6,
+   "e": 3.86
+  },
+  {
+   "w": "and",
+   "s": 4.06,
+   "e": 4.26
+  },
+  {
+   "w": "then",
+   "s": 4.26,
+   "e": 4.42
+  },
+  {
+   "w": "it",
+   "s": 4.42,
+   "e": 4.56
+  },
+  {
+   "w": "just",
+   "s": 4.56,
+   "e": 4.7
+  },
+  {
+   "w": "gets",
+   "s": 4.7,
+   "e": 4.86
+  },
+  {
+   "w": "donated",
+   "s": 4.86,
+   "e": 5.18
+  },
+  {
+   "w": "after",
+   "s": 5.18,
+   "e": 5.44
+  },
+  {
+   "w": "that.",
+   "s": 5.44,
+   "e": 5.62
+  },
+  {
+   "w": "So",
+   "s": 5.72,
+   "e": 5.72
+  },
+  {
+   "w": "I",
+   "s": 5.72,
+   "e": 5.76
+  },
+  {
+   "w": "spend",
+   "s": 5.76,
+   "e": 5.9
+  },
+  {
+   "w": "$7",
+   "s": 5.9,
+   "e": 6.32
+  },
+  {
+   "w": "a",
+   "s": 6.32,
+   "e": 6.52
+  },
+  {
+   "w": "day",
+   "s": 6.52,
+   "e": 6.52
+  },
+  {
+   "w": "on",
+   "s": 6.52,
+   "e": 6.66
+  },
+  {
+   "w": "my",
+   "s": 6.66,
+   "e": 6.82
+  },
+  {
+   "w": "shirt.",
+   "s": 6.82,
+   "e": 6.94
+  },
+  {
+   "w": "Why",
+   "s": 7.02,
+   "e": 7.02
+  },
+  {
+   "w": "not",
+   "s": 7.02,
+   "e": 7.02
+  },
+  {
+   "w": "just",
+   "s": 7.02,
+   "e": 7.02
+  },
+  {
+   "w": "wash",
+   "s": 7.02,
+   "e": 7.36
+  },
+  {
+   "w": "it?",
+   "s": 7.36,
+   "e": 7.6
+  },
+  {
+   "w": "Dude,",
+   "s": 7.6,
+   "e": 7.76
+  },
+  {
+   "w": "it",
+   "s": 7.82,
+   "e": 7.86
+  },
+  {
+   "w": "doesn't",
+   "s": 7.86,
+   "e": 8.04
+  },
+  {
+   "w": "fit",
+   "s": 8.04,
+   "e": 8.16
+  },
+  {
+   "w": "right",
+   "s": 8.16,
+   "e": 8.34
+  },
+  {
+   "w": "after",
+   "s": 8.34,
+   "e": 8.54
+  },
+  {
+   "w": "I",
+   "s": 8.54,
+   "e": 8.72
+  },
+  {
+   "w": "wash",
+   "s": 8.72,
+   "e": 8.92
+  },
+  {
+   "w": "it.",
+   "s": 8.92,
+   "e": 9.14
+  },
+  {
+   "w": "Why",
+   "s": 9.44,
+   "e": 9.54
+  },
+  {
+   "w": "not",
+   "s": 9.54,
+   "e": 9.66
+  },
+  {
+   "w": "just",
+   "s": 9.66,
+   "e": 9.84
+  },
+  {
+   "w": "buy",
+   "s": 9.84,
+   "e": 10.0
+  },
+  {
+   "w": "a",
+   "s": 10.0,
+   "e": 10.08
+  },
+  {
+   "w": "different",
+   "s": 10.08,
+   "e": 10.26
+  },
+  {
+   "w": "shirt",
+   "s": 10.26,
+   "e": 10.5
+  },
+  {
+   "w": "that",
+   "s": 10.5,
+   "e": 10.74
+  },
+  {
+   "w": "doesn't",
+   "s": 10.74,
+   "e": 11.34
+  },
+  {
+   "w": "do",
+   "s": 11.34,
+   "e": 11.5
+  },
+  {
+   "w": "that?",
+   "s": 11.5,
+   "e": 11.68
+  },
+  {
+   "w": "Like,",
+   "s": 11.74,
+   "e": 11.88
+  },
+  {
+   "w": "this",
+   "s": 11.88,
+   "e": 12.08
+  },
+  {
+   "w": "is",
+   "s": 12.08,
+   "e": 12.42
+  },
+  {
+   "w": "a",
+   "s": 12.42,
+   "e": 12.54
+  },
+  {
+   "w": "nicer",
+   "s": 12.54,
+   "e": 12.84
+  },
+  {
+   "w": "shirt.",
+   "s": 12.84,
+   "e": 13.14
+  },
+  {
+   "w": "This",
+   "s": 13.28,
+   "e": 13.36
+  },
+  {
+   "w": "is",
+   "s": 13.36,
+   "e": 13.4
+  },
+  {
+   "w": "like",
+   "s": 13.4,
+   "e": 13.46
+  },
+  {
+   "w": "a",
+   "s": 13.46,
+   "e": 13.58
+  },
+  {
+   "w": "linen",
+   "s": 13.58,
+   "e": 13.76
+  },
+  {
+   "w": "shirt",
+   "s": 13.76,
+   "e": 14.12
+  },
+  {
+   "w": "that",
+   "s": 14.12,
+   "e": 14.28
+  },
+  {
+   "w": "will",
+   "s": 14.28,
+   "e": 14.42
+  },
+  {
+   "w": "just",
+   "s": 14.42,
+   "e": 14.56
+  },
+  {
+   "w": "get",
+   "s": 14.56,
+   "e": 14.7
+  },
+  {
+   "w": "dry",
+   "s": 14.7,
+   "e": 14.92
+  },
+  {
+   "w": "cleaned",
+   "s": 14.92,
+   "e": 15.12
+  },
+  {
+   "w": "after",
+   "s": 15.12,
+   "e": 15.36
+  },
+  {
+   "w": "this.",
+   "s": 15.36,
+   "e": 15.52
+  },
+  {
+   "w": "Like,",
+   "s": 15.62,
+   "e": 15.64
+  },
+  {
+   "w": "I",
+   "s": 15.66,
+   "e": 15.74
+  },
+  {
+   "w": "have",
+   "s": 15.74,
+   "e": 15.9
+  },
+  {
+   "w": "those",
+   "s": 15.9,
+   "e": 16.16
+  },
+  {
+   "w": "shirts",
+   "s": 16.16,
+   "e": 16.38
+  },
+  {
+   "w": "as",
+   "s": 16.38,
+   "e": 16.54
+  },
+  {
+   "w": "well,",
+   "s": 16.54,
+   "e": 16.72
+  },
+  {
+   "w": "but",
+   "s": 16.78,
+   "e": 16.86
+  },
+  {
+   "w": "I",
+   "s": 16.86,
+   "e": 17.0
+  },
+  {
+   "w": "just",
+   "s": 17.0,
+   "e": 17.12
+  },
+  {
+   "w": "like",
+   "s": 17.12,
+   "e": 17.32
+  },
+  {
+   "w": "putting",
+   "s": 17.32,
+   "e": 17.5
+  },
+  {
+   "w": "on",
+   "s": 17.5,
+   "e": 17.7
+  },
+  {
+   "w": "a",
+   "s": 17.7,
+   "e": 17.84
+  },
+  {
+   "w": "fresh",
+   "s": 17.84,
+   "e": 18.1
+  },
+  {
+   "w": "tee",
+   "s": 18.1,
+   "e": 18.48
+  },
+  {
+   "w": "most",
+   "s": 18.48,
+   "e": 18.82
+  },
+  {
+   "w": "mornings",
+   "s": 18.82,
+   "e": 19.14
+  },
+  {
+   "w": "when",
+   "s": 19.14,
+   "e": 19.32
+  },
+  {
+   "w": "I",
+   "s": 19.32,
+   "e": 19.4
+  },
+  {
+   "w": "head",
+   "s": 19.4,
+   "e": 19.52
+  },
+  {
+   "w": "to",
+   "s": 19.52,
+   "e": 19.62
+  },
+  {
+   "w": "the",
+   "s": 19.62,
+   "e": 19.72
+  },
+  {
+   "w": "office.",
+   "s": 19.72,
+   "e": 19.9
+  },
+  {
+   "w": "Doesn't",
+   "s": 20.12,
+   "e": 20.12
+  },
+  {
+   "w": "it",
+   "s": 20.12,
+   "e": 20.28
+  },
+  {
+   "w": "have",
+   "s": 20.28,
+   "e": 20.56
+  },
+  {
+   "w": "that",
+   "s": 20.56,
+   "e": 20.74
+  },
+  {
+   "w": "smell,",
+   "s": 20.74,
+   "e": 21.14
+  },
+  {
+   "w": "though?",
+   "s": 21.26,
+   "e": 21.46
+  },
+  {
+   "w": "It",
+   "s": 21.7,
+   "e": 21.7
+  },
+  {
+   "w": "smells",
+   "s": 21.7,
+   "e": 22.12
+  },
+  {
+   "w": "great",
+   "s": 22.12,
+   "e": 22.36
+  },
+  {
+   "w": "to",
+   "s": 22.36,
+   "e": 22.5
+  },
+  {
+   "w": "me.",
+   "s": 22.5,
+   "e": 22.66
+  }
+ ],
+ "facts": "length 23.0 s\npicture is a band from 22% to 79% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 10 at 0.1, 1.8, 2.4, 4.1, 6.4, 9.3, 11.7, 17.0, 19.6, 21.5 s\nzoom_punch: 2 at 12.2, 13.2 s\nflash: 1 at 7.7 (white flash/tint) s\npopup: 6 at 3.1, 8.4, 9.8, 17.9, 18.8, 20.4 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.81(x2.9,-15dB), 1.79(x7.2,-40dB), 2.40(x19.0,-21dB), 2.90(x3.5,-50dB), 3.58(x5.6,-39dB), 3.91(x13.0,-36dB), 4.54(x12.3,-43dB), 4.88(x50.3,-44dB), 5.83(x12.3,-14dB), 6.34(x19.4,-0dB), 6.74(x22.4,-21dB), 8.07(x21.2,-21dB), 9.02(x18.9,-32dB), 9.37(x11.3,-43dB), 10.43(x9.7,-43dB), 10.76(x17.9,-37dB), 11.26(x18.3,-47dB), 12.19(x12.7,-20dB), 12.50(x6.3,-32dB), 12.85(x5.8,-38dB), 13.24(x8.6,-10dB), 17.08(x37.2,-17dB), 17.45(x6.1,-33dB), 17.90(x4.5,-50dB), 18.20(x3.9,-57dB), 18.85(x3.8,-44dB), 19.91(x54.3,-23dB), 20.23(x17.7,-48dB), 21.42(x15.5,-50dB), 21.78(x52.6,-39dB)\nsound effects sit -37.5 dB against the voice; music -18.2 dB against the voice\nhook (OCR): centre -0.322 of the frame from the middle, font size 0.035 of the frame height, colour #fafafa, key words #dc070f, normal case, 1 line(s), reads 'He only wear clothes once'\ncaptions (OCR): centre +0.187 of the frame from the middle, font size 0.029 of the frame height, colour #fcfcfe, key words #22ff14, UPPER case, 3 words at a time, changes 1.7x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 8,
+   "how": "Hard cuts switching between speakers, reactions, wide shots, and b-roll inserts."
+  },
+  "zoom_punch": {
+   "used": true,
+   "count": 2,
+   "how": "Instant punch in to emphasize a collar demonstration and punch out back to medium framing."
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": true,
+   "count": 1,
+   "how": "Subtle white flash frame transition preceding cutaway b-roll."
+  },
+  "cutaway_image": {
+   "used": true,
+   "count": 1,
+   "how": "Brief still photo insert of a retail storefront."
+  },
+  "cutaway_video": {
+   "used": true,
+   "count": 3,
+   "how": "Contextual b-roll clips of retail stores, gym workout footage, and outdoor walking shots."
+  },
+  "logo_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "emoji_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 6,
+   "how": "Smooth whooshes, camera flash whips, and punchy zoom sound effects timed to cuts and zooms."
+  }
+ },
+ "layout": "The video footage is formatted in a 16:9 letterbox band occupying the middle 57% of the screen (from 22% to 79% vertical height) with solid black bars above and below. The headline hook remains static in the upper black letterbox area, while subtitles sit just below the centre line.",
+ "hook": "Centered in the top black letterbox bar, font size ~3.5% screen height, reading 'He only wear clothes once' in bold sans-serif with 'clothes' highlighted in bright red (#dc070f) and the rest in crisp white (#fafafa), persistent throughout the short.",
+ "captions": "Positioned just below frame center (+0.187), displaying 1 to 3 words at a time in bold uppercase font with green highlight (#22ff14) on key words and white (#fcfcfe) text with a black drop-shadow.",
+ "music": "low-key upbeat rhythmic podcast beat, subtle and keeping tempo beneath dialogue",
+ "events": [
+  {
+   "start": 0.0,
+   "end": 0.1,
+   "type": "cut",
+   "trigger_word": "So",
+   "what": "Opening cut showing podcast co-host asking the premise question. (measured: new shot)",
+   "position": "centre band",
+   "why": "Establishes the conversation and controversial hook immediately."
+  },
+  {
+   "start": 1.79,
+   "end": 2.15,
+   "type": "sound_effect",
+   "trigger_word": "buy",
+   "what": "quick smooth whoosh sound effect",
+   "position": "",
+   "why": "punctuates the cutaway transition to the Uniqlo retail store b-roll"
+  },
+  {
+   "start": 1.8,
+   "end": 2.4,
+   "type": "cut",
+   "trigger_word": "Uniqlo",
+   "what": "Hard cut to b-roll video of a Uniqlo retail store storefront. (measured: new shot)",
+   "position": "centre band",
+   "why": "Visually references the exact brand mentioned by the guest."
+  },
+  {
+   "start": 1.8,
+   "end": 4.1,
+   "type": "cutaway_video",
+   "trigger_word": "Uniqlo",
+   "what": "B-roll sequence inside and outside Uniqlo clothing store. (checked: B-roll of a Uniqlo store storefront and interior)",
+   "position": "centre band",
+   "why": "Provides visual context for the cheap $7 t-shirt claim."
+  },
+  {
+   "start": 2.4,
+   "end": 2.6999999999999997,
+   "type": "cutaway_image",
+   "trigger_word": "",
+   "what": "cutaway to Uniqlo storefront image",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 4.1,
+   "end": 6.4,
+   "type": "cut",
+   "trigger_word": "and then",
+   "what": "Cut back to the guest in the studio explaining why he donates his shirts. (measured: new shot)",
+   "position": "centre band",
+   "why": "Returns focus to the primary speaker delivering his controversial habit."
+  },
+  {
+   "start": 6.4,
+   "end": 7.7,
+   "type": "cut",
+   "trigger_word": "Why not",
+   "what": "Cut to reacting co-host asking incredulously 'Why not just wash it?'. (measured: new shot)",
+   "position": "centre band",
+   "why": "Captures genuine disbelief and drives the audience's internal question."
+  },
+  {
+   "start": 7.7,
+   "end": 7.85,
+   "type": "flash",
+   "trigger_word": "Dude",
+   "what": "Subtle white flash frame transition. (measured: white flash/tint)",
+   "position": "full frame band",
+   "why": "Creates an impact cue leading into b-roll explanation."
+  },
+  {
+   "start": 8.07,
+   "end": 8.42,
+   "type": "sound_effect",
+   "trigger_word": "Dude",
+   "what": "camera flash whip whoosh sound effect",
+   "position": "",
+   "why": "accents the white flash transition into the gym flexing b-roll"
+  },
+  {
+   "start": 8.4,
+   "end": 10.000000000000004,
+   "type": "cutaway_video",
+   "trigger_word": "Dude",
+   "what": "Cutaway b-roll of the guest flexing in a tank top at the gym. (checked: Guest in a black tank top at a gym talking and gesturing)",
+   "position": "centre band",
+   "why": "Demonstrates his physique and reasons why shirts fit poorly after washing."
+  },
+  {
+   "start": 9.3,
+   "end": 11.7,
+   "type": "cut",
+   "trigger_word": "Why not",
+   "what": "Cut to wide shot of both hosts as Graham Stephan suggests buying better shirts. (measured: new shot)",
+   "position": "centre band",
+   "why": "Shows the dynamic podcast hosts challenging the guest's logic."
+  },
+  {
+   "start": 11.7,
+   "end": 17.0,
+   "type": "cut",
+   "trigger_word": "Like this",
+   "what": "Cut to close-up of guest touching his collar to compare different fabric types. (measured: new shot)",
+   "position": "centre band",
+   "why": "Focuses viewers on physical details as he explains premium vs cheap tees."
+  },
+  {
+   "start": 12.19,
+   "end": 12.489999999999998,
+   "type": "sound_effect",
+   "trigger_word": "is",
+   "what": "subtle low punchy zoom whoosh",
+   "position": "",
+   "why": "emphasizes the digital zoom punch in on the shirt fabric"
+  },
+  {
+   "start": 12.2,
+   "end": 13.2,
+   "type": "zoom_punch",
+   "trigger_word": "nicer",
+   "what": "Punch in closer on guest holding and demonstrating his shirt material. (measured: same scene, new framing (punch-in/out or jump cut))",
+   "position": "centre band",
+   "why": "Intensifies visual engagement during tactile demonstration."
+  },
+  {
+   "start": 13.2,
+   "end": 17.0,
+   "type": "zoom_punch",
+   "trigger_word": "This is",
+   "what": "Punch out back to standard medium close-up of guest. (measured: punch out x0.56)",
+   "position": "centre band",
+   "why": "Resets composition as the explanation continues."
+  },
+  {
+   "start": 13.24,
+   "end": 13.54,
+   "type": "sound_effect",
+   "trigger_word": "This",
+   "what": "subtle quick zoom out whoosh",
+   "position": "",
+   "why": "matches the punch out back to the medium framing"
+  },
+  {
+   "start": 17.0,
+   "end": 19.6,
+   "type": "cutaway_video",
+   "trigger_word": "fresh tee",
+   "what": "Outdoor b-roll video of guest walking down the sidewalk in a crisp white t-shirt. (checked: Outdoor footage of the guest walking on a sidewalk in a white t-shirt)",
+   "position": "centre band",
+   "why": "Visualizes his daily routine of putting on a brand new white tee."
+  },
+  {
+   "start": 17.08,
+   "end": 17.48,
+   "type": "sound_effect",
+   "trigger_word": "like",
+   "what": "soft air swish transition sound",
+   "position": "",
+   "why": "smoothes the visual cutaway to outdoor walking b-roll"
+  },
+  {
+   "start": 19.6,
+   "end": 21.5,
+   "type": "cut",
+   "trigger_word": "Doesn't it",
+   "what": "Cut to host asking about the new shirt smell while pinching his own collar. (measured: new shot)",
+   "position": "centre band",
+   "why": "Highlights the final humorous objection to unwashed new clothing."
+  },
+  {
+   "start": 19.91,
+   "end": 20.31,
+   "type": "sound_effect",
+   "trigger_word": "Doesn't",
+   "what": "crisp switch whoosh",
+   "position": "",
+   "why": "marks the fast cut back to the skeptical host"
+  },
+  {
+   "start": 21.5,
+   "end": 23.0,
+   "type": "cut",
+   "trigger_word": "smells great",
+   "what": "Cut back to guest smiling and delivering the punchline response. (measured: new shot)",
+   "position": "centre band",
+   "why": "Delivers humorous conclusion and payoff to the discussion."
+  }
+ ],
+ "recipe": [
+  "WHEN mentioning a specific brand or store -> DO cutaway_video showing store footage (+ SOUND quick smooth whoosh sound effect)",
+  "WHEN illustrating specific brand imagery inside b-roll -> DO cutaway_image of storefront",
+  "WHEN transitioning into an exaggerated reaction or b-roll sequence -> DO flash subtle white frame (+ SOUND camera flash whip whoosh sound effect)",
+  "WHEN speaker demonstrates a physical object or detail -> DO zoom_punch closer (+ SOUND subtle low punchy zoom whoosh)",
+  "WHEN speaker finishes demonstrating a detail -> DO zoom_punch out to medium close-up (+ SOUND subtle quick zoom out whoosh)",
+  "WHEN dialogue emphasizes a fresh lifestyle look -> DO cutaway_video matching the wardrobe topic (+ SOUND soft air swish transition sound)",
+  "WHEN switching dialogue between hosts or landing a punchline -> DO cut to speaker or reaction (+ SOUND crisp switch whoosh)"
+ ],
+ "check": {
+  "added_from_measured": 1,
+  "dropped_not_on_frames": [],
+  "dropped_sounds_not_heard": []
+ }
+}

@@ -16,12 +16,36 @@
 !/tests/
 !/secrets/
 
-# Sound library: the method (taste, notes format, layout) only — never the audio
+# Sound library: the method and the catalog — never the audio
 !/audio-library/
 /audio-library/*
 !/audio-library/README.md
 !/audio-library/sound-taste.md
-!/audio-library/sounds.example.json
+!/audio-library/*.json
+
+# Templates: the analysis of the two worked examples, not their reference.mp4
+!/templates/template-1/
+/templates/template-1/*
+!/templates/template-1/*.json
+!/templates/template-2/
+/templates/template-2/*
+!/templates/template-2/*.json
+
+# Reference studies: the measurements, not the video
+!/references/
+/references/*
+!/references/benchmark-edits.json
+!/references/sfx-study/
+/references/sfx-study/*
+!/references/sfx-study/*/
+/references/sfx-study/*/*
+!/references/sfx-study/*/timeline.json
+
+# Accumulated knowledge: what was learned, which channels, which campaigns
+!/workflow-lessons.md
+!/channel-geo.md
+!/channel-geo-progress.md
+!/campaign-shortlist.md
 
 # Agent config: hooks + settings only (no usage backups, no session state)
 /.claude/*
@@ -29,10 +53,6 @@
 /.claude/hooks/*.bak*
 !/.claude/hooks/
 !/.claude/settings.json
-
-# Templates: the plan/layout JSON and the campaign skeleton, not the worked-up reference projects
-/templates/template-1/
-/templates/template-2/
 
 # MediaPipe models reframe.py loads (14 MB, Apache-2.0). Bandit is documented in docs/models.md instead.
 !/tools/

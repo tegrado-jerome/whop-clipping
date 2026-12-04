@@ -1,0 +1,1064 @@
+{
+ "measured": {
+  "length_s": 27.0,
+  "band": {
+   "top": 0.219,
+   "bottom": 0.789
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "cut",
+    "t": 0.1,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 2.8,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 3.3,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "cut",
+    "t": 4.1,
+    "what": "new shot"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 5.5,
+    "what": "punch in x1.34"
+   },
+   {
+    "type": "popup",
+    "t": 6.2,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 6.7,
+    "what": "punch out x0.74"
+   },
+   {
+    "type": "cut",
+    "t": 7.7,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 8.2,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "cut",
+    "t": 9.0,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 14.4,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 15.6,
+    "what": "new shot"
+   },
+   {
+    "type": "flash",
+    "t": 17.7,
+    "what": "white flash/tint"
+   },
+   {
+    "type": "popup",
+    "t": 18.7,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 19.6,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 26.0,
+    "what": "something appears/changes middle-centre"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.7,
+    "strength": 5.4,
+    "in_word": false,
+    "vs_voice_db": -19.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.09,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": -8.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.1,
+    "strength": 5.3,
+    "in_word": false,
+    "vs_voice_db": -25.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.35,
+    "strength": 4.7,
+    "in_word": false,
+    "vs_voice_db": -24.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.75,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": -0.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.49,
+    "strength": 8.4,
+    "in_word": false,
+    "vs_voice_db": 11.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.75,
+    "strength": 8.4,
+    "in_word": false,
+    "vs_voice_db": 9.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.15,
+    "strength": 8.4,
+    "in_word": false,
+    "vs_voice_db": 0.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.55,
+    "strength": 7.8,
+    "in_word": false,
+    "vs_voice_db": -5.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 7.27,
+    "strength": 5.9,
+    "in_word": false,
+    "vs_voice_db": -26.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.45,
+    "strength": 7.4,
+    "in_word": false,
+    "vs_voice_db": -18.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.85,
+    "strength": 17.0,
+    "in_word": false,
+    "vs_voice_db": -17.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.5,
+    "strength": 2.6,
+    "in_word": false,
+    "vs_voice_db": -5.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 11.84,
+    "strength": 3.0,
+    "in_word": false,
+    "vs_voice_db": -3.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.86,
+    "strength": 2.5,
+    "in_word": false,
+    "vs_voice_db": -15.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.54,
+    "strength": 2.6,
+    "in_word": false,
+    "vs_voice_db": -0.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 15.45,
+    "strength": 8.7,
+    "in_word": false,
+    "vs_voice_db": 5.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 15.71,
+    "strength": 2.8,
+    "in_word": false,
+    "vs_voice_db": -16.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.27,
+    "strength": 5.7,
+    "in_word": false,
+    "vs_voice_db": -11.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.7,
+    "strength": 8.2,
+    "in_word": false,
+    "vs_voice_db": -6.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.05,
+    "strength": 5.3,
+    "in_word": false,
+    "vs_voice_db": -12.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.33,
+    "strength": 8.2,
+    "in_word": false,
+    "vs_voice_db": 2.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.65,
+    "strength": 7.9,
+    "in_word": false,
+    "vs_voice_db": -10.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.56,
+    "strength": 2.9,
+    "in_word": false,
+    "vs_voice_db": -6.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.9,
+    "strength": 2.7,
+    "in_word": false,
+    "vs_voice_db": -21.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.28,
+    "strength": 8.9,
+    "in_word": false,
+    "vs_voice_db": -12.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.91,
+    "strength": 3.5,
+    "in_word": false,
+    "vs_voice_db": -7.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 20.25,
+    "strength": 3.9,
+    "in_word": false,
+    "vs_voice_db": -21.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 20.92,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -17.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.25,
+    "strength": 4.3,
+    "in_word": false,
+    "vs_voice_db": -2.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.59,
+    "strength": 5.9,
+    "in_word": false,
+    "vs_voice_db": -8.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.93,
+    "strength": 2.5,
+    "in_word": false,
+    "vs_voice_db": -16.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 22.59,
+    "strength": 3.3,
+    "in_word": false,
+    "vs_voice_db": -5.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 23.61,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -27.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 23.94,
+    "strength": 2.9,
+    "in_word": false,
+    "vs_voice_db": -6.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 24.28,
+    "strength": 2.6,
+    "in_word": false,
+    "vs_voice_db": -20.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 24.96,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -24.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 25.3,
+    "strength": 3.0,
+    "in_word": false,
+    "vs_voice_db": -1.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 26.3,
+    "strength": 6.8,
+    "in_word": false,
+    "vs_voice_db": -10.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 26.6,
+    "strength": 8.1,
+    "in_word": false,
+    "vs_voice_db": 3.5
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -9.5,
+   "music_vs_voice_db": -7.8,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.307,
+    "size": 0.0434,
+    "color": "#fcfbfc",
+    "highlight_color": "#f0ff23",
+    "uppercase": false,
+    "lines": 1,
+    "top": -0.307,
+    "bottom": -0.307,
+    "text": "S34k Puts You In Top 1%"
+   },
+   "captions": {
+    "center_y": -0.034,
+    "size": 0.0593,
+    "color": "#f2846f",
+    "highlight_color": "#f2ff22",
+    "uppercase": false,
+    "words_per_caption": 5,
+    "changes_per_s": 1.78,
+    "cycle": [
+     "#f0cb58",
+     "#f2846f",
+     "#ebe4e3"
+    ]
+   }
+  },
+  "per_10s": {
+   "cut": 2.6,
+   "zoom_punch": 0.7,
+   "flash": 0.4,
+   "popup": 2.2,
+   "sound_hit": 14.8
+  }
+ },
+ "words": [
+  {
+   "w": "$34",
+   "s": 0.0,
+   "e": 0.62
+  },
+  {
+   "w": ",000",
+   "s": 0.62,
+   "e": 1.22
+  },
+  {
+   "w": "is",
+   "s": 0.66,
+   "e": 1.6
+  },
+  {
+   "w": "the",
+   "s": 2.12,
+   "e": 2.26
+  },
+  {
+   "w": "top",
+   "s": 2.74,
+   "e": 3.42
+  },
+  {
+   "w": "1",
+   "s": 2.94,
+   "e": 3.28
+  },
+  {
+   "w": "%",
+   "s": 3.28,
+   "e": 3.68
+  },
+  {
+   "w": "of",
+   "s": 3.84,
+   "e": 3.94
+  },
+  {
+   "w": "Earth.",
+   "s": 4.12,
+   "e": 4.32
+  },
+  {
+   "w": "That's",
+   "s": 4.6,
+   "e": 4.78
+  },
+  {
+   "w": "crazy.",
+   "s": 4.84,
+   "e": 6.06
+  },
+  {
+   "w": "That's",
+   "s": 6.78,
+   "e": 7.0
+  },
+  {
+   "w": "crazy.",
+   "s": 7.1,
+   "e": 7.24
+  },
+  {
+   "w": "What",
+   "s": 7.26,
+   "e": 7.36
+  },
+  {
+   "w": "is",
+   "s": 7.42,
+   "e": 7.46
+  },
+  {
+   "w": "it",
+   "s": 7.56,
+   "e": 7.6
+  },
+  {
+   "w": "for",
+   "s": 7.66,
+   "e": 7.76
+  },
+  {
+   "w": "the",
+   "s": 7.8,
+   "e": 7.9
+  },
+  {
+   "w": "US?",
+   "s": 8.06,
+   "e": 8.16
+  },
+  {
+   "w": "Let's",
+   "s": 9.06,
+   "e": 9.24
+  },
+  {
+   "w": "guess.",
+   "s": 9.28,
+   "e": 9.48
+  },
+  {
+   "w": "I",
+   "s": 10.61,
+   "e": 10.63
+  },
+  {
+   "w": "bet",
+   "s": 10.73,
+   "e": 10.89
+  },
+  {
+   "w": "it's",
+   "s": 10.97,
+   "e": 11.09
+  },
+  {
+   "w": "like",
+   "s": 11.17,
+   "e": 11.35
+  },
+  {
+   "w": "$500",
+   "s": 11.4,
+   "e": 12.1
+  },
+  {
+   "w": ",000",
+   "s": 12.1,
+   "e": 12.58
+  },
+  {
+   "w": "a",
+   "s": 11.79,
+   "e": 11.81
+  },
+  {
+   "w": "year.",
+   "s": 11.83,
+   "e": 12.13
+  },
+  {
+   "w": "What",
+   "s": 12.23,
+   "e": 12.53
+  },
+  {
+   "w": "do",
+   "s": 12.53,
+   "e": 12.65
+  },
+  {
+   "w": "you",
+   "s": 12.93,
+   "e": 13.11
+  },
+  {
+   "w": "think",
+   "s": 13.65,
+   "e": 13.81
+  },
+  {
+   "w": "it",
+   "s": 13.83,
+   "e": 13.91
+  },
+  {
+   "w": "is?",
+   "s": 13.95,
+   "e": 14.25
+  },
+  {
+   "w": "$250",
+   "s": 14.92,
+   "e": 15.16
+  },
+  {
+   "w": ",000.",
+   "s": 15.16,
+   "e": 15.48
+  },
+  {
+   "w": "Oh,",
+   "s": 14.99,
+   "e": 15.09
+  },
+  {
+   "w": "that's",
+   "s": 15.25,
+   "e": 15.89
+  },
+  {
+   "w": "the",
+   "s": 15.89,
+   "e": 15.99
+  },
+  {
+   "w": "best.",
+   "s": 16.11,
+   "e": 16.25
+  },
+  {
+   "w": "Throw",
+   "s": 16.31,
+   "e": 16.47
+  },
+  {
+   "w": "that",
+   "s": 16.53,
+   "e": 16.61
+  },
+  {
+   "w": "in",
+   "s": 16.67,
+   "e": 16.71
+  },
+  {
+   "w": "perplexity.",
+   "s": 16.75,
+   "e": 17.35
+  },
+  {
+   "w": "So",
+   "s": 17.75,
+   "e": 17.85
+  },
+  {
+   "w": "for",
+   "s": 18.29,
+   "e": 18.49
+  },
+  {
+   "w": "the",
+   "s": 18.55,
+   "e": 18.77
+  },
+  {
+   "w": "United",
+   "s": 18.83,
+   "e": 19.05
+  },
+  {
+   "w": "States,",
+   "s": 19.07,
+   "e": 22.79
+  },
+  {
+   "w": "$790",
+   "s": 19.9,
+   "e": 21.68
+  },
+  {
+   "w": ",000",
+   "s": 21.68,
+   "e": 22.54
+  },
+  {
+   "w": "per",
+   "s": 22.81,
+   "e": 22.93
+  },
+  {
+   "w": "year.",
+   "s": 22.97,
+   "e": 23.13
+  },
+  {
+   "w": "And",
+   "s": 23.51,
+   "e": 23.59
+  },
+  {
+   "w": "then",
+   "s": 23.63,
+   "e": 23.75
+  },
+  {
+   "w": "for",
+   "s": 23.87,
+   "e": 23.95
+  },
+  {
+   "w": "the",
+   "s": 23.99,
+   "e": 24.07
+  },
+  {
+   "w": "rest",
+   "s": 24.07,
+   "e": 24.23
+  },
+  {
+   "w": "of",
+   "s": 24.23,
+   "e": 24.29
+  },
+  {
+   "w": "the",
+   "s": 24.29,
+   "e": 24.37
+  },
+  {
+   "w": "world,",
+   "s": 24.37,
+   "e": 24.57
+  },
+  {
+   "w": "$34",
+   "s": 25.08,
+   "e": 25.3
+  },
+  {
+   "w": ",000.",
+   "s": 25.3,
+   "e": 25.82
+  },
+  {
+   "w": "That's",
+   "s": 25.49,
+   "e": 26.49
+  },
+  {
+   "w": "wild.",
+   "s": 26.55,
+   "e": 26.89
+  }
+ ],
+ "facts": "length 27.0 s\npicture is a band from 22% to 79% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 7 at 0.1, 2.8, 4.1, 7.7, 9.0, 14.4, 15.6 s\nzoom_punch: 2 at 5.5, 6.7 s\nflash: 1 at 17.7 (white flash/tint) s\npopup: 6 at 3.3, 6.2, 8.2, 18.7, 19.6, 26.0 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.70(x5.4,-20dB), 1.09(x4.4,-8dB), 3.10(x5.3,-26dB), 3.35(x4.7,-24dB), 3.75(x4.4,-0dB), 5.49(x8.4,+12dB), 5.75(x8.4,+9dB), 6.15(x8.4,+1dB), 6.55(x7.8,-6dB), 7.27(x5.9,-26dB), 8.45(x7.4,-18dB), 8.85(x17.0,-18dB), 10.50(x2.6,-6dB), 11.84(x3.0,-4dB), 12.86(x2.5,-15dB), 14.54(x2.6,-0dB), 15.45(x8.7,+6dB), 15.71(x2.8,-16dB), 16.27(x5.7,-11dB), 16.70(x8.2,-6dB), 17.05(x5.3,-13dB), 17.33(x8.2,+3dB), 17.65(x7.9,-10dB), 18.56(x2.9,-6dB), 18.90(x2.7,-22dB), 19.28(x8.9,-13dB), 19.91(x3.5,-7dB), 20.25(x3.9,-22dB), 20.92(x3.2,-17dB), 21.25(x4.3,-3dB), 21.59(x5.9,-9dB), 21.93(x2.5,-16dB), 22.59(x3.3,-6dB), 23.61(x3.2,-28dB), 23.94(x2.9,-7dB), 24.28(x2.6,-20dB), 24.96(x3.2,-24dB), 25.30(x3.0,-1dB), 26.30(x6.8,-10dB), 26.60(x8.1,+4dB)\nsound effects sit -9.5 dB against the voice; music -7.8 dB against the voice\nhook (OCR): centre -0.307 of the frame from the middle, font size 0.043 of the frame height, colour #fcfbfc, key words #f0ff23, normal case, 1 line(s), reads 'S34k Puts You In Top 1%'\ncaptions (OCR): centre -0.034 of the frame from the middle, font size 0.059 of the frame height, colour #f2846f, key words #f2ff22, normal case, 5 words at a time, changes 1.78x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 5,
+   "how": "Hard cut between host and guest angles or back from full-frame cutaways."
+  },
+  "zoom_punch": {
+   "used": true,
+   "count": 3,
+   "how": "Instant punch in (x1.34) to extreme face close-up, followed by punch out (x0.74) back to medium shot."
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": true,
+   "count": 1,
+   "how": "Single bright white full-frame flash transition lasting 0.3s."
+  },
+  "cutaway_image": {
+   "used": true,
+   "count": 3,
+   "how": "Full-frame satirical thematic photo, lower-right search engine screenshot overlay, or pointing arrow graphic."
+  },
+  "cutaway_video": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "logo_popup": {
+   "used": true,
+   "count": 1,
+   "how": "Small white brand icon popped onto the speaker's chest for around 0.7s."
+  },
+  "emoji_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "text_popup": {
+   "used": true,
+   "count": 2,
+   "how": "Bold colored numerical graphic (yellow or vibrant green) appearing in the lower-left quadrant beside reference material."
+  },
+  "transition": {
+   "used": true,
+   "count": 1,
+   "how": "Short transition into shot lasting 0.3s at the video start."
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 9,
+   "how": "Money rustles, bass drone rumbles, whoosh impacts, camera shutters, and digital UI pops/chimes layered under visual cues."
+  }
+ },
+ "layout": "Letterboxed central video banner spanning between 22% and 79% vertical height with solid black bars above and below. Persistent hook banner sits in the top black area; dynamic captions sit directly beneath the speaker's face in the center of the video frame.",
+ "hook": "Centered in the top black letterbox bar, single line reading '$34k Puts You In Top 1% 😳' with white bold text, '$34k' and 'Top 1%' accented in vibrant yellow (#f0ff23), permanent throughout entire video.",
+ "captions": "Dynamic 1-word to 2-word center-aligned animated subtitles placed in lower-middle of the video frame. Bold modern sans font with crisp black drop shadow/stroke, switching between bright teal/cyan and bold yellow for emphasis words.",
+ "music": "Subtle, rhythmic lo-fi suspense beat with deep synth sub-bass pulses keeping conversational momentum under dialogue",
+ "events": [
+  {
+   "start": 0.1,
+   "end": 0.4,
+   "type": "transition",
+   "trigger_word": "",
+   "what": "transition into shot",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 2.8,
+   "end": 4.1,
+   "type": "cutaway_image",
+   "trigger_word": "top",
+   "what": "Cutaway photo of Elon Musk dressed in a suit holding large fans of $100 dollar bills (checked: Cutaway image of Elon Musk in a suit holding fans of hundred-dollar bills)",
+   "position": "full frame within video band",
+   "why": "Visualizes the concept of extreme wealth and the top 1%"
+  },
+  {
+   "start": 3.1,
+   "end": 3.7,
+   "type": "sound_effect",
+   "trigger_word": "1%",
+   "what": "Crisp paper money flutter and whoosh sound effect",
+   "position": "",
+   "why": "Emphasizes the cutaway image of Elon Musk holding stacks of cash"
+  },
+  {
+   "start": 4.1,
+   "end": 5.5,
+   "type": "cut",
+   "trigger_word": "Earth",
+   "what": "Hard cut back to Joe Rogan speaking at the podcast desk (measured: new shot)",
+   "position": "full frame within video band",
+   "why": "Returns focus to speaker's disbelief"
+  },
+  {
+   "start": 5.49,
+   "end": 6.69,
+   "type": "sound_effect",
+   "trigger_word": "crazy",
+   "what": "Deep low-frequency bass drone and demonic pitch-shifted vocal rumble",
+   "position": "",
+   "why": "Accentuates the comedic extreme close-up zoom punch on Joe Rogan's face"
+  },
+  {
+   "start": 5.5,
+   "end": 6.7,
+   "type": "zoom_punch",
+   "trigger_word": "crazy",
+   "what": "Extreme instant zoom punch into Joe Rogan's eyes/forehead paired with pitch-shifted demon vocal effect (measured: punch in x1.34)",
+   "position": "center close-up",
+   "why": "Exaggerates emotional disbelief and comedic shock value"
+  },
+  {
+   "start": 6.2,
+   "end": 6.5,
+   "type": "zoom_punch",
+   "trigger_word": "",
+   "what": "punch zoom in on speaker",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 6.7,
+   "end": 7.7,
+   "type": "zoom_punch",
+   "trigger_word": "That's",
+   "what": "Instant punch out back to standard medium close-up (measured: punch out x0.74)",
+   "position": "medium framing",
+   "why": "Resets perspective for the next conversational beat"
+  },
+  {
+   "start": 7.7,
+   "end": 9.0,
+   "type": "cut",
+   "trigger_word": "US",
+   "what": "Hard cut to podcast guest listening and asking question into microphone (measured: new shot)",
+   "position": "full frame within video band",
+   "why": "Shows questioner to maintain conversational back-and-forth rhythm"
+  },
+  {
+   "start": 8.85,
+   "end": 9.249999999999998,
+   "type": "sound_effect",
+   "trigger_word": "guess",
+   "what": "Quick muffled transition whoosh hit",
+   "position": "",
+   "why": "Punctuates the camera angle change returning back to Joe"
+  },
+  {
+   "start": 9.0,
+   "end": 14.4,
+   "type": "cut",
+   "trigger_word": "guess",
+   "what": "Hard cut back to Joe Rogan speculating on the US income threshold (measured: new shot)",
+   "position": "full frame within video band",
+   "why": "Focuses on host formulating his estimate"
+  },
+  {
+   "start": 14.4,
+   "end": 15.6,
+   "type": "cut",
+   "trigger_word": "$250",
+   "what": "Hard cut to guest answering '$250,000' (measured: new shot)",
+   "position": "full frame within video band",
+   "why": "Captures the guest's concise guess"
+  },
+  {
+   "start": 15.6,
+   "end": 17.7,
+   "type": "cut",
+   "trigger_word": "Throw",
+   "what": "Hard cut back to Joe telling producer to look it up (measured: new shot)",
+   "position": "full frame within video band",
+   "why": "Directs call to action to verify facts"
+  },
+  {
+   "start": 16.7,
+   "end": 17.099999999999998,
+   "type": "sound_effect",
+   "trigger_word": "perplexity",
+   "what": "Clean digital UI pop/blip sound",
+   "position": "",
+   "why": "Gives tactile feedback to the Perplexity AI logo popping on screen"
+  },
+  {
+   "start": 16.9,
+   "end": 17.6,
+   "type": "logo_popup",
+   "trigger_word": "perplexity",
+   "what": "White Perplexity AI geometric asterisk logo icon pops onto Joe's chest (checked: White Perplexity AI asterisk icon on Joe's chest)",
+   "position": "bottom center of speaker frame",
+   "why": "Brand visual reinforcement on mention"
+  },
+  {
+   "start": 17.65,
+   "end": 18.049999999999997,
+   "type": "sound_effect",
+   "trigger_word": "So",
+   "what": "Camera shutter snap combined with a swoosh and flash impact",
+   "position": "",
+   "why": "Sells the bright white flash transition revealing the screenshot UI"
+  },
+  {
+   "start": 17.7,
+   "end": 18.0,
+   "type": "flash",
+   "trigger_word": "So",
+   "what": "Bright white flash over picture (measured: white flash/tint)",
+   "position": "full frame within video band",
+   "why": "High-energy transition to introduce proof card"
+  },
+  {
+   "start": 17.7,
+   "end": 26.0,
+   "type": "cutaway_image",
+   "trigger_word": "So",
+   "what": "Perplexity AI search UI screenshot showing national threshold breakdown (checked: Perplexity AI search screenshot on the lower-right side of the screen)",
+   "position": "lower-right half of video band",
+   "why": "Provides concrete visual proof of income statistics cited"
+  },
+  {
+   "start": 18.56,
+   "end": 19.16,
+   "type": "sound_effect",
+   "trigger_word": "United",
+   "what": "Sharp whoosh whip sound",
+   "position": "",
+   "why": "Draws immediate visual attention to the red arrow indicating the data point"
+  },
+  {
+   "start": 18.7,
+   "end": 20.000000000000004,
+   "type": "cutaway_image",
+   "trigger_word": "United",
+   "what": "Red animated arrow pointing directly to the national income line in the document (checked: Red arrow pointing down-right toward the document text)",
+   "position": "center right pointing down-right",
+   "why": "Guides viewer's gaze immediately to the relevant figure"
+  },
+  {
+   "start": 19.91,
+   "end": 20.41,
+   "type": "sound_effect",
+   "trigger_word": "730",
+   "what": "Muted UI digital pop sound",
+   "position": "",
+   "why": "Accentuates the sudden appearance of the yellow '730' statistic graphic"
+  },
+  {
+   "start": 20.92,
+   "end": 21.32,
+   "type": "sound_effect",
+   "trigger_word": "790",
+   "what": "Slightly higher-pitched UI digital pop sound",
+   "position": "",
+   "why": "Reinforces the sequential '790' text pop on screen"
+  },
+  {
+   "start": 21.0,
+   "end": 22.8,
+   "type": "text_popup",
+   "trigger_word": "thousand",
+   "what": "Bold yellow numerical graphic reading '790' (checked: Bold yellow numerical graphic reading '790')",
+   "position": "lower-left quadrant beside screenshot",
+   "why": "Punches out upper bound of statistic"
+  },
+  {
+   "start": 24.96,
+   "end": 25.36,
+   "type": "sound_effect",
+   "trigger_word": "34,000",
+   "what": "Bright digital chime / bell hit",
+   "position": "",
+   "why": "Highlights the final surprising income number text graphic appearing"
+  },
+  {
+   "start": 25.0,
+   "end": 26.0,
+   "type": "text_popup",
+   "trigger_word": "$34",
+   "what": "Vibrant green text graphic reading '34,000' (checked: Green text graphic reading '34,000')",
+   "position": "lower-left quadrant beside screenshot",
+   "why": "Emphasizes the mind-blowing contrast with global figure"
+  }
+ ],
+ "recipe": [
+  "WHEN mentioning extreme wealth or the 'top 1%' -> DO cutaway_image of rich figure holding cash (+ SOUND crisp paper money flutter whoosh)",
+  "WHEN speaking returns to the host -> DO cut back to host shot",
+  "WHEN delivering an exaggerated emotional word like 'crazy' -> DO zoom_punch extreme punch in on face (+ SOUND deep low-frequency bass drone)",
+  "WHEN transitioning out of the dramatic punch back to speaking -> DO zoom_punch instant punch out",
+  "WHEN the conversation alternates speakers -> DO cut between host and guest",
+  "WHEN cutting back into the host's response -> DO cut (+ SOUND quick muffled transition whoosh hit)",
+  "WHEN a specific brand or software tool is named -> DO logo_popup of the brand icon (+ SOUND clean digital UI pop/blip)",
+  "WHEN presenting search results or reference data -> DO flash bright white over screen accompanied by cutaway_image of the search UI screenshot (+ SOUND camera shutter snap combined with swoosh flash impact)",
+  "WHEN referencing a specific line item in the reference document -> DO cutaway_image of a red pointer arrow pointing to the line (+ SOUND sharp whoosh whip)",
+  "WHEN key numerical stats or dollar figures are spoken aloud -> DO text_popup bold colorful numerical graphic (+ SOUND digital UI pop or bright chime bell hit)"
+ ],
+ "check": {
+  "added_from_measured": 2,
+  "dropped_not_on_frames": [
+   "19.6s text_popup: Bold yellow numerical graphic reading '730'"
+  ],
+  "dropped_sounds_not_heard": []
+ }
+}

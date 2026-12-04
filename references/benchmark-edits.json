@@ -1,0 +1,618 @@
+{
+  "HgRzcFeynX8": {
+    "look": {
+      "colour_grade": "Vibrant and punchy daylight grade with slightly warm highlights and deep rich blacks",
+      "filter_or_look_effect": "Digital sharpening and edge enhancement filter commonly applied for mobile clarity",
+      "saturation": "High / saturated, enhancing the car's interior leather and exterior colors",
+      "contrast": "High contrast with deep shadows",
+      "sharpness": "Sharpened",
+      "vignette_grain_glow": "Subtle edge vignette focusing center of frame",
+      "overall_pace": "Brisk narrative clip pace driven by concise voiceover and snappy real-time dialogue",
+      "music": "Low-key hip hop / trap instrumental beat humming quietly underneath speech"
+    },
+    "edits": [
+      {
+        "time_s": 2.9,
+        "type": "cut",
+        "what": "Cut from TJR in parking lot looking back to over-the-shoulder angle talking to event staff/organizer",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 8.7,
+        "type": "cut",
+        "what": "Cut to side-profile shot of TJR behind the wheel driving into the event",
+        "sound_with_it": "none"
+      }
+    ],
+    "sound_effects": [],
+    "top_tricks": [
+      "High-stakes curiosity hook in the top banner framing a relatable 'getting in for free' flex",
+      "Punchy AI/commentary voiceover that introduces the premise before cutting directly to the organic dialogue proof",
+      "Crisp framing and aggressive sharpening to make the hypercar details pop on vertical screens"
+    ]
+  },
+  "rj0Q1Oft3Dk": {
+    "look": {
+      "colour_grade": "Stylized cinematic grade with deep crushed blacks and punchy blue/cyan highlights",
+      "filter_or_look_effect": "Contrast enhancement with subtle edge vignette",
+      "saturation": "High saturation, particularly on the blue Bugatti and outdoor greenery",
+      "contrast": "High contrast with crushed shadows",
+      "sharpness": "Sharpened",
+      "vignette_grain_glow": "Subtle edge vignette on talking head shots",
+      "overall_pace": "Fast-paced with quick B-roll cutaways every 1.5 to 2.5 seconds",
+      "music": "Chill ambient trap instrumental beat playing continuously underneath dialogue"
+    },
+    "edits": [
+      {
+        "time_s": 1.8,
+        "type": "cutaway_video",
+        "what": "B-roll cutaway of the blue Bugatti Chiron driving down the street",
+        "sound_with_it": "Bugatti engine acceleration / driving audio"
+      },
+      {
+        "time_s": 4.6,
+        "type": "cut",
+        "what": "Cut back to the talking head explaining the rental cost",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 7.5,
+        "type": "cutaway_video",
+        "what": "In-car POV cutaway of the creator excitedly driving the Bugatti",
+        "sound_with_it": "Creator yelling in excitement from inside the car"
+      },
+      {
+        "time_s": 8.8,
+        "type": "cut",
+        "what": "Cut back to the talking head speaking outside the garage",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 10.7,
+        "type": "cutaway_video",
+        "what": "Outdoor B-roll cutaway of creator checking his phone by the waterfront",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 11.8,
+        "type": "cutaway_video",
+        "what": "Close-up cinematic B-roll roll of the Bugatti custom wheel rim and blue brake caliper",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 12.8,
+        "type": "cut",
+        "what": "Cut back to talking head concluding his statement",
+        "sound_with_it": "none"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 1.8,
+        "sound": "Bugatti engine rumble / drive-by sound",
+        "on_what": "Cut to exterior shot of Bugatti Chiron driving"
+      },
+      {
+        "time_s": 7.5,
+        "sound": "Excited interior cabin shout and car acceleration",
+        "on_what": "POV shot of creator inside the Bugatti"
+      }
+    ],
+    "top_tricks": [
+      "Rapid B-roll intercuts every 2 seconds to visually back up flex claims and prevent drop-off",
+      "Live-action audio mixing that blends diegetic car and interior audio with the talking-head dialogue",
+      "Contrast-heavy grading that amplifies the luxury aesthetic of the supercar"
+    ]
+  },
+  "YmB9dv_qct0": {
+    "look": {
+      "colour_grade": "Moody cool-toned grade with crushed blacks and enhanced metallic reflections",
+      "filter_or_look_effect": "Heavy Topaz AI-style sharpness enhancement and edge clarity",
+      "saturation": "Slightly desaturated background with punchy car paint highlights",
+      "contrast": "High contrast with deep shadows",
+      "sharpness": "Extremely high / oversharpened",
+      "vignette_grain_glow": "Noticeable dark edge vignette with subtle glow on highlights",
+      "overall_pace": "Fast narrative setup leading into a high-energy beat drop climax",
+      "music": "Quiet ambient tension building into a hard-hitting Phonk/Trap bass drop at the reveal"
+    },
+    "edits": [
+      {
+        "time_s": 0.0,
+        "type": "zoom_punch",
+        "what": "Punch zoom in onto speaker presenting the key fob",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 2.8,
+        "type": "zoom_punch",
+        "what": "Quick zoom punch into the front of the silver Koenigsegg key",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 5.4,
+        "type": "cut",
+        "what": "Cut to over-the-shoulder angle showing the back of the key with the ghost button",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 8.3,
+        "type": "cut",
+        "what": "Cut back to profile shot of speaker talking",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 12.4,
+        "type": "blur",
+        "what": "Radial blur and zoom whip transition teasing the opening car",
+        "sound_with_it": "riser / whoosh"
+      },
+      {
+        "time_s": 13.0,
+        "type": "cutaway_video",
+        "what": "Reveal shot of the hypercar fully open in Ghost Mode",
+        "sound_with_it": "heavy bass impact drop"
+      },
+      {
+        "time_s": 13.2,
+        "type": "emoji_popup",
+        "what": "Exploding head skull emoji appears over the car",
+        "sound_with_it": "bass boom"
+      },
+      {
+        "time_s": 13.2,
+        "type": "shake",
+        "what": "Bass camera shake synced to the music drop",
+        "sound_with_it": "heavy bass hit"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 12.3,
+        "sound": "whoosh riser",
+        "on_what": "transition blur before car reveal"
+      },
+      {
+        "time_s": 13.0,
+        "sound": "sub bass boom / drop",
+        "on_what": "ghost mode reveal and emoji popup"
+      }
+    ],
+    "top_tricks": [
+      "Perfect anticipation build-up: explaining an exotic feature on the key fob before revealing the full car",
+      "Aggressive Topaz-like clarity and sharpening filter that makes car videos look hyper-realistic and premium",
+      "Audio-visual sync: aligning the visual climax ('opens up') with a sharp transition and Phonk beat drop"
+    ]
+  },
+  "719PJZShCEY": {
+    "look": {
+      "colour_grade": "Warm podcast studio grade with saturated yellow and red neon tones",
+      "filter_or_look_effect": "Orange film burn light leak transition",
+      "saturation": "Slightly boosted",
+      "contrast": "Medium-high",
+      "sharpness": "Standard",
+      "vignette_grain_glow": "Subtle edge vignette on studio shots",
+      "overall_pace": "Medium podcast conversation pace with constant visual PIP aids",
+      "music": "Mysterious, low-frequency ambient synth drone"
+    },
+    "edits": [
+      {
+        "time_s": 0.0,
+        "type": "picture_in_picture",
+        "what": "Bottom right corner PIP of traditional flat solar system animation",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 2.7,
+        "type": "transition",
+        "what": "Orange-red light burn / film flash transition overlay",
+        "sound_with_it": "soft whoosh"
+      },
+      {
+        "time_s": 3.2,
+        "type": "picture_in_picture",
+        "what": "Bottom right corner PIP showing helical vortex motion of solar system through space",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 9.5,
+        "type": "cut",
+        "what": "Cut from side angle to straight-on medium closeup of Joe Rogan",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 16.5,
+        "type": "picture_in_picture",
+        "what": "Bottom right PIP showing Perplexity AI answer with red arrow pointing to '2-3 light-years'",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 20.8,
+        "type": "picture_in_picture",
+        "what": "Bottom right PIP updates to Perplexity search query answer showing 5.88 trillion miles",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 23.4,
+        "type": "zoom_punch",
+        "what": "Punch in closer to Joe Rogan's face as he reflects on the scale",
+        "sound_with_it": "none"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 2.7,
+        "sound": "light whoosh / sizzle",
+        "on_what": "film burn transition"
+      }
+    ],
+    "top_tricks": [
+      "Picture-in-picture evidence: keeps the host's expressive facial delivery active while providing visual animations and AI search proof simultaneously",
+      "Film burn transition at the paradigm shift: highlights the contrast between what people think vs. what actually happens",
+      "Punch zoom on the existential realization: tightens framing right when the astronomical numbers (5.88 trillion miles) sink in"
+    ]
+  },
+  "OZ7nq8nkN0E": {
+    "look": {
+      "colour_grade": "Warm studio tones with saturated reds and yellows, slightly lifted shadows",
+      "filter_or_look_effect": "Subtle HDR clarity/detail enhancement",
+      "saturation": "Moderately boosted",
+      "contrast": "High contrast",
+      "sharpness": "Sharpened for mobile clarity",
+      "vignette_grain_glow": "Subtle dark vignette around edges",
+      "overall_pace": "Brisk conversational podcast pace with snappy visual inserts",
+      "music": "Low ambient mysterious synth drone playing continuously under dialogue"
+    },
+    "edits": [
+      {
+        "time_s": 2.5,
+        "type": "cutaway_image",
+        "what": "Cutaway image of Elon Musk smiling while fanning out US dollar bills",
+        "sound_with_it": "whoosh"
+      },
+      {
+        "time_s": 4.1,
+        "type": "cut",
+        "what": "Cut back to Joe Rogan talking",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 7.3,
+        "type": "cut",
+        "what": "Cut to guest listening and answering",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 8.8,
+        "type": "cut",
+        "what": "Cut back to Joe Rogan guessing the threshold",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 13.9,
+        "type": "cut",
+        "what": "Cut to guest responding with '250'",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 15.6,
+        "type": "cut",
+        "what": "Cut to Joe Rogan typing into his computer",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 16.9,
+        "type": "sticker_popup",
+        "what": "Perplexity AI logo icon pops up on screen",
+        "sound_with_it": "pop"
+      },
+      {
+        "time_s": 17.8,
+        "type": "picture_in_picture",
+        "what": "Screenshot overlay of Perplexity search result document showing US income thresholds",
+        "sound_with_it": "whoosh"
+      },
+      {
+        "time_s": 18.5,
+        "type": "arrow_or_circle",
+        "what": "Bright red arrow appears pointing to the key income statistics on the overlay",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 25.8,
+        "type": "cut",
+        "what": "Cut back to wide close-up of Joe Rogan reacting",
+        "sound_with_it": "none"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 2.5,
+        "sound": "whoosh",
+        "on_what": "Image transition to Elon Musk holding cash"
+      },
+      {
+        "time_s": 16.9,
+        "sound": "pop",
+        "on_what": "Perplexity AI icon popping up"
+      },
+      {
+        "time_s": 17.8,
+        "sound": "whoosh",
+        "on_what": "Search result document overlay appearing"
+      }
+    ],
+    "top_tricks": [
+      "Cutaway imagery (Elon Musk with cash) immediately illustrates the 'top 1%' concept to keep visual retention high early on.",
+      "Using screen-recorded / proof graphics (Perplexity AI interface with a red arrow) validates claims and creates interactive curiosity.",
+      "Dynamic camera cuts between speaker and listener keep the rhythm fast without interrupting the natural flow of conversation."
+    ]
+  },
+  "kpzPqkyOTyY": {
+    "look": {
+      "colour_grade": "Warm studio aesthetic with rich skin tones and dark moody background accented by warm tube lights",
+      "filter_or_look_effect": "Clean digital podcast capture with enhanced lighting contrast",
+      "saturation": "Moderately high, vibrant reds and greens pop out",
+      "contrast": "High contrast with deep shadows",
+      "sharpness": "Sharp and clear digital detail",
+      "vignette_grain_glow": "Subtle natural vignette framing the subjects, soft glow from background ambient lights",
+      "overall_pace": "Fast and punchy conversational pacing with cutaways every 2 to 3 seconds during the setup",
+      "music": "Low-volume rhythmic hip-hop beat with gentle sub-bass driving momentum underneath the dialogue"
+    },
+    "edits": [
+      {
+        "time_s": 0.01,
+        "type": "sticker_popup",
+        "what": "Target circular bullseye logo pops up over the host's hands",
+        "sound_with_it": "pop sound"
+      },
+      {
+        "time_s": 0.04,
+        "type": "cut",
+        "what": "Cut from podcast host to guest speaking",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 0.04,
+        "type": "cutaway_video",
+        "what": "B-roll cutaway of Bloom Greens & Superfoods tub held inside a car",
+        "sound_with_it": "whoosh"
+      },
+      {
+        "time_s": 0.06,
+        "type": "cut",
+        "what": "Cut back to guest talking at the podcast table",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 0.08,
+        "type": "cutaway_image",
+        "what": "B-roll cutaway showing red Target storefront with shopping carts outside",
+        "sound_with_it": "whoosh"
+      },
+      {
+        "time_s": 0.09,
+        "type": "cut",
+        "what": "Cut back to guest continuing the story",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 0.2,
+        "type": "zoom_punch",
+        "what": "Quick punch zoom in tighter on the guest as he reveals 'They said okay'",
+        "sound_with_it": "subtle bass hit"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 0.01,
+        "sound": "pop",
+        "on_what": "Target logo graphic popping onto screen"
+      },
+      {
+        "time_s": 0.04,
+        "sound": "whoosh",
+        "on_what": "Cutaway transition into Bloom product shot"
+      },
+      {
+        "time_s": 0.08,
+        "sound": "whoosh",
+        "on_what": "Cutaway transition into Target exterior shot"
+      },
+      {
+        "time_s": 0.14,
+        "sound": "low bass riser and hit",
+        "on_what": "Emphasizing the climactic '$1 million' offer in the story"
+      },
+      {
+        "time_s": 0.2,
+        "sound": "subtle bass thud",
+        "on_what": "Punch zoom on 'They said okay'"
+      }
+    ],
+    "top_tricks": [
+      "Contextual visual inserts (product container, retail store) within the first 10 seconds prevent talking-head visual fatigue",
+      "Targeted SFX accents (pop, whoosh, sub boom) synchronized precisely to brand mentions and high-stakes numbers",
+      "Dynamic punch zoom reserved for the punchline/pivot moment ('They said okay') to maximize narrative impact"
+    ]
+  },
+  "template-2": {
+    "look": {
+      "colour_grade": "Warm indoor studio grade with rich skin tones and warm background practical lighting",
+      "filter_or_look_effect": "Clean, sharp digital podcast production look",
+      "saturation": "Natural to slightly boosted",
+      "contrast": "Medium-high",
+      "sharpness": "Sharp",
+      "vignette_grain_glow": "Warm practical glow from background lights in studio",
+      "overall_pace": "Fast, punchy conversational pacing driven by natural banter and quick B-roll inserts",
+      "music": "Low-volume subtle rhythmic lo-fi/hip-hop beat underneath dialogue"
+    },
+    "edits": [
+      {
+        "time_s": 0.0,
+        "type": "cut",
+        "what": "Opening shot on podcast co-host asking the initial question",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 1.8,
+        "type": "cutaway_image",
+        "what": "B-roll cutaway of Uniqlo retail store front and clothing racks",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 3.5,
+        "type": "cut",
+        "what": "Cut back to the guest talking about donating his shirts",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 5.8,
+        "type": "cut",
+        "what": "Cut to Graham Stephan reacting with bewilderment",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 7.4,
+        "type": "cutaway_video",
+        "what": "B-roll clip of the guest flexing in gym tank top",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 8.9,
+        "type": "cut",
+        "what": "Two-shot cut back to hosts reacting and asking follow-up question",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 11.8,
+        "type": "cut",
+        "what": "Cut to guest holding and explaining the fabric of his shirt",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 16.8,
+        "type": "cutaway_video",
+        "what": "B-roll video of guest walking outdoors wearing a fresh white tee",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 19.8,
+        "type": "cut",
+        "what": "Cut to Graham tugging his shirt asking about the new clothes smell",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 21.8,
+        "type": "cut",
+        "what": "Final punchline cut to guest smiling and responding",
+        "sound_with_it": "none"
+      }
+    ],
+    "sound_effects": [],
+    "top_tricks": [
+      "Relevant lifestyle B-roll cutaways break up the static podcast framing and visually illustrate what the speaker is discussing",
+      "Dynamic multi-cam switching captures immediate facial reactions and authentic confusion, amplifying comedic effect",
+      "Controversial and absurd premise ('wearing clothes only once') serves as an irresistible hook for comment-section debate",
+      "Concise pacing trims pauses and keeps every punchline landed within a 20-second window"
+    ]
+  },
+  "_DhJBnQl0hI": {
+    "look": {
+      "colour_grade": "Natural livestream recording, unedited monitor capture",
+      "filter_or_look_effect": "None",
+      "saturation": "Standard",
+      "contrast": "Medium",
+      "sharpness": "Standard",
+      "vignette_grain_glow": "None",
+      "overall_pace": "Fast clip pacing with quiet suspense building into an explosive jump scare",
+      "music": "Eerie game text-to-speech voice and ambient silence, followed by loud jumpscare and Dame Tu Cosita outro beat"
+    },
+    "edits": [
+      {
+        "time_s": 8.0,
+        "type": "cut",
+        "what": "Cut from 3D hallway gameplay to spelling mini-game screen saying 'YOU ARE GOING TO SPELL THE WORD CAT. OK'",
+        "sound_with_it": "none"
+      },
+      {
+        "time_s": 13.0,
+        "type": "cut",
+        "what": "Cut to letter prompt showing 'C'",
+        "sound_with_it": "In-game click sound"
+      },
+      {
+        "time_s": 15.0,
+        "type": "cut",
+        "what": "Cut to letter prompt showing 'A'",
+        "sound_with_it": "In-game click sound"
+      },
+      {
+        "time_s": 16.0,
+        "type": "cut",
+        "what": "Cut to letter prompt showing 'N'",
+        "sound_with_it": "In-game click sound"
+      },
+      {
+        "time_s": 24.0,
+        "type": "cut",
+        "what": "Cut to letter prompt showing 'T', completing 'CANT'",
+        "sound_with_it": "In-game click sound"
+      },
+      {
+        "time_s": 25.0,
+        "type": "cut",
+        "what": "Cut back to the hallway where the green alien has shifted closer",
+        "sound_with_it": "Alien text-to-speech voice"
+      },
+      {
+        "time_s": 26.5,
+        "type": "cut",
+        "what": "Immediate jumpscare cut to full-screen close up of the alien smiling directly into the screen",
+        "sound_with_it": "Loud distorted scream / jumpscare bass impact"
+      },
+      {
+        "time_s": 32.5,
+        "type": "cut",
+        "what": "Cut to meme game title screen 'dame tu cosita 2 PLAY' while Speed continues screaming in disbelief",
+        "sound_with_it": "Dame Tu Cosita reggaeton music drop"
+      }
+    ],
+    "sound_effects": [
+      {
+        "time_s": 13.0,
+        "sound": "Digital key press click",
+        "on_what": "Letter 'C' appearing on screen"
+      },
+      {
+        "time_s": 15.0,
+        "sound": "Digital key press click",
+        "on_what": "Letter 'A' appearing on screen"
+      },
+      {
+        "time_s": 16.0,
+        "sound": "Digital key press click",
+        "on_what": "Letter 'N' appearing on screen"
+      },
+      {
+        "time_s": 24.0,
+        "sound": "Digital key press click",
+        "on_what": "Letter 'T' appearing on screen"
+      },
+      {
+        "time_s": 26.5,
+        "sound": "Distorted ear-piercing jumpscare screech and boom",
+        "on_what": "Sudden full-screen alien jumpscare"
+      },
+      {
+        "time_s": 32.5,
+        "sound": "Dame Tu Cosita song intro beat",
+        "on_what": "Game menu title screen transition"
+      }
+    ],
+    "top_tricks": [
+      "Deadpan pacing during the spelling sequence creates false security before the sudden scream punchline",
+      "Speed's authentic terrified reaction and clutching his head anchors the humor of the cheap horror jump scare",
+      "Seamless comedic cutoff right as the iconic Dame Tu Cosita beat drops"
+    ]
+  }
+}

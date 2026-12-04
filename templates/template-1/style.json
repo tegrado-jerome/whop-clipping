@@ -1,0 +1,40 @@
+{
+ "framing": "band",
+ "music_under_speech": true,
+ "cut_pauses_over_s": 0.8,
+ "caption": {
+  "font": "Arial Black",
+  "weight": 900,
+  "size": 0.045,
+  "color": "#ffffff",
+  "stroke_color": "#000000",
+  "stroke_width": 0.004,
+  "background": "",
+  "uppercase": false,
+  "position_y": 0.22,
+  "highlight_color": "#ffe600",
+  "word_colors": [
+   "#ffffff"
+  ],
+  "words_per_caption": 3
+ },
+ "hook": {
+  "font": "Arial Black",
+  "weight": 900,
+  "size": 0.045,
+  "color": "#ffffff",
+  "stroke_color": "#000000",
+  "stroke_width": 0,
+  "background": "",
+  "uppercase": false,
+  "position_y": -0.36,
+  "duration_s": 21.0,
+  "highlight_color": "#00ff66"
+ },
+ "music_cue": "Modern low-profile electronic synth bass groove with crisp hi-hats, mid-tempo, staying consistently underneath dialogue",
+ "sfx_cues": "Acoustic accents including digital pops, air whooshes, shutter snaps, thud impacts, swooshes, and punch sounds synced to graphics and cuts",
+ "band": {
+  "height": 0.562,
+  "center_y": 0.008000000000000007
+ }
+}

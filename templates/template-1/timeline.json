@@ -1,0 +1,1058 @@
+{
+ "measured": {
+  "length_s": 26.3,
+  "band": {
+   "top": 0.227,
+   "bottom": 0.789
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "cut",
+    "t": 0.1,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 1.0,
+    "what": "something appears/changes top-right"
+   },
+   {
+    "type": "popup",
+    "t": 2.5,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "flash",
+    "t": 3.9,
+    "what": "red flash/tint"
+   },
+   {
+    "type": "cut",
+    "t": 5.2,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 6.4,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 8.0,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "cut",
+    "t": 9.4,
+    "what": "new shot"
+   },
+   {
+    "type": "flash",
+    "t": 9.7,
+    "what": "white flash/tint"
+   },
+   {
+    "type": "cut",
+    "t": 10.3,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 11.4,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 13.1,
+    "what": "same scene, new framing (punch-in/out or jump cut)"
+   },
+   {
+    "type": "flash",
+    "t": 13.9,
+    "what": "green flash/tint"
+   },
+   {
+    "type": "popup",
+    "t": 14.5,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 16.8,
+    "what": "same scene, new framing (punch-in/out or jump cut)"
+   },
+   {
+    "type": "popup",
+    "t": 18.6,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "flash",
+    "t": 19.9,
+    "what": "white flash/tint"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 21.0,
+    "what": "same scene, new framing (punch-in/out or jump cut)"
+   },
+   {
+    "type": "popup",
+    "t": 23.6,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "popup",
+    "t": 24.4,
+    "what": "something appears/changes middle-right"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.62,
+    "strength": 2.8,
+    "in_word": false,
+    "vs_voice_db": -3.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.35,
+    "strength": 5.5,
+    "in_word": false,
+    "vs_voice_db": -16.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 2.55,
+    "strength": 2.5,
+    "in_word": false,
+    "vs_voice_db": -22.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.37,
+    "strength": 3.9,
+    "in_word": false,
+    "vs_voice_db": -7.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.34,
+    "strength": 22.1,
+    "in_word": false,
+    "vs_voice_db": -7.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.75,
+    "strength": 4.8,
+    "in_word": false,
+    "vs_voice_db": -14.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.0,
+    "strength": 4.3,
+    "in_word": false,
+    "vs_voice_db": -15.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.4,
+    "strength": 3.8,
+    "in_word": false,
+    "vs_voice_db": -24.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.95,
+    "strength": 2.5,
+    "in_word": false,
+    "vs_voice_db": -8.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.92,
+    "strength": 10.3,
+    "in_word": false,
+    "vs_voice_db": -18.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.74,
+    "strength": 17.1,
+    "in_word": false,
+    "vs_voice_db": 0.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.05,
+    "strength": 8.1,
+    "in_word": false,
+    "vs_voice_db": -8.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.55,
+    "strength": 7.6,
+    "in_word": false,
+    "vs_voice_db": -15.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.15,
+    "strength": 5.9,
+    "in_word": false,
+    "vs_voice_db": -25.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.83,
+    "strength": 2.8,
+    "in_word": false,
+    "vs_voice_db": -5.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.86,
+    "strength": 15.8,
+    "in_word": false,
+    "vs_voice_db": -15.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 20.6,
+    "strength": 2.7,
+    "in_word": false,
+    "vs_voice_db": -19.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 21.86,
+    "strength": 4.1,
+    "in_word": false,
+    "vs_voice_db": -7.8
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -14.9,
+   "music_vs_voice_db": -8.6,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.345,
+    "size": 0.0367,
+    "color": "#fbfbfb",
+    "highlight_color": "#2dff24",
+    "uppercase": false,
+    "lines": 2,
+    "top": -0.347,
+    "bottom": -0.314,
+    "text": "The S1 million deal that put Bloom in every Target"
+   },
+   "captions": {
+    "center_y": 0.064,
+    "size": 0.0415,
+    "color": "#fdfcfc",
+    "highlight_color": "#f8ff1c",
+    "uppercase": false,
+    "words_per_caption": 3,
+    "changes_per_s": 1.45,
+    "cycle": []
+   }
+  },
+  "per_10s": {
+   "cut": 1.9,
+   "zoom_punch": 1.1,
+   "flash": 1.5,
+   "popup": 3.0,
+   "sound_hit": 6.8
+  }
+ },
+ "words": [
+  {
+   "w": "So",
+   "s": 0.0,
+   "e": 0.2
+  },
+  {
+   "w": "how",
+   "s": 0.2,
+   "e": 0.32
+  },
+  {
+   "w": "much",
+   "s": 0.32,
+   "e": 0.4
+  },
+  {
+   "w": "does",
+   "s": 0.4,
+   "e": 0.58
+  },
+  {
+   "w": "it",
+   "s": 0.58,
+   "e": 0.68
+  },
+  {
+   "w": "cost",
+   "s": 0.68,
+   "e": 0.84
+  },
+  {
+   "w": "to",
+   "s": 0.84,
+   "e": 0.94
+  },
+  {
+   "w": "get",
+   "s": 0.94,
+   "e": 1.0
+  },
+  {
+   "w": "a",
+   "s": 1.0,
+   "e": 1.12
+  },
+  {
+   "w": "shelf",
+   "s": 1.12,
+   "e": 1.24
+  },
+  {
+   "w": "on",
+   "s": 1.24,
+   "e": 1.44
+  },
+  {
+   "w": "Target,",
+   "s": 1.44,
+   "e": 1.78
+  },
+  {
+   "w": "Costco?",
+   "s": 2.96,
+   "e": 2.96
+  },
+  {
+   "w": "How",
+   "s": 3.22,
+   "e": 3.24
+  },
+  {
+   "w": "does",
+   "s": 3.24,
+   "e": 3.34
+  },
+  {
+   "w": "that",
+   "s": 3.34,
+   "e": 3.44
+  },
+  {
+   "w": "even",
+   "s": 3.44,
+   "e": 3.56
+  },
+  {
+   "w": "work?",
+   "s": 3.56,
+   "e": 3.9
+  },
+  {
+   "w": "Bloom's",
+   "s": 4.42,
+   "e": 4.7
+  },
+  {
+   "w": "Genesis",
+   "s": 4.7,
+   "e": 5.06
+  },
+  {
+   "w": "was",
+   "s": 5.06,
+   "e": 5.54
+  },
+  {
+   "w": "our",
+   "s": 5.54,
+   "e": 5.66
+  },
+  {
+   "w": "green",
+   "s": 5.66,
+   "e": 5.86
+  },
+  {
+   "w": "powder.",
+   "s": 5.86,
+   "e": 6.12
+  },
+  {
+   "w": "We",
+   "s": 6.7,
+   "e": 6.74
+  },
+  {
+   "w": "tested",
+   "s": 6.74,
+   "e": 7.22
+  },
+  {
+   "w": "that",
+   "s": 7.22,
+   "e": 7.44
+  },
+  {
+   "w": "product",
+   "s": 7.44,
+   "e": 7.68
+  },
+  {
+   "w": "and",
+   "s": 7.68,
+   "e": 7.86
+  },
+  {
+   "w": "retail",
+   "s": 7.86,
+   "e": 8.04
+  },
+  {
+   "w": "for",
+   "s": 8.04,
+   "e": 8.18
+  },
+  {
+   "w": "the",
+   "s": 8.18,
+   "e": 8.28
+  },
+  {
+   "w": "first",
+   "s": 8.28,
+   "e": 8.46
+  },
+  {
+   "w": "time",
+   "s": 8.46,
+   "e": 8.66
+  },
+  {
+   "w": "in",
+   "s": 8.66,
+   "e": 8.94
+  },
+  {
+   "w": "600",
+   "s": 8.94,
+   "e": 9.4
+  },
+  {
+   "w": "targets.",
+   "s": 9.4,
+   "e": 9.82
+  },
+  {
+   "w": "A",
+   "s": 10.56,
+   "e": 10.66
+  },
+  {
+   "w": "couple",
+   "s": 10.66,
+   "e": 10.86
+  },
+  {
+   "w": "months",
+   "s": 10.86,
+   "e": 11.06
+  },
+  {
+   "w": "in,",
+   "s": 11.06,
+   "e": 11.34
+  },
+  {
+   "w": "our",
+   "s": 11.34,
+   "e": 11.46
+  },
+  {
+   "w": "sales",
+   "s": 11.46,
+   "e": 11.64
+  },
+  {
+   "w": "were",
+   "s": 11.64,
+   "e": 11.78
+  },
+  {
+   "w": "pretty",
+   "s": 11.78,
+   "e": 11.96
+  },
+  {
+   "w": "good.",
+   "s": 11.96,
+   "e": 12.12
+  },
+  {
+   "w": "And",
+   "s": 12.2,
+   "e": 12.2
+  },
+  {
+   "w": "then",
+   "s": 12.2,
+   "e": 12.3
+  },
+  {
+   "w": "I",
+   "s": 12.3,
+   "e": 12.38
+  },
+  {
+   "w": "said",
+   "s": 12.38,
+   "e": 12.5
+  },
+  {
+   "w": "to",
+   "s": 12.5,
+   "e": 12.64
+  },
+  {
+   "w": "Target,",
+   "s": 12.64,
+   "e": 12.84
+  },
+  {
+   "w": "we",
+   "s": 13.16,
+   "e": 13.2
+  },
+  {
+   "w": "will",
+   "s": 13.2,
+   "e": 13.3
+  },
+  {
+   "w": "give",
+   "s": 13.3,
+   "e": 13.4
+  },
+  {
+   "w": "you",
+   "s": 13.4,
+   "e": 13.52
+  },
+  {
+   "w": "a",
+   "s": 13.52,
+   "e": 13.64
+  },
+  {
+   "w": "million",
+   "s": 13.64,
+   "e": 13.88
+  },
+  {
+   "w": "dollars",
+   "s": 13.88,
+   "e": 14.34
+  },
+  {
+   "w": "to",
+   "s": 14.34,
+   "e": 14.84
+  },
+  {
+   "w": "put",
+   "s": 14.84,
+   "e": 15.16
+  },
+  {
+   "w": "these",
+   "s": 15.16,
+   "e": 15.84
+  },
+  {
+   "w": "greens",
+   "s": 15.84,
+   "e": 16.16
+  },
+  {
+   "w": "in",
+   "s": 16.16,
+   "e": 16.52
+  },
+  {
+   "w": "every",
+   "s": 16.52,
+   "e": 16.96
+  },
+  {
+   "w": "target",
+   "s": 16.96,
+   "e": 17.4
+  },
+  {
+   "w": "by",
+   "s": 17.4,
+   "e": 17.88
+  },
+  {
+   "w": "January",
+   "s": 17.88,
+   "e": 18.22
+  },
+  {
+   "w": "1st.",
+   "s": 18.22,
+   "e": 18.7
+  },
+  {
+   "w": "I",
+   "s": 18.8,
+   "e": 18.8
+  },
+  {
+   "w": "don't",
+   "s": 18.8,
+   "e": 18.9
+  },
+  {
+   "w": "care",
+   "s": 18.9,
+   "e": 19.0
+  },
+  {
+   "w": "where",
+   "s": 19.0,
+   "e": 19.26
+  },
+  {
+   "w": "it",
+   "s": 19.26,
+   "e": 19.4
+  },
+  {
+   "w": "is",
+   "s": 19.4,
+   "e": 19.5
+  },
+  {
+   "w": "in",
+   "s": 19.5,
+   "e": 19.58
+  },
+  {
+   "w": "the",
+   "s": 19.58,
+   "e": 19.68
+  },
+  {
+   "w": "stores.",
+   "s": 19.68,
+   "e": 19.86
+  },
+  {
+   "w": "They",
+   "s": 20.1,
+   "e": 20.18
+  },
+  {
+   "w": "said,",
+   "s": 20.18,
+   "e": 20.34
+  },
+  {
+   "w": "okay,",
+   "s": 20.44,
+   "e": 20.58
+  },
+  {
+   "w": "I",
+   "s": 20.96,
+   "e": 21.12
+  },
+  {
+   "w": "think",
+   "s": 21.12,
+   "e": 21.28
+  },
+  {
+   "w": "that",
+   "s": 21.28,
+   "e": 21.42
+  },
+  {
+   "w": "the",
+   "s": 21.42,
+   "e": 21.54
+  },
+  {
+   "w": "average",
+   "s": 21.54,
+   "e": 21.86
+  },
+  {
+   "w": "person",
+   "s": 21.86,
+   "e": 22.1
+  },
+  {
+   "w": "doesn't",
+   "s": 22.1,
+   "e": 22.48
+  },
+  {
+   "w": "realize",
+   "s": 22.48,
+   "e": 22.72
+  },
+  {
+   "w": "that",
+   "s": 22.72,
+   "e": 22.84
+  },
+  {
+   "w": "these",
+   "s": 22.84,
+   "e": 22.92
+  },
+  {
+   "w": "retailers",
+   "s": 22.92,
+   "e": 23.28
+  },
+  {
+   "w": "are",
+   "s": 23.28,
+   "e": 23.46
+  },
+  {
+   "w": "businesses.",
+   "s": 23.46,
+   "e": 24.02
+  },
+  {
+   "w": "They",
+   "s": 24.38,
+   "e": 24.64
+  },
+  {
+   "w": "sell",
+   "s": 24.64,
+   "e": 24.94
+  },
+  {
+   "w": "these",
+   "s": 24.94,
+   "e": 25.18
+  },
+  {
+   "w": "shelves",
+   "s": 25.18,
+   "e": 25.46
+  },
+  {
+   "w": "just",
+   "s": 25.46,
+   "e": 25.74
+  },
+  {
+   "w": "like",
+   "s": 25.74,
+   "e": 25.9
+  },
+  {
+   "w": "real",
+   "s": 25.9,
+   "e": 26.04
+  },
+  {
+   "w": "estate.",
+   "s": 26.04,
+   "e": 26.26
+  }
+ ],
+ "facts": "length 26.3 s\npicture is a band from 23% to 79% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 5 at 0.1, 5.2, 6.4, 9.4, 10.3 s\nzoom_punch: 3 at 13.1, 16.8, 21.0 s\nflash: 4 at 3.9 (red flash/tint), 9.7 (white flash/tint), 13.9 (green flash/tint), 19.9 (white flash/tint) s\npopup: 8 at 1.0, 2.5, 8.0, 11.4, 14.5, 18.6, 23.6, 24.4 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.62(x2.8,-4dB), 1.35(x5.5,-17dB), 2.55(x2.5,-23dB), 6.37(x3.9,-7dB), 9.34(x22.1,-7dB), 9.75(x4.8,-15dB), 10.00(x4.3,-15dB), 10.40(x3.8,-24dB), 12.95(x2.5,-9dB), 13.92(x10.3,-19dB), 16.74(x17.1,+1dB), 17.05(x8.1,-8dB), 17.55(x7.6,-16dB), 18.15(x5.9,-25dB), 18.83(x2.8,-6dB), 19.86(x15.8,-15dB), 20.60(x2.7,-19dB), 21.86(x4.1,-8dB)\nsound effects sit -14.9 dB against the voice; music -8.6 dB against the voice\nhook (OCR): centre -0.345 of the frame from the middle, font size 0.037 of the frame height, colour #fbfbfb, key words #2dff24, normal case, 2 line(s), reads 'The S1 million deal that put Bloom in every Target'\ncaptions (OCR): centre +0.064 of the frame from the middle, font size 0.042 of the frame height, colour #fdfcfc, key words #f8ff1c, normal case, 3 words at a time, changes 1.45x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 4,
+   "how": "Hard cuts between host, guest, and visual cutaways matching spoken sentence beginnings or topic shifts."
+  },
+  "zoom_punch": {
+   "used": true,
+   "count": 3,
+   "how": "Instant punch-ins to tighter framings of the guest's face for emphasis, and punch-outs back to medium framing."
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": true,
+   "count": 4,
+   "how": "Subtle full-frame colored (red, green) or bright white tint flashes used on transitions and key accent words."
+  },
+  "cutaway_image": {
+   "used": true,
+   "count": 1,
+   "how": "Full-frame static photo overlay illustrating the product in a real-world scenario."
+  },
+  "cutaway_video": {
+   "used": true,
+   "count": 1,
+   "how": "Full-frame B-roll clip showing exterior store footage."
+  },
+  "logo_popup": {
+   "used": true,
+   "count": 2,
+   "how": "Brand logo overlays popping up briefly in the lower-center frame over the host's hands."
+  },
+  "emoji_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 5,
+   "how": "Clean pop for logo reveals, directional whooshes for zoom-punches, and cinematic sub-bass/whoosh impacts on flashes and cutaways."
+  }
+ },
+ "layout": "The video is formatted in a 9:16 vertical canvas with letterboxed 16:9 podcast video occupying the central horizontal band (from ~23% to 79% of the screen height). Persistent hook text sits in the upper black letterbox area, while animated dynamic captions sit over the lower-third region inside the video picture.",
+ "hook": "Persistent 2-line title in the upper letterbox: 'The $1 million deal that put Bloom in every Target 💵', white sans-serif bold font with '$1 million deal' highlighted in bright green (#2dff24), remaining on screen throughout the entire Short.",
+ "captions": "Fast 2-3 words per display, positioned just below the center of the video frame. Bold sans-serif font in white (#FCFCFC) with active highlighted keywords accented in bright yellow (#F8FF1C).",
+ "music": "Low-volume, rhythmic hip-hop/ambient beat underneath the dialogue to maintain forward momentum and podcast engagement.",
+ "events": [
+  {
+   "start": 0.0,
+   "end": 0.1,
+   "type": "cut",
+   "trigger_word": "So",
+   "what": "Cut to interview host asking the opening question. (measured: new shot)",
+   "position": "full frame band",
+   "why": "Establishes conversational context and hook question immediately."
+  },
+  {
+   "start": 1.0,
+   "end": 2.5,
+   "type": "logo_popup",
+   "trigger_word": "Target",
+   "what": "Target red bullseye logo pops up with a subtle pop sound effect. (checked: Red Target circular logo popup over the host's hands)",
+   "position": "lower-center over host's hands",
+   "why": "Visual anchor for the retail brand mentioned in the question."
+  },
+  {
+   "start": 1.35,
+   "end": 1.65,
+   "type": "sound_effect",
+   "trigger_word": "Target",
+   "what": "Light, clean pop sound effect",
+   "position": "",
+   "why": "Accompanies the Target bullseye logo pop-up animation on screen"
+  },
+  {
+   "start": 2.5,
+   "end": 2.8,
+   "type": "logo_popup",
+   "trigger_word": "",
+   "what": "Costco logo popup appears",
+   "position": "",
+   "why": "found by the code check"
+  },
+  {
+   "start": 3.9,
+   "end": 4.1,
+   "type": "flash",
+   "trigger_word": "work?",
+   "what": "Subtle tint flash leading into the guest's response. (measured: red flash/tint)",
+   "position": "full frame band",
+   "why": "Signals a hard turn from host's question to founder's answer."
+  },
+  {
+   "start": 4.1,
+   "end": 5.2,
+   "type": "cut",
+   "trigger_word": "Bloom's",
+   "what": "Hard cut to the guest speaker on the podcast set. (checked: Hard cut to the guest speaker on the set)",
+   "position": "full frame band",
+   "why": "Switches focus to the person telling the backstory."
+  },
+  {
+   "start": 5.2,
+   "end": 6.400000000000001,
+   "type": "cutaway_image",
+   "trigger_word": "our",
+   "what": "Cutaway image showing a tub of Bloom greens held inside a car. (checked: Cutaway image of a hand holding a container of Bloom greens inside a car)",
+   "position": "full frame band",
+   "why": "Shows the exact physical product being discussed as the brand's 'Genesis'."
+  },
+  {
+   "start": 6.4,
+   "end": 9.4,
+   "type": "cut",
+   "trigger_word": "We",
+   "what": "Hard cut back to guest speaker talking about the initial retail test. (measured: new shot)",
+   "position": "full frame band",
+   "why": "Returns to speaker delivering the narrative."
+  },
+  {
+   "start": 9.34,
+   "end": 9.639999999999999,
+   "type": "sound_effect",
+   "trigger_word": "targets",
+   "what": "Heavy cinematic swoosh/sub bass transition hit",
+   "position": "",
+   "why": "Emphasizes the transition cut into the Target retail store B-roll"
+  },
+  {
+   "start": 9.4,
+   "end": 9.700000000000001,
+   "type": "cutaway_video",
+   "trigger_word": "targets",
+   "what": "Exterior B-roll of a Target store with red carts lined up outside. (checked: Exterior B-roll shot of a Target building with red carts lined up outside)",
+   "position": "full frame band",
+   "why": "Contextual B-roll showing scale when mentioning '600 Targets'."
+  },
+  {
+   "start": 9.7,
+   "end": 10.3,
+   "type": "flash",
+   "trigger_word": "targets",
+   "what": "Brief white transition flash over the Target B-roll. (measured: white flash/tint)",
+   "position": "full frame band",
+   "why": "Visual punctuation at the end of the first mini-chapter of the story."
+  },
+  {
+   "start": 10.3,
+   "end": 13.1,
+   "type": "cut",
+   "trigger_word": "A",
+   "what": "Hard cut back to medium shot of guest recounting sales results. (measured: new shot)",
+   "position": "full frame band",
+   "why": "Refocuses on the storyteller setting up the pitch to Target."
+  },
+  {
+   "start": 13.1,
+   "end": 13.9,
+   "type": "zoom_punch",
+   "trigger_word": "million",
+   "what": "Tight punch-in zoom onto guest. (measured: same scene, new framing (punch-in/out or jump cut))",
+   "position": "full frame band",
+   "why": "Accentuates the high-stakes offer of offering 1 million dollars."
+  },
+  {
+   "start": 13.9,
+   "end": 14.1,
+   "type": "flash",
+   "trigger_word": "dollars",
+   "what": "Subtle green tinted flash hit with whoosh/impact sound. (measured: green flash/tint)",
+   "position": "full frame band",
+   "why": "Associates the mention of money and dollars with a green financial flash."
+  },
+  {
+   "start": 13.92,
+   "end": 14.219999999999999,
+   "type": "sound_effect",
+   "trigger_word": "dollars",
+   "what": "Sharp whoosh impact with a subtle cash chime/riser tail",
+   "position": "",
+   "why": "Accentuates the high-stakes $1 million dollar offer and screen flash"
+  },
+  {
+   "start": 16.74,
+   "end": 17.04,
+   "type": "sound_effect",
+   "trigger_word": "every",
+   "what": "Fast directional whoosh accent",
+   "position": "",
+   "why": "Matches the sudden punch-in zoom to heighten dramatic delivery"
+  },
+  {
+   "start": 16.8,
+   "end": 19.9,
+   "type": "zoom_punch",
+   "trigger_word": "every",
+   "what": "Punch-in closer onto the guest's face. (measured: same scene, new framing (punch-in/out or jump cut))",
+   "position": "full frame band",
+   "why": "Raises intensity as he recites the bold demand to put greens in every single store."
+  },
+  {
+   "start": 19.86,
+   "end": 20.16,
+   "type": "sound_effect",
+   "trigger_word": "stores",
+   "what": "Crisp transition flash whoosh hit",
+   "position": "",
+   "why": "Accentuates the bright white flash transition before the resolution punchline"
+  },
+  {
+   "start": 19.9,
+   "end": 20.1,
+   "type": "flash",
+   "trigger_word": "okay",
+   "what": "Bright white flash. (measured: white flash/tint)",
+   "position": "full frame band",
+   "why": "Punctuates the punchline of the pitch ('They said okay')."
+  },
+  {
+   "start": 21.0,
+   "end": 26.3,
+   "type": "zoom_punch",
+   "trigger_word": "think",
+   "what": "Punch-out back to medium framing. (measured: same scene, new framing (punch-in/out or jump cut))",
+   "position": "full frame band",
+   "why": "Resets framing for the broader takeaway insight about retail shelf space being real estate."
+  }
+ ],
+ "recipe": [
+  "WHEN an interview begins, a new speaker responds, or switching back from B-roll -> DO cut to the relevant speaker on set",
+  "WHEN mentioning specific brand names or retail partners -> DO logo_popup over the speaker (+ SOUND light, clean pop sound effect)",
+  "WHEN transitioning between speakers or into a new topic beat -> DO flash with a subtle tint flash",
+  "WHEN mentioning product origin or hands-on use -> DO cutaway_image showing the physical product in real life",
+  "WHEN referencing a major retail partner location -> DO cutaway_video of the retail storefront B-roll (+ SOUND heavy cinematic swoosh/sub bass hit)",
+  "WHEN transitioning over or out of cutaway footage -> DO flash with a brief white transition flash",
+  "WHEN emphasizing an impressive metric or strong statement -> DO zoom_punch tighter onto the speaker (+ SOUND fast directional whoosh or sharp impact with cash chime)",
+  "WHEN transitioning into the next thought after a key punchline -> DO flash with a bright white flash (+ SOUND crisp transition flash whoosh hit)",
+  "WHEN returning to a conversational explanation after high-energy punch-ins -> DO zoom_punch punch-out back to medium framing"
+ ],
+ "check": {
+  "added_from_measured": 1,
+  "dropped_not_on_frames": [],
+  "dropped_sounds_not_heard": []
+ }
+}
