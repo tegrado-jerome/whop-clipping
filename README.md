@@ -41,7 +41,7 @@ the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it b
 | **Sound fx** | `make_clip.py`'s sfx map, `audio-library/` + `sound-taste.md`, `sfx_study.py`, `sound_cards.py`, `sound_split.py` | your own licensed sfx pack |
 | **Music** | plan keys `music_file` / `music_volume` / `no_music` + `in_app_song` (see `docs/assets.md`) | the track |
 | **Review** | `strip.py` (frame + waveform sheets), a neutral Whisper listen at every join, the sync table, `AGENTS.md`'s Epiphany comparison | reference frames in `benchmarks/epiphany/` |
-| **Upload** | `publish.py` (YouTube + Instagram), `phone_post.py` (phone, in-app sound), `campaign.py ip` before and at publish | OAuth tokens, a US VPN, the channel choice |
+| **Upload** | `publish.py` (YouTube + Instagram), `phone_post.py` (phone, in-app sound), `campaign.py ip` before and at publish | OAuth tokens, a US VPN, the channel choice: one niche home per clip, 2 h apart, max 3/day, only channels whose audience is mostly Tier 1 (`AGENTS.md`, plus your own Studio geography figures — not in this repo) |
 | **Submit** | `cr_submit.py` or Browser MCP, then `campaign.py live` + `log` | the post link |
 | **Learn** | `retro.py` + `templates/workflow-lessons.template.md` | two days of post analytics |
 
