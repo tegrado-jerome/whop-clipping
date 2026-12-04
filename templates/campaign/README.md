@@ -16,7 +16,7 @@ changed to the folder name.
 |---|---|---|
 | `card.json` | `campaign.py card` drafts, you approve | the gate: platforms, required tags, length, banned items, VPN country, proof. `campaign.py check` reads only this |
 | `campaign-rules/` | you (copied from the campaign page, never edited) | the source text the card is drafted and checked against |
-| `resource-materials/videos.txt` | you | one YouTube link per line: the campaign's long-form sources |
+| `resource-materials/videos.txt` | you | one YouTube link per line: the campaign's long-form sources. Ships empty and must exist: `topic_scan.py` reads it directly (`videos.example.txt` shows the format) |
 | `resource-materials/footage-links.md` | you | where the clean/original files live (Drive, Dropbox, folder); episode numbers matched to links |
 | `resource-materials/cta/` | you | the campaign's CTA video, appended after the edit |
 | `creator.md` | `story.py` writes and extends it | who the creator is, facts kept across clips (read by every brief) |
