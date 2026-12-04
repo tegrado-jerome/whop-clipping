@@ -41,11 +41,13 @@
 /references/sfx-study/*/*
 !/references/sfx-study/*/timeline.json
 
-# Accumulated knowledge: what was learned, which channels, which campaigns
+# Accumulated knowledge: what was learned, which campaigns
 !/workflow-lessons.md
-!/channel-geo.md
-!/channel-geo-progress.md
 !/campaign-shortlist.md
+
+# Channel portfolio data stays local (channel names, views, audience countries)
+/channel-geo.md
+/channel-geo-progress.md
 
 # Agent config: hooks + settings only (no usage backups, no session state)
 /.claude/*
