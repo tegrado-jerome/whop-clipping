@@ -261,7 +261,7 @@ def yt_wait_live(account, video_id, minutes=10):
 def yt_auth(account):
     client = first_file(config()["google_client"])
     if not client:
-        fm.fail("No Google OAuth client file. See CLAUDE.md, one-time setup.")
+        fm.fail("No Google OAuth client file. See docs/agent-setup.md for one-time setup.")
     c = json.loads(client.read_text(encoding="utf-8"))
     c = c.get("installed") or c.get("web") or c
     verifier = secrets.token_urlsafe(64)

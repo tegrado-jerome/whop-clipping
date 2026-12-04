@@ -32,7 +32,7 @@ LIBRARY = Path(os.environ.get("EDITS_DIR", Path.home() / "Videos" / "whop-clippi
 UA = {"User-Agent": "broll-finder/1.0 (personal video editing)"}
 PIECE_S = (1.2, 1.9)
 CUT_S = 2.0  # downloaded per piece: the plan trims it to 1.2-1.9 s on the word
-SHEET_DIR = Path(__import__('tempfile').gettempdir()) / 'broll-sheets'  # storyboard frames Claude looks at
+SHEET_DIR = Path(__import__('tempfile').gettempdir()) / 'broll-sheets'  # storyboard frames for agent review
 MAX_WATCH = 12  # YouTube videos per round (watched in parallel, one Gemini call per moment)
 GW_MAX_VIDEOS = 6  # --gemini-watch: candidate videos in the ONE request
 GW_MAX_VIDEO_S = 6 * 60
@@ -141,6 +141,8 @@ def storyboard(url, out_dir, max_sheets=6):
                            encoding="utf-8", timeout=60)
         info = json.loads(r.stdout)
     except Exception:
+        return []
+    if not isinstance(info, dict):
         return []
     sb = [f for f in info.get("formats", []) if f.get("format_id") in ("sb1", "sb0", "sb2")]
     if not sb:
@@ -431,7 +433,7 @@ def find(gem, slots, lines, rules, have, used, args, state, t0, campaign, label)
             stock="\n".join(f"{c}: {v['tags']}, {v['dur']} s, {v['w']}x{v['h']}" for c, v in st.items()) or "none",
             photos="\n".join(f"{c}: {v['title']} - {v['desc']} ({v['w']}x{v['h']})" for c, v in ph.items()) or "none")})
         try:
-            res = fm.ask(gem, parts, PICK_SCHEMA, f"{'Gemini' if gem is not None else 'Claude'} looks at the b-roll for slot {k}", t0)["picks"]
+            res = fm.ask(gem, parts, PICK_SCHEMA, f"Review b-roll candidates for slot {k}", t0)["picks"]
         except Exception as e:
             state["rejected"].append(f"slot {k}: could not watch ({str(e)[:80]})")
             return k, []

@@ -5,7 +5,7 @@ Imported first by the editor scripts. It:
 - gives every ffmpeg call and the math libraries at most THREADS threads (about half the CPU),
 - build_slot(): at most BUILD_SLOTS builds run at once across all sessions; the rest wait their turn.
 Change with the env vars LOWCPU_THREADS and LOWCPU_SLOTS (default 2).
-(A Windows job-object CPU cap was tried: it has no effect inside Claude Code's own job.)
+(A Windows job-object CPU cap was tried, but did not constrain child processes in the tested agent host.)
 """
 import contextlib
 import ctypes
