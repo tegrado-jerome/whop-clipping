@@ -1,0 +1,101 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__browsermcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/browsermcp-pace.py\"",
+            "timeout": 150
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-guard.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__browsermcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/browsermcp-pace.py\"",
+            "timeout": 150
+          }
+        ]
+      }
+    ]
+  },
+  "skillOverrides": {
+    "accessibility-audit": "user-invocable-only",
+    "ai-slop-detector": "user-invocable-only",
+    "brainstorming": "user-invocable-only",
+    "conventional-commits": "user-invocable-only",
+    "cua-driver": "user-invocable-only",
+    "digital-marketing": "user-invocable-only",
+    "file-organization": "user-invocable-only",
+    "research": "user-invocable-only",
+    "seo-aeo-geo": "user-invocable-only",
+    "ui-ux-design": "user-invocable-only",
+    "web-performance": "user-invocable-only",
+    "web-qa": "user-invocable-only",
+    "web-testing": "user-invocable-only",
+    "dataviz": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "init": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "ship": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "workflow-authoring": "user-invocable-only",
+    "claude-in-chrome": "user-invocable-only",
+    "run": "user-invocable-only",
+    "cua-computer-use:cua-driver": "user-invocable-only",
+    "artifact-emulator": "user-invocable-only",
+    "anthropic-skills:artifact-emulator": "user-invocable-only",
+    "built-in-browser": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "chrome-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "computer-use": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "deep-research": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "docs": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "docx": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "google-workspace": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "import-memory": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "morning": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "pdf": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "pptx": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "skill-creator": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "xlsx": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only"
+  },
+  "disableClaudeAiConnectors": true,
+  "autoCompactWindow": 150000,
+  "bashOutputMaxChars": 15000
+}

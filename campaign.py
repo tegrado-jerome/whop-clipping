@@ -1,0 +1,433 @@
+"""One card, one status file and one pre-upload check per campaign (owner 2026-11-26: stop rejections and chaos).
+
+  python campaign.py card "<campaign>"              draft the card from the rules (or show it)
+  python campaign.py approve "<campaign>"           only after the owner said ok to the card
+  python campaign.py live-checked "<campaign>" [changes...]   after reading the LIVE CR page and updating the card
+  python campaign.py check "<campaign>" <mp4> --title "..." --description "..." [--dest youtube]
+                                                    (the IP is checked by itself, every campaign: the card's vpn_country (default US) = go, else ping + FAIL)
+  python campaign.py ip "<campaign>"                IP check right before the Publish/Upload click: card's country = exit 0, else ping + exit 1
+  python campaign.py vpn "<campaign>" <CC> [<CC>...]  set the card's VPN country (2 letters, e.g. US, AE SA); default US
+                                                    pre-upload check: PASS or FAIL (never upload on FAIL)
+  python campaign.py live "<campaign>" <url>        after going live: every @tag clickable? then submit + proof steps
+  python campaign.py claim "<campaign>" --by <label>  this session owns the campaign (warns if another one does)
+  python campaign.py release "<campaign>"
+  python campaign.py log "<campaign>" <what> <detail...>   add a line to <campaign>/status.md
+  python campaign.py status "<campaign>"            show the card summary + the last status lines
+
+The card is <campaign>/card.json: posting rules (title tags, platforms, sources, length, Tier 1, proof) and the
+approved style (template, text style, edit density, approved plan). Rules found in a chat, on the live CR page or in
+Discord go into "extra_rules" right away.
+"""
+import argparse
+import html
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import find_moments as fm
+
+CARD = "card.json"
+STATUS = "status.md"
+CLAIM_HOURS = 4
+MAX_SESSIONS = 2  # clipping sessions (claimed campaigns) at once
+LIVE_HOURS = 24  # the card must be checked against the LIVE Content Rewards page at most this long ago
+SAFE = {"top": 0.04, "bottom": 0.80, "right": 0.93}  # our text must sit inside these (phone UI covers the rest)
+BIG_TEXT = 0.025  # our hook/captions are at least this tall (part of the frame height); smaller = text in the footage
+
+
+def rules_text(campaign):
+    return "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in fm.files_in(campaign / "campaign-rules")
+                     if p.suffix.lower() in fm.TEXT_EXT)
+
+
+def draft_card(campaign):
+    text = rules_text(campaign)
+    low = text.lower()
+    found = re.findall(r"(?<![\w.])[@#][A-Za-z0-9_.-]*[A-Za-z0-9_]", " ".join(
+        ln for ln in text.splitlines() if re.search(r"must|requir|include|tag|mention|caption|title|hashtag", ln, re.I)))
+    tags = sorted({t.lower(): t for t in found}.values(), key=str.lower)  # one per tag, any letter case
+    lengths = [int(n) for n in re.findall(r"(\d{1,3})\s*(?:s\b|sec|seconds)", low) if 3 <= int(n) <= 180]
+    return {
+        "campaign": campaign.name,
+        "approved_by_owner": False,
+        "platforms": [p for p, w in (("youtube", "youtube"), ("instagram", "instagram"), ("tiktok", "tiktok")) if w in low],
+        "title_must_have": tags,
+        "description_must_have": tags,
+        "on_screen_must_have": [],
+        "mention_channels": {t: "" for t in tags if t.startswith("@")},
+        "only_sources": [],
+        "length_s": [min(lengths), max(lengths)] if len(lengths) >= 2 else [10, 60],
+        "vpn_country": ["US"],
+        "tier1_vpn": bool(re.search(r"tier ?1|\bus\b.*\buk\b|united states|country", low)),
+        "draft_approval": bool(re.search(r"\bdrafts?\b.{0,60}(approv|review)", low)),
+        "proof_needed": "",
+        "banned": [],
+        "extra_rules": [],
+        "style": {"template": "T1", "text_style": "S1", "edit_density": "simple", "sfx_per_20s": [5, 9],
+                  "music": "quiet beat -16 dB", "notes": ""},
+        "approved_plan": "",
+        "checked_against": ["campaign-rules/", "live CR page (check minimums + new rules there)"],
+        "_draft_note": "Drafted by code from the rules files: Claude checks every field by reading the rules, then the owner approves.",
+    }
+
+
+def load_card(campaign):
+    f = campaign / CARD
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+
+
+def save_card(campaign, card):
+    (campaign / CARD).write_text(json.dumps(card, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def log(campaign, what, detail):
+    f = campaign / STATUS
+    if not f.is_file():
+        f.write_text(f"# {campaign.name} status (every session reads this first)\n\n| time | what | detail |\n|---|---|---|\n",
+                     encoding="utf-8")
+    with f.open("a", encoding="utf-8") as h:
+        h.write(f"| {time.strftime('%m-%d %H:%M')} | {what} | {str(detail).replace('|', '/')} |\n")
+
+
+def status_lines(campaign, n=15):
+    f = campaign / STATUS
+    return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith("| 1")][-n:] if f.is_file() else []
+
+
+def summary(card):
+    s = card["style"]
+    return "\n".join([
+        f"Card: {card['campaign']}   approved by owner: {'YES' if card['approved_by_owner'] else 'NO'}",
+        f"  platforms: {', '.join(card['platforms']) or '?'}   length: {card['length_s'][0]}-{card['length_s'][1]} s",
+        f"  title must have: {' '.join(card['title_must_have']) or 'nothing'}",
+        f"  description must have: {' '.join(card['description_must_have']) or 'nothing'}",
+        f"  on screen: {' '.join(card['on_screen_must_have']) or 'nothing'}   only sources: {', '.join(card['only_sources']) or 'any'}",
+        f"  VPN country: {'/'.join(vpn_countries(card))}   Tier 1: {'YES' if card['tier1_vpn'] else 'no'}   draft approval: {'YES' if card['draft_approval'] else 'no'}",
+        f"  proof: {card['proof_needed'] or 'none'}   banned: {', '.join(card['banned']) or 'nothing'}",
+        *[f"  extra rule: {r}" for r in card["extra_rules"]],
+        f"  style: {s['template']} {s['text_style']} {s['edit_density']}, {s['sfx_per_20s'][0]}-{s['sfx_per_20s'][1]} sfx/20 s, "
+        f"music {s['music']}" + (f", {s['notes']}" if s["notes"] else ""),
+        f"  approved plan (copy its style): {card['approved_plan'] or 'none yet (clip 1 sets it)'}",
+        f"  live CR page checked: " + (time.strftime('%m-%d %H:%M', time.localtime(card['live_checked_at']))
+                                       if card.get("live_checked_at") else "NEVER"),
+    ])
+
+
+def text_boxes(mp4):
+    """Where text sits on 4 frames: (frame time, text, top, bottom, right) as parts of the frame height/width."""
+    import reference_analysis as ra
+    dur = fm.probe_duration(mp4) or 10
+    out, tmp = [], fm.ROOT / ".cache" / "precheck"
+    tmp.mkdir(parents=True, exist_ok=True)
+    reader = ra._reader()
+    for k, t in enumerate((0.5, dur * 0.35, dur * 0.65, max(0.5, dur - 1.0))):
+        png = tmp / f"f{k}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", str(png)], check=True)
+        import cv2
+        img = cv2.imread(str(png))
+        h, w = img.shape[:2]
+        for box, txt, conf in reader.readtext(img):
+            if conf < 0.4 or len(txt.strip()) < 2 or (max(p[1] for p in box) - min(p[1] for p in box)) / h < BIG_TEXT:
+                continue
+            ys, xs = [p[1] for p in box], [p[0] for p in box]
+            out.append((t, txt, min(ys) / h, max(ys) / h, max(xs) / w))
+    return out
+
+
+def source_text(moment):
+    """Text on 4 frames of the source moment (a local file only), to tell burned-in text from ours (matched by its
+    words: the crop moves it, so its place can't be compared)."""
+    src = Path((moment or {}).get("source", ""))
+    if not src.is_file():
+        return []
+    import reference_analysis as ra
+    reader, out, tmp = ra._reader(), [], fm.ROOT / ".cache" / "precheck"
+    tmp.mkdir(parents=True, exist_ok=True)
+    a, b = float(moment.get("start", 0)), float(moment.get("end", 0)) or (fm.probe_duration(src) or 10)
+    import cv2
+    for k in range(4):
+        png = tmp / f"src{k}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a + (b - a) * (k + 0.5) / 4:.2f}", "-i", str(src),
+                        "-frames:v", "1", "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease", str(png)], check=True)
+        img = cv2.imread(str(png))
+        if img is None:
+            continue
+        h = img.shape[0]
+        out += [(k, txt, min(p[1] for p in box) / h) for box, txt, conf in reader.readtext(img) if conf >= 0.4]
+    return out
+
+
+def same_text(a, b):
+    import difflib
+    a, b = re.sub(r"\W", "", a.lower()), re.sub(r"\W", "", b.lower())
+    return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() > 0.7
+
+
+def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True):
+    card, fails, notes = load_card(campaign), [], []
+    if not card:
+        fm.fail(f'No card for {campaign.name}. Run: python campaign.py card "{campaign.name}", check it, get the owner\'s ok.')
+    if not card["approved_by_owner"]:
+        fails.append("the card is not approved by the owner yet")
+    age = (time.time() - card.get("live_checked_at", 0)) / 3600
+    if age > LIVE_HOURS:
+        fails.append(f"the card was not checked against the LIVE Content Rewards page in the last {LIVE_HOURS} h: read it "
+                     f"(Browser MCP, read-only), update the card, then python campaign.py live-checked \"{campaign.name}\" <changes>")
+    if card["platforms"] and dest not in card["platforms"]:
+        fails.append(f"{dest} is not an allowed platform ({', '.join(card['platforms'])})")
+    if fm.studio_len(title) > 100:
+        fails.append(f"title is {fm.studio_len(title)} characters as YouTube Studio counts it (max 100): cut hook words, never a tag")
+    for t in card["title_must_have"]:
+        if t.lower() not in title.lower():
+            fails.append(f"title is missing {t}")
+    if description is None:
+        notes.append("no --description given: the description was not checked")
+    else:
+        for t in card["description_must_have"]:
+            if t.lower() not in description.lower():
+                fails.append(f"description is missing {t}")
+    import word_check
+    for field, text in (("title", title), ("description", description or "")):
+        if word_check.censor(text) != text:
+            fails.append(f"uncensored swear in the {field}: write it as {word_check.censor(text)!r}")
+    mp4 = Path(mp4)
+    if not mp4.is_file():
+        fm.fail(f"No such file: {mp4}")
+    dur = fm.probe_duration(mp4) or 0
+    lo, hi = card["length_s"]
+    if not lo - 0.5 <= dur <= hi + 0.5:
+        fails.append(f"length {dur:.1f} s is outside {lo}-{hi} s")
+    side = mp4.with_suffix(".json")
+    if not side.is_file() and "_CTA" in mp4.stem:
+        side = mp4.with_name(mp4.stem.replace("_CTA", "") + ".json")
+    moment = json.loads(side.read_text(encoding="utf-8")).get("moment") if side.is_file() else None
+    if card["only_sources"]:
+        src = (moment or {}).get("source", "")
+        import publish
+        if any(s.lower() in src.lower() for s in card["only_sources"]):
+            pass
+        elif not publish.YT_ID.search(src):  # a local file name without the video id: can't tell by code
+            notes.append(f"by hand: is {Path(src).name or 'the source'} one of {', '.join(card['only_sources'])}?")
+        else:
+            fails.append(f"source {Path(src).name or '?'} is not one of the allowed sources/episodes: {', '.join(card['only_sources'])}")
+    if moment:
+        import publish
+        yt = publish.YT_ID.search(moment["source"])
+        mom = {**moment, "source_id": yt.group(1) if yt else Path(moment["source"]).stem[:40]}
+        for e in publish.read_log():
+            if e.get("type") == "post" and e.get("url") and e.get("campaign") == campaign.name \
+                    and publish.same_moment(mom, e.get("moment", {})):
+                fails.append(f"this moment is already posted: {e['url']} ({Path(e['clip']).name})")
+                break
+    else:
+        notes.append("no edit .json next to the MP4: source/duplicate not checked (check CR submissions by hand)")
+    # VPN = IP check, EVERY campaign (owner 2026-11-30): the card's country = go by itself; else phone ping, no upload
+    vpn_on, country = ip_gate(campaign.name, "pre-upload check")
+    if not vpn_on:
+        want = "/".join(vpn_countries(card))
+        fails.append(f"IP is {country or 'unknown (lookup failed)'}, not {want}: phone pinged, do NOT upload; "
+                     f"wait for a {want} IP, then rerun the check")
+    if card["draft_approval"]:
+        import publish
+        if str(mp4.resolve()) not in {e["clip"] for e in publish.read_log() if e.get("type") == "draft_approved"}:
+            fails.append("draft approval needed first: submit the draft, then python publish.py draft-approved ...")
+    if ocr:
+        burned = None  # text already in the footage (a sign, the show's own caption) is not ours: read only when needed
+        for t, txt, top, bottom, right in text_boxes(mp4):
+            where = [n for n, bad in (("top edge", top < SAFE["top"]), ("bottom 20%", bottom > SAFE["bottom"]),
+                                      ("right edge", right > SAFE["right"])) if bad]
+            if where and burned is None:
+                burned = source_text(moment)
+            if where and any(same_text(txt, b[1]) for b in burned):
+                notes.append(f"text '{txt}' at {t:.1f}s is in the source footage itself: not checked")
+                continue
+            if where:
+                fails.append(f"text '{txt}' at {t:.1f}s sits in the phone's {', '.join(where)} (covered by the app UI)")
+    for r in card["extra_rules"] + [f"banned: {b}" for b in card["banned"]]:
+        notes.append(f"by hand: {r}")
+    if card["mention_channels"]:
+        notes.append("tags must be CLICKABLE: in Studio type the @handle, pick the right channel from the pop-up "
+                     f"({', '.join(card['mention_channels'])}); after live run: python campaign.py live ...")
+    fm.say(summary(card))
+    for n in notes:
+        fm.say(f"  NOTE: {n}")
+    for f in fails:
+        fm.say(f"  FAIL: {f}")
+    fm.say("PRECHECK FAIL: do not upload. Fix the lines above." if fails else "PRECHECK PASS: ok to upload.")
+    vpn = f"VPN {'on' if vpn_on else 'off'}, IP {country or '?'}"
+    fm.say(f"  {vpn}")
+    log(campaign, "precheck " + ("FAIL" if fails else "PASS"), f"{mp4.name} ({len(fails)} problem(s)) {vpn}")
+    return not fails
+
+
+TIER1 = {"US", "GB", "CA", "AU"}
+
+
+def ip_country():
+    """This PC's public IP country (2 letters), or '' when the lookup fails: shows if the VPN is really on."""
+    try:
+        out = subprocess.run(["curl", "-s", "-m", "6", "https://ipinfo.io/country"], capture_output=True, text=True).stdout
+    except OSError:
+        return ""
+    out = out.strip().upper()
+    return out if re.fullmatch(r"[A-Z]{2}", out) else ""
+
+
+def vpn_countries(card):
+    """The VPN countries the campaign's card asks for (owner 2026-11-30: per campaign, e.g. Arabic = AE/SA); default US."""
+    want = (card or {}).get("vpn_country") or ["US"]
+    return [c.upper() for c in ([want] if isinstance(want, str) else want)]
+
+
+def ip_gate(campaign_name, step):
+    """True when the IP is in the card's vpn_country (default US) = VPN on, go without asking. Otherwise an urgent
+    phone ping and False: no upload. Run before EVERY upload and again right before the Publish/Upload click
+    (owner 2026-11-30, hard)."""
+    try:
+        want = vpn_countries(load_card(fm.find_campaign(campaign_name)))
+    except SystemExit:  # no such folder: the safe default
+        want = ["US"]
+    country = ip_country() or ip_country()  # one retry: a single failed lookup is not a verdict
+    if country in want:
+        fm.say(f"  IP check ({step}): {country}, VPN on, ok to upload")
+        return True, country
+    shown, need = country or "unknown (lookup failed)", "/".join(want)
+    import notify
+    notify.send(f"VPN off: IP is {shown}, not {need}, upload {campaign_name} waiting ({step})", urgent=True)
+    fm.say(f"  IP check ({step}): {shown}, NOT {need}. Phone pinged. Do NOT upload; wait for a {need} IP.")
+    return False, country
+
+
+def live(campaign, url):
+    card = load_card(campaign) or {"mention_channels": {}, "proof_needed": ""}
+    page = subprocess.run(["curl", "-sL", "-A", "Mozilla/5.0", url], capture_output=True, text=True, encoding="utf-8",
+                          errors="replace").stdout  # -L: youtube.com/shorts/... answers with a redirect to www
+    title = re.search(r'<meta name="title" content="([^"]*)"', page)
+    desc = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"', page)
+    posted = html.unescape(title.group(1)).lower() + " " + (desc.group(1).lower() if desc else "") if title else ""
+    bad = []
+    for tag, uc in card["mention_channels"].items():
+        if posted and not re.search(re.escape(tag.lower()) + r"(?![\w.])", posted):
+            fm.say(f"  {tag}: not in this clip's title/description, not needed")
+        elif not uc:
+            fm.say(f"  {tag}: no channel id in the card, check it by eye on the page")
+        elif uc not in page and f'"/{tag.lower()}"' not in page.lower():  # linked by channel id or by /@handle
+            bad.append(tag)
+            fm.say(f"  {tag}: NOT clickable (neither channel {uc} nor /{tag} linked on the page): fix it in Studio")
+        else:
+            fm.say(f"  {tag}: clickable")
+    log(campaign, "live", f"{url} tags {'OK' if not bad else 'NOT clickable: ' + ' '.join(bad)}")
+    fm.say("Next, now (max 20 min after going live): submit on Content Rewards from the same profile, then "
+           f"python campaign.py log \"{campaign.name}\" submitted {url}")
+    if card.get("proof_needed"):
+        fm.say(f"Proof later: {card['proof_needed']}")
+    return not bad
+
+
+def claim(campaign, by):
+    f = campaign / ".claim"
+    if f.is_file():
+        old = json.loads(f.read_text(encoding="utf-8"))
+        if old["by"] != by and time.time() - old["time"] < CLAIM_HOURS * 3600:
+            fm.say(f"WARNING: {campaign.name} is owned by '{old['by']}' since {time.strftime('%H:%M', time.localtime(old['time']))}. "
+                   "Do not work on it in this session; ask the owner.")
+            return False
+    # max 2 clipping sessions at once (owner 2026-11-26: 4-5 at once slowed every build 2-4x)
+    busy = []
+    for other in campaign.parent.glob(f"*/.claim"):
+        if other.parent == campaign:
+            continue
+        o = json.loads(other.read_text(encoding="utf-8"))
+        if time.time() - o["time"] < CLAIM_HOURS * 3600:
+            busy.append(f"{other.parent.name} ('{o['by']}', since {time.strftime('%H:%M', time.localtime(o['time']))})")
+    if len(busy) >= MAX_SESSIONS:
+        fm.say(f"STOP: {len(busy)} campaigns are already being clipped: {'; '.join(busy)}. Max {MAX_SESSIONS} at once. "
+               f"Ask the owner which one to finish; a finished one frees its slot with: python campaign.py release \"<campaign>\"")
+        return False
+    f.write_text(json.dumps({"by": by, "time": time.time()}), encoding="utf-8")
+    log(campaign, "claimed", by)
+    fm.say(f"{campaign.name} is now owned by '{by}'.")
+    for ln in status_lines(campaign):
+        fm.say("  " + ln)
+    return True
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["card", "approve", "live-checked", "check", "ip", "vpn", "live", "claim", "release", "log", "status"])
+    ap.add_argument("campaign")
+    ap.add_argument("rest", nargs="*")
+    ap.add_argument("--title")
+    ap.add_argument("--description")
+    ap.add_argument("--dest", default="youtube")
+    ap.add_argument("--vpn-on", action="store_true", help=argparse.SUPPRESS)  # old commands: the IP is checked by itself
+    ap.add_argument("--no-ocr", action="store_true")
+    ap.add_argument("--by", default="session")
+    a = ap.parse_args()
+    campaign = fm.find_campaign(a.campaign)
+    if a.cmd == "card":
+        card = load_card(campaign)
+        if not card:
+            card = draft_card(campaign)
+            save_card(campaign, card)
+            fm.say(f"Drafted {campaign / CARD} from the rules: check every field against the rules, then show the owner.")
+        fm.say(summary(card))
+    elif a.cmd == "approve":
+        card = load_card(campaign)
+        if not card:
+            fm.fail("No card yet.")
+        card["approved_by_owner"] = True
+        card.pop("_draft_note", None)
+        save_card(campaign, card)
+        log(campaign, "card approved", "owner ok")
+        fm.say(summary(card))
+    elif a.cmd == "live-checked":
+        card = load_card(campaign)
+        if not card:
+            fm.fail("No card yet.")
+        card["live_checked_at"] = time.time()
+        save_card(campaign, card)
+        log(campaign, "live rules checked", " ".join(a.rest) or "no changes")
+        fm.say(summary(card))
+    elif a.cmd == "check":
+        if not a.rest or a.title is None:
+            fm.fail("Give the MP4 and --title (and --description).")
+        sys.exit(0 if check(campaign, a.rest[0], a.title, a.description, a.dest, a.vpn_on, not a.no_ocr) else 1)
+    elif a.cmd == "ip":
+        ok, country = ip_gate(campaign.name, " ".join(a.rest) or "right before Publish")
+        log(campaign, "ip check " + ("PASS" if ok else "FAIL"), country or "?")
+        sys.exit(0 if ok else 1)
+    elif a.cmd == "vpn":
+        card = load_card(campaign)
+        if not card:
+            fm.fail("No card yet.")
+        codes = [c.upper() for c in a.rest]
+        if not codes or not all(re.fullmatch(r"[A-Z]{2}", c) for c in codes):
+            fm.fail("Give 2-letter country codes, e.g.: vpn \"<campaign>\" AE SA")
+        card["vpn_country"] = codes
+        save_card(campaign, card)
+        log(campaign, "vpn country", "/".join(codes))
+        fm.say(summary(card))
+    elif a.cmd == "live":
+        sys.exit(0 if live(campaign, a.rest[0]) else 1)
+    elif a.cmd == "claim":
+        sys.exit(0 if claim(campaign, a.by) else 1)
+    elif a.cmd == "release":
+        (campaign / ".claim").unlink(missing_ok=True)
+        log(campaign, "released", "")
+    elif a.cmd == "log":
+        log(campaign, a.rest[0], " ".join(a.rest[1:]))
+    elif a.cmd == "status":
+        card = load_card(campaign)
+        fm.say(summary(card) if card else "No card yet.")
+        for ln in status_lines(campaign):
+            fm.say("  " + ln)
+
+
+if __name__ == "__main__":
+    main()

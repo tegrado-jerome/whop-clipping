@@ -1,0 +1,10 @@
+{
+  "campaigns": {
+    "example-campaign": {
+      "youtube": "yt-token-name",
+      "instagram": "ig-token-name"
+    }
+  },
+  "youtube_token_dirs": ["secrets/youtube", "../clipflow/data/secrets/yt"],
+  "google_client": ["secrets/google_client.json", "../clipflow/data/secrets/google_client.json"]
+}

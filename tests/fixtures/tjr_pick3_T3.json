@@ -1,0 +1,256 @@
+{
+  "template": "T3",
+  "style": "S4",
+  "clips": [
+    {
+      "clip_number": 1,
+      "trim_start": 16.28,
+      "trim_end": 35.24,
+      "subject_x": 0.55,
+      "cut_out": [],
+      "hook_text": "Want a couple hundred bucks? 💵",
+      "hook_highlight_words": [
+        "bucks?"
+      ],
+      "in_app_song": "Upbeat energetic hip-hop beat",
+      "highlight_words": [],
+      "events": [
+        {
+          "type": "emoji_popup",
+          "time": 17.01,
+          "sync_word": "bucks?",
+          "position": "on",
+          "duration_s": 1.2,
+          "content": "💵",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "3-5 emoji_popup on concrete words"
+        },
+        {
+          "type": "emoji_popup",
+          "time": 22.59,
+          "sync_word": "profits.",
+          "position": "on",
+          "duration_s": 1.0,
+          "content": "📈",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "3-5 emoji_popup on concrete words"
+        },
+        {
+          "type": "emoji_popup",
+          "time": 26.09,
+          "sync_word": "money?",
+          "position": "on",
+          "duration_s": 1.0,
+          "content": "💰",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "3-5 emoji_popup on concrete words"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 27.37,
+          "sync_word": "sure?",
+          "position": "on",
+          "duration_s": 0.8,
+          "content": "1.15",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "rapid zoom punch on snatch"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 30.92,
+          "sync_word": "wait,",
+          "position": "on",
+          "duration_s": 0.7,
+          "content": "1.0",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "sfx/videoeditingsfx/impacts/impact_hit_1.mp3",
+          "copies": "retention: gap over 3 s"
+        },
+        {
+          "type": "emoji_popup",
+          "time": 32.16,
+          "sync_word": "500",
+          "position": "on",
+          "duration_s": 1.2,
+          "content": "🤑",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "3-5 emoji_popup on concrete words"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 32.16,
+          "sync_word": "500",
+          "position": "on",
+          "duration_s": 0.9,
+          "content": "1.12",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "",
+          "copies": "payoff punch"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 21.09,
+          "sync_word": "Take",
+          "position": "on",
+          "duration_s": 0.7,
+          "content": "1.0",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "sfx/videoeditingsfx/impacts/impact_hit_1.mp3",
+          "copies": "retention: gap over 3 s"
+        },
+        {
+          "type": "zoom_punch",
+          "time": 33.08,
+          "sync_word": "bucks.",
+          "position": "on",
+          "duration_s": 0.7,
+          "content": "1.0",
+          "source_time": -1,
+          "screen_x": 0,
+          "screen_y": 0,
+          "sfx_file": "sfx/videoeditingsfx/impacts/impact_hit_1.mp3",
+          "copies": "retention: gap over 3 s"
+        }
+      ],
+      "music_file": "music/Hop Hip - Kwon.mp3",
+      "music_volume": 0.1,
+      "sfx": [
+        {
+          "time": 17.0,
+          "file": "sfx/meme/cash-register.mp3",
+          "sync_word": "bucks?",
+          "position": "on",
+          "max_s": 1.3,
+          "loudness": "medium",
+          "why": "Highlights the offer of cash and syncs with the emoji pop-up."
+        },
+        {
+          "time": 18.9,
+          "file": "sfx/meme/record-scratch.mp3",
+          "sync_word": "No.",
+          "position": "on",
+          "max_s": 0.7,
+          "loudness": "medium",
+          "why": "Comedic needle scratch when the passerby immediately rejects free money."
+        },
+        {
+          "time": 20.47,
+          "file": "sfx/videoeditingsfx/impacts/impact_hit_1.mp3",
+          "sync_word": "serious.",
+          "position": "on",
+          "max_s": 1.8,
+          "loudness": "medium",
+          "why": "retention punch on his insistence"
+        },
+        {
+          "time": 22.6,
+          "file": "sfx/videoeditingsfx/ui/apple_pay_success.mp3",
+          "sync_word": "profits.",
+          "position": "on",
+          "max_s": 1.5,
+          "loudness": "medium",
+          "why": "Transaction chime syncing with the profit emoji pop-up as cash is handed over."
+        },
+        {
+          "time": 24.45,
+          "file": "sfx/videoeditingsfx/ui/success.mp3",
+          "sync_word": "Congratulations.",
+          "position": "on",
+          "max_s": 1.8,
+          "loudness": "medium",
+          "why": "Rewarding chime on handing over the cash to the winning couple."
+        },
+        {
+          "time": 26.1,
+          "file": "sfx/videoeditingsfx/ui/pop_sound.mp3",
+          "sync_word": "money?",
+          "position": "on",
+          "max_s": 0.6,
+          "loudness": "soft",
+          "why": "Clean pop effect supporting the money emoji pop-up."
+        },
+        {
+          "time": 27.4,
+          "file": "sfx/meme/vine-boom.mp3",
+          "sync_word": "sure?",
+          "position": "on",
+          "max_s": 1.2,
+          "loudness": "medium",
+          "why": "Vine boom when stranger snatches the cash."
+        },
+        {
+          "time": 28.56,
+          "file": "sfx/videoeditingsfx/whoosh-transitions/fast_whoosh.mp3",
+          "sync_word": "Okay.",
+          "position": "on",
+          "max_s": 0.8,
+          "loudness": "soft",
+          "why": "Quick whoosh into the next clip instead of repeating another heavy impact."
+        },
+        {
+          "time": 32.2,
+          "file": "sfx/meme/shocked.mp3",
+          "sync_word": "500",
+          "position": "on",
+          "max_s": 1.4,
+          "loudness": "loud",
+          "why": "Dramatic realization sting and emoji pop-up on discovering he handed out 500 bucks."
+        },
+        {
+          "time": 34.9,
+          "file": "sfx/meme/huh.mp3",
+          "sync_word": "what?",
+          "position": "on",
+          "max_s": 0.3,
+          "loudness": "medium",
+          "why": "Puzzled closer sound punctuating his final confused reaction."
+        },
+        {
+          "time": 29.74,
+          "file": "sfx/videoeditingsfx/impacts/impact_hit_1.mp3",
+          "sync_word": "",
+          "position": "on",
+          "why": "retention: nothing new for over 2 s"
+        }
+      ],
+      "title": "Giving away free casino winnings to strangers in Vegas 💵",
+      "caption": "TJR handing out his gambling profits to strangers in Vegas! #TJR",
+      "skipped_for_rules": [],
+      "flash_forward": {
+        "start": 34.08,
+        "end": 35.24,
+        "why": "the payoff line, shown first"
+      },
+      "context_tag": "Giving away Vegas winnings",
+      "word_fixes": [
+        {
+          "start": 27.13,
+          "heard": "Your shirt.",
+          "said": "You're sure?"
+        }
+      ],
+      "music_start_s": 6
+    }
+  ]
+}
