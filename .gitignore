@@ -16,6 +16,13 @@
 !/tests/
 !/secrets/
 
+# Sound library: the method (taste, notes format, layout) only — never the audio
+!/audio-library/
+/audio-library/*
+!/audio-library/README.md
+!/audio-library/sound-taste.md
+!/audio-library/sounds.example.json
+
 # Agent config: hooks + settings only (no usage backups, no session state)
 /.claude/*
 !/.claude/

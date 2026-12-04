@@ -20,10 +20,30 @@ campaign data, no footage, no account credentials and no published clips.
 | Campaign gates | `campaign.py` (card, live rules, pre-upload check, log), `prebuild.py`, `tools_lock.py`, `lowcpu.py` |
 | Housekeeping | `progress.py`, `retro.py`, `hdr_fix.py` |
 | Rules | `AGENTS.md` (the operating manual), `docs/`, `templates/standard-plan-T15.json` |
-| Setup | `templates/campaign/` (per-campaign skeleton), `docs/models.md`, `requirements.txt` |
+| Setup | `templates/campaign/` (per-campaign skeleton), `docs/models.md`, `docs/assets.md`, `requirements.txt` |
 
 `AGENTS.md` is the source of truth for how a clip is made: the script method, the standard edit, the text rules,
 the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it before running anything.
+
+## The pipeline, stage by stage
+
+| Stage | Where it lives | You supply |
+|---|---|---|
+| **Find campaigns** | `AGENTS.md` (joining, one account per person), `cr_submit.py` / `browser.py` for Content Rewards | a Content Rewards account, one browser profile, the campaign links |
+| **Read the rules** | `campaign.py card` / `approve` / `live-checked`, `templates/campaign/campaign-rules/` | the campaign's own rules text, pasted unedited |
+| **The gate** | `campaign.py check` (tags, length, banned items, VPN country, safe zone, already-posted) | the final file, exact title and description |
+| **Find moments** | `topic_scan.py` (default), `gemini_watch.py` (watch + listen), `find_moments.py` (older shortlist) | episode links or local files in `resource-materials/` |
+| **Write the script** | `templates/shorts-method.md`, the code gate inside `topic_scan.py` | — |
+| **Cut** | `context_clip.py` (word-aligned spans, crossfaded joins, whole words) | the source at best quality |
+| **Visuals** | `broll_finder.py` (YouTube/Pixabay/Wikimedia, cached per name), `card_logo.py` (photo card), `reframe.py`, `templates/layouts.json` | `broll-library/` fills itself; campaign `brand-assets/` if any |
+| **Edits** | `edit_template.py` (T15 standard), `prebuild.py`, `make_clip.py` to chain them | a plan, copied from `templates/standard-plan-T15.json` |
+| **Sound fx** | `make_clip.py`'s sfx map, `audio-library/` + `sound-taste.md`, `sfx_study.py`, `sound_cards.py`, `sound_split.py` | your own licensed sfx pack |
+| **Music** | plan keys `music_file` / `music_volume` / `no_music` + `in_app_song` (see `docs/assets.md`) | the track |
+| **Review** | `strip.py` (frame + waveform sheets), a neutral Whisper listen at every join, the sync table, `AGENTS.md`'s Epiphany comparison | reference frames in `benchmarks/epiphany/` |
+| **Upload** | `publish.py` (YouTube + Instagram), `phone_post.py` (phone, in-app sound), `campaign.py ip` before and at publish | OAuth tokens, a US VPN, the channel choice |
+| **Submit** | `cr_submit.py` or Browser MCP, then `campaign.py live` + `log` | the post link |
+| **Learn** | `retro.py` + `templates/workflow-lessons.template.md` | two days of post analytics |
+
 
 ## Requirements
 
