@@ -82,7 +82,7 @@ One font for hook and captions; hook and captions in normal case; no commas/full
 
 ## Moment finder (older shortlist tool; topic_scan is the default)
 "Find me a good moment for [campaign]": match the folder (case/spaces don't matter; none fits = list folders and ask), then `python find_moments.py "<campaign>"` (background). `--pick 2` = backup 1, `--more N` (+ `--focus "<kind>"`, `--only part4`), `--list`, `--captions` (YouTube captions), `--add <url> <start_s> <end_s> <feeling> <score> "<stop 0-2 s>" "<value 3 s to end>"`. Big raw files go to Gemini as small proxies.
-When I send campaign links instead of folders: a read-only task in Chrome profile 01 (jeromeclipping01) saves the rules as .md in `<campaign>/campaign-rules/` and footage links in `<campaign>/resource-materials/footage-links.md`. Never submit or post. Joining a campaign is allowed, in Browser MCP profile 01 only.
+When I send campaign links instead of folders: a read-only task in Chrome profile 01 saves the rules as .md in `<campaign>/campaign-rules/` and footage links in `<campaign>/resource-materials/footage-links.md`. Never submit or post. Joining a campaign is allowed, in Browser MCP profile 01 only.
 
 ## Publish what I select (YouTube Shorts / Instagram Reels)
 **VPN WINDOW (owner 2026-12-04, HARD, every campaign, upload path and session):** US VPN is needed ONLY for uploading: check the IP BEFORE the file is dragged/selected into upload (not US = don't start), stay on US VPN during the upload up to Publish (check again right before Publish), and keep it on until 1 MIN AFTER it is published (check it is still US then). After that minute nothing needs the VPN. Gemini moment finding and scanning need no VPN.
@@ -100,13 +100,13 @@ When I send campaign links instead of folders: a read-only task in Chrome profil
 - `python publish.py log [<campaign>]` = what was posted and submitted.
 
 ## Submit to Content Rewards
-- When I send a post link ("submit this"): submit it in my jeromeclipping01 Chrome with Browser MCP (server `browsermcp`, extension connected in that profile). Open the campaign's contentrewards.com link from `campaign-rules/`, click Submit clip, paste the link, confirm, check the submissions page. `.claude/hooks/browsermcp-pace.py` adds human pauses, types in small chunks, blocks `eval`, and stops on CAPTCHA/warnings. Never use `eval`. Joining a campaign by hand in Browser MCP 01 is allowed (owner 2026-11-18). Not connected = fall back to `python cr_submit.py "<campaign>" <link>` (agent browser).
+- When I send a post link ("submit this"): submit it in my Chrome profile 01 with Browser MCP (server `browsermcp`, extension connected in that profile). Open the campaign's contentrewards.com link from `campaign-rules/`, click Submit clip, paste the link, confirm, check the submissions page. Follow the browser safety rules below. Never use `eval`. Joining a campaign by hand in Browser MCP 01 is allowed (owner 2026-11-18). Not connected = fall back to `python cr_submit.py "<campaign>" <link>` (agent browser).
 - With `--submit`, each link is submitted to the campaign (the contentrewards.com link in `campaign-rules/`) as soon as it is live, then checked on the submissions page. Report status per link. "Couldn't confirm when this went live" = it waits 2-7 min and retries the same link (never a new post).
 - By hand: `python cr_submit.py "<campaign>" <link>` (`--dry-run` only checks the page).
 - It stops at once (status `blocked`) on CAPTCHA, unusual activity, signed out, or not joined. Then touch nothing and tell me. It never joins a campaign.
 
 ## Agent browser (fallback only)
-- Browser MCP is the only browser tool (profiles jeromeclipping01/02/03). Playwright MCP is removed; don't add it back. Content Rewards is only ever used in 01 (one account per person).
+- Browser MCP is the only browser tool (profiles 01, 02, 03). Playwright MCP is removed; don't add it back. Content Rewards is only ever used in 01 (one account per person).
 - Several profiles at once: one agent session per profile, `browser use "<profile>"` first. The pace hook gives one call at a time across all sessions with a random 1-2.5 s gap, so two profiles never act in the same second; never work around it. Profiles do different things, not mirrored steps.
 - `cr_submit.py` uses its own Chrome (`.browser-profile/`, 127.0.0.1:9333), separate from my Chrome. Starts minimized; never bring it to the front. `python browser.py` starts it; `python browser.py signin` shows it for my one-time sign-in.
 - Inspect or fix the Content Rewards form with Browser MCP (update selectors in `cr_submit.py` if the form changes). Read with snapshots; real clicks/typing only, never `eval`. Human pace, few actions; same stop rules as above.
