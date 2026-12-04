@@ -1,6 +1,6 @@
 # models and external binaries
 
-Nothing heavy is committed. Put these where the tools expect them.
+The MediaPipe models used by `reframe.py` are committed. Other optional models and binaries are described below.
 
 ## ffmpeg / ffprobe
 
@@ -10,6 +10,21 @@ On `PATH`. Check with `ffmpeg -version`. Every render, crop, crossfade and loudn
 
 On `PATH` (`yt-dlp --version`). Used by `find_moments.py`, `topic_scan.py`, `broll_finder.py`, `channel_scout.py`
 and `channel_study.py` to list and fetch YouTube sources and b-roll candidates.
+
+## Concat renderer
+
+Rendering with `edit_template.py` uses the Concat desktop application in headless MCP mode. Install Concat
+separately; it is not a Python package and is not included in this repository. It is free and open source, with
+builds for Windows, macOS and Linux from its GitHub releases (the same app that was previously published as
+WolfCut). The editor looks for `C:\Program Files\Concat\concat.exe` by default — that is where the `.msi`
+installs; the per-user setup `.exe` lands in `%LOCALAPPDATA%\Programs\Concat`, so set `CONCAT_EXE` to that
+`concat.exe` instead. Mac and Linux: install from the release artefacts and point `CONCAT_EXE` at the binary.
+
+Without it the build stops before rendering with:
+`STOP: Concat not found at <path>. Set CONCAT_EXE to concat.exe.`
+The application must support the `--mcp headless` interface used by the editor. Concat only permits project
+output under the current user's profile, so set `EDITS_DIR` to a folder inside that profile (for example,
+`~/Videos/whop-clipping`). An output path outside the permitted profile is refused by Concat.
 
 ## Whisper
 

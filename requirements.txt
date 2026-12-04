@@ -9,6 +9,7 @@ easyocr>=1.7               # reading text inside frames (safe zone / watermark c
 
 # Optional, per stage
 playwright>=1.40           # cr_submit.py fallback browser
+google-genai>=1.0          # channel_study.py
 # torch + torchaudio (CPU build) are needed only by sound_split.py, which drives Bandit
 # voice separation from tools/bandit — see docs/models.md.
 
