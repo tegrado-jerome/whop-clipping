@@ -127,7 +127,7 @@ def transcript_lines(words):
 
 
 def frame_sheet(clip, out):
-    """One frame per second of the clip, with its time, in one picture (for Claude to see the action)."""
+    """One frame per second of the clip, with its time, in one picture for visual review."""
     from PIL import Image, ImageDraw
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
@@ -148,9 +148,9 @@ def frame_sheet(clip, out):
 
 
 def brief(campaign, clips, layout_code, style_code, t0, quick=False):
-    """Everything Claude needs to write the summary, hook and plan itself (owner 2026-11-16: each AI does what it is
+    """Everything the active agent needs to write the summary, hook and plan itself (owner 2026-11-16: each AI does what it is
     best at; Gemini only watches): Gemini's first word listen + OpenAI's second listen + the story (cached), all clips
-    at once; then per clip the timed transcript, a 1-frame-a-second sheet, and a draft plan Claude fills in."""
+    at once; then per clip the timed transcript, a 1-frame-a-second sheet, and a draft plan for the active agent to fill in."""
     if quick:  # suggesting picks (owner 2026-11-26, speed): no listens; the story only when it is already cached
         ctxs = []
         for c in clips:
@@ -812,7 +812,7 @@ def main():
         stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Edit clips with a saved template and text style, in Concat.")
     ap.add_argument("campaign")
-    ap.add_argument("template", help="T1-T9 (see templates/layouts.json), or 'brief' (alias summary): word check + story + transcript + frames + draft plan for Claude")
+    ap.add_argument("template", help="T1-T9 (see templates/layouts.json), or 'brief' (alias summary): word check + story + transcript + frames + draft plan for agent review")
     ap.add_argument("clips", nargs="+", help="pick numbers or .mp4 paths")
     ap.add_argument("--style", help="S1-S5 text style (default: the template's own)")
     ap.add_argument("--brief-template", help="brief: the template the draft plan is for (default T2)")
@@ -833,7 +833,7 @@ def main():
                     "listens (~20 s): for suggesting picks; run the full brief on the owner's pick")
     ap.add_argument("--teaser", action="store_true", help="open on the peak (flash-forward); default: the story in order")
     ap.add_argument("--review", action="store_true", help="run Gemini's cold-viewer story review (off by default: "
-                    "Claude does the story check; it missed the kitchen jump and added fake facts)")
+                    "the active agent does the story check; earlier automated reviews missed scene jumps and added fake facts)")
     ap.add_argument("--skip-sound-check", action="store_true", help="with --plan: build even if the sounds are thin")
     ap.add_argument("--check-only", action="store_true", help="with --plan: run every pre-build check, print them all, "
                     "build nothing (seconds; the join listen is one Gemini call)")
@@ -847,14 +847,13 @@ def main():
     ap.add_argument("--apply-review", action="store_true",
                     help="rebuild with the review's fixes (default: only report them; its fixes once added fake facts)")
     ap.add_argument("--plan-only", action="store_true",
-                    help="save Gemini's plan (words checked, no sound design) and stop: Claude writes the sounds, "
-                         "then build with --plan ... --no-listen")
+                    help="save Gemini's plan (words checked, no sound design) and stop for the active agent to write the sounds")
     args = ap.parse_args()
     global TEASER
     TEASER = args.teaser
     args.review = args.review or args.apply_review
     t0 = time.time()
-    if args.template.lower() in ("brief", "summary"):  # Claude writes the summary, hook and plan from this
+    if args.template.lower() in ("brief", "summary"):  # the active agent writes the summary, hook and plan from this
         campaign = fm.find_campaign(args.campaign)
         prep_clips.wait(campaign, fm.say)
         progress.log(campaign, f"brief {' '.join(args.clips)} start")

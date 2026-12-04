@@ -165,13 +165,13 @@ def find_campaign(name):
 # ---------- gemini helpers ----------
 
 def client():
-    """No API keys on this PC (owner 2026-12-03): Gemini is off. Callers get None and skip their AI listen/pick."""
+    """Return no hosted model client; the active agent handles candidate review when needed."""
     return None
 
 
 def upload(gem, path, mime):
     if gem is None:
-        fail("No AI API keys on this PC (owner 2026-12-03): this step needs Gemini and is switched off. Claude must do it by hand (transcript/frames).")
+        fail("No hosted model client is configured. Review the saved transcript/frames with your active agent, then add a pick with --add.")
     for attempt in range(3):  # the upload connection sometimes drops; retry it
         try:
             f = gem.files.upload(file=str(path), config={"mime_type": mime, "display_name": path.name[:120]})
@@ -245,37 +245,9 @@ def upload_source(gem, path, mime):
     return f
 
 
-def ask_claude(parts, schema, label, t0):
-    """Text-only questions go to the Claude Code subscription (no API key): `claude -p`, Sonnet, no tools, JSON schema."""
-    import shutil, subprocess, tempfile
-    imgs = [p["path"] for p in parts if p.get("type") == "image"]
-    prompt = "\n\n".join(p["text"] if p.get("type") == "text" else f"[IMAGE: open {p['path']} with the Read tool]"
-                         for p in parts)
-    if imgs:
-        prompt = "Open every [IMAGE] file below with the Read tool and look at it before you answer.\n\n" + prompt
-    for attempt in range(3):
-        say(f"  {label} (Claude)... ({elapsed(t0)})")
-        r = subprocess.run([shutil.which("claude") or "claude", "-p", "--model", "sonnet", "--effort", "medium", "--tools", "Read" if imgs else "",
-                            *(["--allowedTools", "Read", "--add-dir", os.path.commonpath(imgs) if len(imgs) > 1 else os.path.dirname(imgs[0])] if imgs else []),
-                            "--no-session-persistence",
-                            "--disable-slash-commands", "--output-format", "json", "--json-schema", json.dumps(schema)],
-                           input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=tempfile.gettempdir(), timeout=900)
-        try:
-            out = json.loads(r.stdout)
-            if out.get("structured_output") is not None:
-                return out["structured_output"]
-            return json.loads(out["result"])
-        except Exception:
-            if attempt == 2:
-                raise RuntimeError("Claude answer was not valid JSON: " + (r.stdout or r.stderr)[:300])
-            time.sleep(5)
-
-
 def ask(gem, parts, schema, label, t0):
     if gem is None:
-        if all(p.get("type") in ("text", "image") for p in parts):
-            return ask_claude(parts, schema, label, t0)
-        fail("No AI API keys on this PC (owner 2026-12-03): this step needs to watch video/audio and is off. Claude must do it by hand (frames/transcript).")
+        fail(f"No hosted model client is configured for '{label}'. Use your active agent to review the saved materials and enter the result manually.")
     for attempt in range(4):  # "server disconnected" on the start call lost whole builds: retry it too
         try:
             it = gem.interactions.create(
@@ -675,13 +647,13 @@ def prep_in_background(campaign, numbers):
 
 
 def captions(campaign, t0):
-    """Talking videos (owner 2026-11-16: Claude finds moments in what is said; Gemini only watches action videos):
+    """Talking videos: the active agent finds moments in what is said; hosted video analysis is a separate optional path:
     each YouTube link's own captions as timed lines in previews/captions/<title>.md, in seconds. No Gemini call."""
     links = re.findall(r"https?://\S+", (campaign / "resource-materials" / LINKS_FILE).read_text(encoding="utf-8"))
     out_dir = campaign / "previews" / "captions"
     out_dir.mkdir(parents=True, exist_ok=True)
     saved = [f for f in (caption_file(url, out_dir) for url in links) if f]
-    say(f"  Done in {elapsed(t0)}. Claude reads these and adds picks with --add.")
+    say(f"  Done in {elapsed(t0)}. Review the captions with your active agent and add picks with --add.")
     return saved
 
 
@@ -718,7 +690,7 @@ FEELINGS = ("shock", "laugh", "anger", "awe", "suspense", "cringe", "excitement"
 
 
 def add_pick(campaign, url, start, end, feeling, score, stop, value, t0):
-    """A moment Claude picked from the captions, added to the shortlist and cut (the same as Gemini's picks).
+    """A moment selected by the active agent from captions, added to the shortlist and cut (the same as hosted-model picks).
     Same bar as Gemini's: one clear feeling, what stops the scroll in the first 2 s, what is worth watching from 3 s
     to the end (incl. the payoff), score 7+ (owner 2026-11-18)."""
     if feeling.split()[0].lower().strip(",:") not in FEELINGS:
@@ -737,11 +709,11 @@ def add_pick(campaign, url, start, end, feeling, score, stop, value, t0):
                              capture_output=True, text=True).stdout.strip() or fail(f"ffprobe could not read {src}")
         url, info = str(src), {"dur": float(dur), "title": src.name}
     path = campaign / "previews" / "shortlist.json"
-    data = load_shortlist(campaign) if path.is_file() else {"model": "claude", "rules": "", "picks": []}
+    data = load_shortlist(campaign) if path.is_file() else {"model": "active-agent", "rules": "", "picks": []}
     data["picks"].append({"source": url, "file": info["title"], "start": float(start), "end": float(end),
                           "duration": info["dur"], "emotion": feeling, "opening": stop, "payoff": value,
                           "why_it_fits": "", "score": score,
-                          "found_by": "claude"})
+                          "found_by": "active-agent"})
     data["created"] = time.strftime("%Y-%m-%d %H:%M")
     (campaign / "previews").mkdir(exist_ok=True)
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -764,10 +736,10 @@ def main():
     ap.add_argument("--no-open", action="store_true", help="(default now) save the rough cut without opening it")
     ap.add_argument("--open", action="store_true", help="open the rough cut (previews stay closed by default)")
     ap.add_argument("--captions", action="store_true",
-                    help="talking videos: save each link's YouTube captions for Claude to pick moments (no Gemini)")
+                    help="talking videos: save each link's YouTube captions for active-agent review (no hosted model)")
     ap.add_argument("--add", nargs=7, metavar=("URL", "START_S", "END_S", "FEELING", "SCORE", "STOP_0_2S", "VALUE_3S_TO_END"),
                     action="append",
-                    help="add a moment Claude picked (seconds); score under 7 is refused; repeat for more; "
+                    help="add a moment selected by the active agent (seconds); score under 7 is refused; repeat for more; "
                          "then prepares them in the background")
     args = ap.parse_args()
     t0 = time.time()

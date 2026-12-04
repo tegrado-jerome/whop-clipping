@@ -2,12 +2,9 @@
 
 `AGENTS.md` is the canonical, agent-neutral guide. The clipping workflow is implemented as Python scripts and JSON/Markdown campaign data, so any CLI with filesystem access and Python can use the same core system. Keep model choice separate from workflow rules. Agent neutrality does not guarantee every CLI has browser access, background jobs, image/video inspection, or the ability to listen to audio; check those capabilities before a dependent step.
 
-## Setup by agent
+## Setup for any agent
 
-- **Codex CLI:** reads `AGENTS.md` files from the repository path hierarchy and applies them as project instructions.
-- **OpenCode:** discovers and loads repository `AGENTS.md` files by default. Check that you launched OpenCode with this folder as its workspace.
-- **Mistral Vibe CLI:** loads `AGENTS.md` from the working directory up to its trusted folder. Start it inside this repository (and make sure the repository is trusted). Other Mistral-branded CLIs may be different; if yours does not discover `AGENTS.md`, configure its project instruction to read the file each session. Do not paste secrets into prompts.
-- **Command Goat or any other command runner:** start it in this repository, provide `AGENTS.md` as its instruction/context file, and allow it to run the repository's Python commands. If it cannot read a project guide or execute shell commands, it can still help with review and planning, but cannot run the pipeline.
+Start the agent in this repository. If it does not discover `AGENTS.md` automatically, configure its project instructions to read that file at the start of each session. Confirm it can run the repository's Python commands. If it cannot read local files or execute shell commands, it can still help with review and planning, but cannot run the pipeline. Do not paste secrets into prompts.
 
 For any named or custom agent, confirm that it starts in this workspace, can read the project guide, and can run local shell commands. If instruction discovery is unclear, explicitly tell it to read `AGENTS.md` before doing work. Provider-specific entry points should only point to the shared guide.
 
@@ -17,7 +14,7 @@ For any named or custom agent, confirm that it starts in this workspace, can rea
 
 ## What is shared and what is agent-specific
 
-| Shared by every CLI | Depends on the installed agent/tooling |
+| Shared project behavior | Depends on the installed agent/tooling |
 |---|---|
 | `AGENTS.md`, campaign cards/rules/status, Python scripts, templates, locks, publish log | Automatic instruction-file discovery |
 | Clip finding, editing, checks, logs, local Whisper/Gemini workflow | Background jobs and completion notifications |
