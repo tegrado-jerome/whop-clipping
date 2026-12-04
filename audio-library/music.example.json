@@ -1,0 +1,9 @@
+{
+ "_note": "YouTube Audio Library tracks (see LICENSE.md). beat_start_s = where the full beat comes in; set the plan's music_start_s to it. score = Gemini 1-10 fit as a quiet beat under a viral talking clip (benchmarks: dark ambient drone, chill boom bap / lo-fi, neo-soul). Only use: true.",
+ "music/your-track.mp3": {
+  "mood": "",
+  "beat_start_s": 0,
+  "score": 0,
+  "use": false
+ }
+}
