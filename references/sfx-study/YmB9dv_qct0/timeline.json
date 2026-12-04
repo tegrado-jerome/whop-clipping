@@ -1,0 +1,541 @@
+{
+ "measured": {
+  "length_s": 14.8,
+  "band": {
+   "top": 0.219,
+   "bottom": 0.781
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "popup",
+    "t": 6.2,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "popup",
+    "t": 7.0,
+    "what": "something appears/changes top-centre"
+   },
+   {
+    "type": "popup",
+    "t": 8.9,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "cut",
+    "t": 13.1,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 13.4,
+    "what": "new shot"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.77,
+    "strength": 3.0,
+    "in_word": false,
+    "vs_voice_db": -14.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.05,
+    "strength": 3.1,
+    "in_word": false,
+    "vs_voice_db": -8.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.91,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -10.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 4.47,
+    "strength": 3.8,
+    "in_word": false,
+    "vs_voice_db": -12.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.03,
+    "strength": 2.8,
+    "in_word": false,
+    "vs_voice_db": -17.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.6,
+    "strength": 2.9,
+    "in_word": false,
+    "vs_voice_db": -15.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 6.46,
+    "strength": 3.1,
+    "in_word": false,
+    "vs_voice_db": -13.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.0,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -11.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.16,
+    "strength": 3.4,
+    "in_word": false,
+    "vs_voice_db": -14.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.97,
+    "strength": 4.5,
+    "in_word": false,
+    "vs_voice_db": -11.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.42,
+    "strength": 9.2,
+    "in_word": false,
+    "vs_voice_db": 79.9
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -12.5,
+   "music_vs_voice_db": -11.5,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.298,
+    "size": 0.0232,
+    "color": "#f8f8f8",
+    "highlight_color": "#d4010d",
+    "uppercase": true,
+    "lines": 1,
+    "top": -0.298,
+    "bottom": -0.298,
+    "text": "THIS 93.SM CAR HAS A GHOST MODE?!"
+   },
+   "captions": {
+    "center_y": 0.054,
+    "size": 0.0309,
+    "color": "#31fff3",
+    "highlight_color": null,
+    "uppercase": false,
+    "words_per_caption": 1,
+    "changes_per_s": 1.42,
+    "cycle": [
+     "#5df824",
+     "#28ffef",
+     "#f7ff31",
+     "#fdfbf7"
+    ]
+   }
+  },
+  "per_10s": {
+   "cut": 1.4,
+   "zoom_punch": 0.0,
+   "flash": 0.0,
+   "popup": 2.0,
+   "sound_hit": 7.4
+  }
+ },
+ "words": [
+  {
+   "w": "I",
+   "s": 0.04,
+   "e": 0.06
+  },
+  {
+   "w": "wanna",
+   "s": 0.12,
+   "e": 0.28
+  },
+  {
+   "w": "show",
+   "s": 0.28,
+   "e": 0.38
+  },
+  {
+   "w": "you",
+   "s": 0.42,
+   "e": 0.48
+  },
+  {
+   "w": "guys",
+   "s": 0.54,
+   "e": 0.76
+  },
+  {
+   "w": "a",
+   "s": 0.78,
+   "e": 0.8
+  },
+  {
+   "w": "couple",
+   "s": 0.8,
+   "e": 1.0
+  },
+  {
+   "w": "tricks",
+   "s": 1.06,
+   "e": 1.36
+  },
+  {
+   "w": "that",
+   "s": 1.4,
+   "e": 1.54
+  },
+  {
+   "w": "this",
+   "s": 1.62,
+   "e": 1.74
+  },
+  {
+   "w": "car",
+   "s": 1.78,
+   "e": 1.88
+  },
+  {
+   "w": "can",
+   "s": 1.92,
+   "e": 2.02
+  },
+  {
+   "w": "do.",
+   "s": 2.08,
+   "e": 2.14
+  },
+  {
+   "w": "So",
+   "s": 2.24,
+   "e": 2.32
+  },
+  {
+   "w": "first",
+   "s": 2.38,
+   "e": 2.58
+  },
+  {
+   "w": "of",
+   "s": 2.6,
+   "e": 2.64
+  },
+  {
+   "w": "all,",
+   "s": 2.7,
+   "e": 2.8
+  },
+  {
+   "w": "everything's",
+   "s": 3.14,
+   "e": 3.5
+  },
+  {
+   "w": "controlled",
+   "s": 3.52,
+   "e": 3.9
+  },
+  {
+   "w": "by",
+   "s": 3.94,
+   "e": 4.02
+  },
+  {
+   "w": "this",
+   "s": 4.08,
+   "e": 4.24
+  },
+  {
+   "w": "little",
+   "s": 4.26,
+   "e": 4.46
+  },
+  {
+   "w": "remote.",
+   "s": 4.5,
+   "e": 4.82
+  },
+  {
+   "w": "And",
+   "s": 4.88,
+   "e": 4.94
+  },
+  {
+   "w": "then",
+   "s": 4.98,
+   "e": 5.08
+  },
+  {
+   "w": "this",
+   "s": 5.2,
+   "e": 5.44
+  },
+  {
+   "w": "little",
+   "s": 6.05,
+   "e": 6.25
+  },
+  {
+   "w": "ghost",
+   "s": 6.31,
+   "e": 6.53
+  },
+  {
+   "w": "button",
+   "s": 6.59,
+   "e": 6.81
+  },
+  {
+   "w": "right",
+   "s": 6.87,
+   "e": 7.01
+  },
+  {
+   "w": "here",
+   "s": 7.07,
+   "e": 7.29
+  },
+  {
+   "w": "is",
+   "s": 7.73,
+   "e": 7.81
+  },
+  {
+   "w": "the",
+   "s": 7.85,
+   "e": 8.07
+  },
+  {
+   "w": "coolest",
+   "s": 8.45,
+   "e": 8.79
+  },
+  {
+   "w": "party",
+   "s": 8.85,
+   "e": 9.09
+  },
+  {
+   "w": "trick,",
+   "s": 9.17,
+   "e": 9.39
+  },
+  {
+   "w": "in",
+   "s": 9.75,
+   "e": 9.79
+  },
+  {
+   "w": "my",
+   "s": 9.85,
+   "e": 9.95
+  },
+  {
+   "w": "opinion,",
+   "s": 10.05,
+   "e": 10.31
+  },
+  {
+   "w": "because",
+   "s": 10.33,
+   "e": 10.49
+  },
+  {
+   "w": "you",
+   "s": 10.51,
+   "e": 10.59
+  },
+  {
+   "w": "press",
+   "s": 10.65,
+   "e": 10.83
+  },
+  {
+   "w": "it",
+   "s": 10.91,
+   "e": 10.99
+  },
+  {
+   "w": "two",
+   "s": 11.01,
+   "e": 11.11
+  },
+  {
+   "w": "times",
+   "s": 11.21,
+   "e": 11.53
+  },
+  {
+   "w": "and",
+   "s": 11.83,
+   "e": 11.91
+  },
+  {
+   "w": "then",
+   "s": 11.95,
+   "e": 12.03
+  },
+  {
+   "w": "the",
+   "s": 12.07,
+   "e": 12.17
+  },
+  {
+   "w": "whole",
+   "s": 12.19,
+   "e": 12.35
+  },
+  {
+   "w": "thing",
+   "s": 12.37,
+   "e": 12.51
+  },
+  {
+   "w": "opens",
+   "s": 12.61,
+   "e": 12.85
+  },
+  {
+   "w": "up.",
+   "s": 12.99,
+   "e": 13.03
+  }
+ ],
+ "facts": "length 14.8 s\npicture is a band from 22% to 78% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 2 at 13.1, 13.4 s\nzoom_punch: 0 at - s\nflash: 0 at - s\npopup: 3 at 6.2, 7.0, 8.9 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.77(x3.0,-14dB), 1.05(x3.1,-9dB), 1.91(x3.2,-10dB), 4.47(x3.8,-12dB), 5.03(x2.8,-18dB), 5.60(x2.9,-16dB), 6.46(x3.1,-14dB), 9.00(x3.2,-11dB), 10.16(x3.4,-14dB), 12.97(x4.5,-11dB), 13.42(x9.2,+80dB)\nsound effects sit -12.5 dB against the voice; music -11.5 dB against the voice\nhook (OCR): centre -0.298 of the frame from the middle, font size 0.023 of the frame height, colour #f8f8f8, key words #d4010d, UPPER case, 1 line(s), reads 'THIS 93.SM CAR HAS A GHOST MODE?!'\ncaptions (OCR): centre +0.054 of the frame from the middle, font size 0.031 of the frame height, colour #31fff3, key words None, normal case, 1 words at a time, changes 1.42x a second",
+ "checklist": {
+  "cut": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "zoom_punch": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "cutaway_image": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "cutaway_video": {
+   "used": true,
+   "count": 1,
+   "how": "Full-frame static wide exterior shot displaying the subject in full deployment"
+  },
+  "logo_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "emoji_popup": {
+   "used": true,
+   "count": 1,
+   "how": "Exploding head skull emoji graphic with an explosion puff animation centered over the subject"
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 2,
+   "how": "Fast airy whoosh riser building up into a heavy cinematic bass drop / deep 808 impact"
+  }
+ },
+ "layout": "Letterboxed 16:9 cinematic video band placed between vertical coordinates 22% and 78% with black letterbox bars top and bottom. Pinned hook title sits in the upper black letterbox bar, while single-word dynamic captions sit centered in the lower third of the video band.",
+ "hook": "Centered in the top black bar at -30% vertical offset, single line: 'THIS $3.5M CAR HAS A GHOST MODE?! 💀'. White bold sans-serif text with '$3.5M' highlighted in red (#d4010d), persistent throughout the entire clip.",
+ "captions": "Single-word rapid pop captions centered horizontally in the lower third (+5% vertical offset). Bright cyan/neon turquoise font with a subtle black outline/drop shadow, uppercase/lowercase natural casing.",
+ "music": "Subtle low-key electronic synth pulse under dialogue that cuts out for the riser transition, then hits with a heavy sub-bass beat drop on the reveal",
+ "events": [
+  {
+   "start": 12.97,
+   "end": 13.520000000000001,
+   "type": "sound_effect",
+   "trigger_word": "up",
+   "what": "Fast airy whoosh riser / sweep sound effect",
+   "position": "",
+   "why": "Builds anticipation and matches the fast zoom-in radial motion blur transition"
+  },
+  {
+   "start": 13.4,
+   "end": 14.780000000000003,
+   "type": "cutaway_video",
+   "trigger_word": "",
+   "what": "Static wide exterior shot of the red hypercar with hood, trunk, and dihedral doors fully deployed ('Ghost Mode') (checked: wide exterior shot of red hypercar with doors and hoods open)",
+   "position": "full frame",
+   "why": "Delivers the visual payoff of the remote trick explained by the host"
+  },
+  {
+   "start": 13.42,
+   "end": 14.8,
+   "type": "emoji_popup",
+   "trigger_word": "",
+   "what": "Exploding head skull emoji graphic popping up with an explosion puff animation (checked: exploding skull emoji graphic positioned over the center of the car)",
+   "position": "over the car, center of picture",
+   "why": "Emphasizes the mind-blowing nature of the car's feature and matches the hook's skull emoji"
+  },
+  {
+   "start": 13.42,
+   "end": 14.52,
+   "type": "sound_effect",
+   "trigger_word": "",
+   "what": "Heavy cinematic bass drop / deep 808 boom impact hit",
+   "position": "",
+   "why": "Emphasizes the full car reveal in Ghost Mode and synchronizes with the exploding head skull emoji popup"
+  }
+ ],
+ "recipe": [
+  "WHEN building up anticipation towards an extreme visual reveal -> DO anticipate with SOUND fast airy whoosh riser / sweep sound effect",
+  "WHEN hitting an insane feature reveal or mind-blowing showcase -> DO cutaway_video showing full wide exterior shot + emoji_popup with exploding head skull graphic (+ SOUND heavy cinematic bass drop / deep 808 boom impact hit)"
+ ],
+ "check": {
+  "added_from_measured": 0,
+  "dropped_not_on_frames": [
+   "13.1s transition: Fast zoom-in radial motion blur transition bridging the presenter shot to the car reveal",
+   "13.4s sound_effect: Deep cinematic bass drop / boom impact hit"
+  ],
+  "dropped_sounds_not_heard": []
+ }
+}

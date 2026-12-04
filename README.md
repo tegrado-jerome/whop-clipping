@@ -3,8 +3,9 @@
 An agent-driven pipeline for turning podcast / stream episodes into vertical Shorts, end to end: find a moment,
 write the script, cut it word-tight, fetch b-roll, render, check it, publish, submit.
 
-This repository is the **workflow only** — the tools, the editing standard and the agent rules. It contains no
-campaign data, no footage, no account credentials and no published clips.
+This repository is the **workflow and everything learned while running it** — the tools, the editing standard, the
+agent rules, the sound method, the reference measurements and the lessons log. What it does not contain is the
+worked campaigns themselves: their folders, footage, rules text and published clips.
 
 ## What's in here
 

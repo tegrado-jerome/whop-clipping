@@ -1,0 +1,3017 @@
+{
+ "sfx/dailysounds/airpods_case_click_asmr.mp3": {
+  "sounds_like": "plastic earbud case clicking open and shut",
+  "feeling": "tactile, satisfying, and modern",
+  "use_when": "showing off tech unboxings, everyday carry items, or fidgety ASMR close-ups",
+  "avoid_when": "high-energy action montages or dramatic cinematic reveals",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 3.34
+ },
+ "sfx/dailysounds/airy_transition_whoosh.mp3": {
+  "sounds_like": "deep airy wind whoosh sweeping past",
+  "feeling": "smooth, cinematic, and breezy",
+  "use_when": "whip pan camera transitions, sliding text overlays, or fast-paced b-roll cuts",
+  "avoid_when": "sharp comedic punchlines or tiny subtle UI interactions",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.58
+ },
+ "sfx/dailysounds/banjo_cartoon_slide.mp3": {
+  "sounds_like": "cartoon slide whistle bending pitch up and down",
+  "feeling": "goofy, comical, and clumsy",
+  "use_when": "a character slips, an animated graphic bobs in and out, or a funny awkward fail occurs",
+  "avoid_when": "serious educational content, moody cinematic vlogs, or intense hype edits",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 2.57
+ },
+ "sfx/dailysounds/baritone_sax_trill.mp3": {
+  "sounds_like": "low baritone saxophone fluttering on a trill",
+  "feeling": "quirky, sneaky, and awkwardly suspenseful",
+  "use_when": "a character pauses awkwardly, gets caught doing something silly, or contemplates a weird decision",
+  "avoid_when": "fast-paced electronic montages, sad emotional scenes, or corporate promos",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 3.33
+ },
+ "sfx/dailysounds/bum_bum_sax.mp3": {
+  "sounds_like": "funky saxophone riff repeating a groovy bassline",
+  "feeling": "cool, swaggering, and playfully confident",
+  "use_when": "introducing a smooth outfit flex, strutting shots, or a comedic nonchalant montage",
+  "avoid_when": "serious educational moments or high-stakes dramatic action",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 4.05
+ },
+ "sfx/dailysounds/can_i_get_an_oh_yeah.mp3": {
+  "sounds_like": "deep voice asking for an 'oh yeah'",
+  "feeling": "hype, goofy crowd engagement, and approval",
+  "use_when": "flexing a minor achievement, prompting viewer agreement, or dropping a meme punchline",
+  "avoid_when": "somber storytelling or corporate professional videos",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 3.77
+ },
+ "sfx/dailysounds/carnival_winner_bell_with_ambience.mp3": {
+  "sounds_like": "carnival high striker bell ringing repeatedly with crowd ambience",
+  "feeling": "triumphant, celebratory, and winning big",
+  "use_when": "hitting a milestone, scoring maximum points, or a jackpot prize reveal",
+  "avoid_when": "understated moments, failures, or quiet ambient scenes",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 3.63
+ },
+ "sfx/dailysounds/cartoon_ricochet.mp3": {
+  "sounds_like": "cartoon bullet ricochet twang",
+  "feeling": "slapstick, comical deflection, and Looney Tunes absurdity",
+  "use_when": "dodging an awkward question, an object bouncing off someone, or a goofy near-miss",
+  "avoid_when": "realistic action sequences or serious emotional dialogue",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.31
+ },
+ "sfx/dailysounds/censor_beep_stereo.mp3": {
+  "sounds_like": "classic continuous television censor bleep",
+  "feeling": "provocative, taboo, and comedic censorship",
+  "use_when": "muting out profanity, hiding spoilers, or mock-censoring a brand or face",
+  "avoid_when": "moments with natural speech that need to remain intelligible",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 0.73
+ },
+ "sfx/dailysounds/cinematic_riser.mp3": {
+  "sounds_like": "cinematic synth drone swelling into a high-tension riser",
+  "feeling": "suspenseful, ominous, and impending climax",
+  "use_when": "building anticipation right before a dramatic reveal, story twist, or bass drop",
+  "avoid_when": "casual conversational cuts or low-stakes comedic skits",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 3.2
+ },
+ "sfx/dailysounds/clown_horn_multiple_honks.mp3": {
+  "sounds_like": "squeaky clown squeeze horn honking multiple times",
+  "feeling": "foolish, mocking, and totally unserious",
+  "use_when": "clowning on someone's terrible take, bad decisions, or a circus meme edit",
+  "avoid_when": "sincere emotional conversations or slick aesthetic reels",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 4.4
+ },
+ "sfx/dailysounds/clown_horn_single_honk.mp3": {
+  "sounds_like": "single quick squeak of a clown horn",
+  "feeling": "brief comedic punctuation and silly tease",
+  "use_when": "booping a nose on screen, highlighting a quick dumb error, or popping silly text",
+  "avoid_when": "heavy dramatic scenes or corporate explainers",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.94
+ },
+ "sfx/dailysounds/deep_impact_boom.mp3": {
+  "sounds_like": "heavy sub bass cinematic impact boom with long tail",
+  "feeling": "weighty, shocking, and epic",
+  "use_when": "slamming down a main video title, an unexpected plot twist, or a hard-hitting visual reveal",
+  "avoid_when": "lighthearted everyday vlogging or soft subtitle pop-ins",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 3.15
+ },
+ "sfx/dailysounds/dj_record_scratch.mp3": {
+  "sounds_like": "extended rhythmic hip-hop vinyl record scratching",
+  "feeling": "rhythmic, urban, retro, and stylized",
+  "use_when": "showcasing a streetwear montage, cutting into a throwback beat, or showing a DJ routine",
+  "avoid_when": "sudden freeze frames that need a single abrupt needle stop",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 12.48
+ },
+ "sfx/dailysounds/drum_roll_build_up.mp3": {
+  "sounds_like": "snare drum roll building up to a crash cymbal and bass drum finish",
+  "feeling": "theatrical suspense and triumphant anticipation",
+  "use_when": "unveiling a big reveal, announcing a winner, or teasing a dramatic result",
+  "avoid_when": "somber or low-key moments where loud carnival energy feels obnoxious",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 4.98
+ },
+ "sfx/dailysounds/drum_roll_fade_out.mp3": {
+  "sounds_like": "snare drum roll building up then gradually fading out without a payoff hit",
+  "feeling": "anticlimactic suspense and awkward disappointment",
+  "use_when": "a build-up that leads to absolutely nothing, a failed hype moment, or an awkward pause",
+  "avoid_when": "celebratory finishes or actual exciting reveals",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 4.91
+ },
+ "sfx/dailysounds/elf_laugh.mp3": {
+  "sounds_like": "high-pitched mischievous goblin or elf cackle",
+  "feeling": "sneaky, playful, and annoying trolling energy",
+  "use_when": "pulling a prank on someone, doing a cheeky gamer cheat, or a troll meme overlay",
+  "avoid_when": "serious storytelling, corporate videos, or mature emotional scenes",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 1.54
+ },
+ "sfx/dailysounds/explosions/8_bit_explosion.mp3": {
+  "sounds_like": "crunchy 8-bit retro arcade explosion with white noise trail",
+  "feeling": "playful retro destruction and arcade game over defeat",
+  "use_when": "pixel art animations, retro gaming fails, or comedic low-fi destruction graphics",
+  "avoid_when": "hyper-realistic action clips or cinematic dramatic edits",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 8.74
+ },
+ "sfx/dailysounds/explosions/acid_sizzle.mp3": {
+  "sounds_like": "continuous bubbling hiss of sizzling acid or searing food",
+  "feeling": "corrosive burning, tension, and gradual melting",
+  "use_when": "showing toxic chemical damage, objects melting away, or sizzling food on a scorching pan",
+  "avoid_when": "instant snappy cuts or clean digital UI popups",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 8.02
+ },
+ "sfx/dailysounds/explosions/burst_fire.mp3": {
+  "sounds_like": "three heavy semi-automatic rifle gunshots in rapid succession",
+  "feeling": "tactical, aggressive, and punchy impact",
+  "use_when": "syncing three rapid text callouts, FPS killstreaks, or aggressive action cuts",
+  "avoid_when": "peaceful vlogs, lighthearted comedy, or calm aesthetic montages",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 7.23
+ },
+ "sfx/dailysounds/explosions/explosive_decompression.mp3": {
+  "sounds_like": "pneumatic blast of escaping steam and metallic pressure release",
+  "feeling": "industrial venting, heavy decompression, and sci-fi machinery",
+  "use_when": "sci-fi airlocks opening, steam vent visuals, or heavy machine cooldowns",
+  "avoid_when": "cozy personal lifestyle vlogs and subtle vlog cuts",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 9.56
+ },
+ "sfx/dailysounds/explosions/fire_magic.mp3": {
+  "sounds_like": "magical flame swoosh igniting into crackling embers",
+  "feeling": "mystical power and elemental fire energy",
+  "use_when": "fantasy spellcasting, flame graphics igniting, or highlighting a hot streak",
+  "avoid_when": "mundane office tutorials and modern minimalistic UI",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 4.79
+ },
+ "sfx/dailysounds/explosions/fire_magic_fireball_cast.mp3": {
+  "sounds_like": "whooshing fireball projectile speeding past",
+  "feeling": "swift, dynamic, and blazing momentum",
+  "use_when": "fast whip transitions, fiery text flying onto screen, or throwing fireballs",
+  "avoid_when": "static captions or calm dialogue scenes",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 4.98
+ },
+ "sfx/dailysounds/explosions/fire_magic_short_impact.mp3": {
+  "sounds_like": "concussive fiery blast with a heavy bass thud",
+  "feeling": "destructive, explosive, and devastating impact",
+  "use_when": "a flaming title drop, a fireball striking a target, or a hard-hitting visual smash",
+  "avoid_when": "subtle slide transitions or quiet moments",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 4.66
+ },
+ "sfx/dailysounds/explosions/firecracker_bangs.mp3": {
+  "sounds_like": "individual loud firecracker pops with heavy outdoor echo",
+  "feeling": "chaotic, festive, sharp, startling",
+  "use_when": "accidental fails, chaotic montage cuts, outdoor celebratory clips, or comedic panic moments",
+  "avoid_when": "clean digital UI transitions or serious, quiet dialogue scenes",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 9.69
+ },
+ "sfx/dailysounds/explosions/icbm_launch_with_explosion.mp3": {
+  "sounds_like": "massive continuous rocket thruster rumble and deep fiery roar",
+  "feeling": "unstoppable power, monumental scale, impending doom",
+  "use_when": "showing extreme progress bars filling up, massive milestone launches, or apocalyptic memes",
+  "avoid_when": "quick one-second jump cuts or lighthearted cozy vlog moments",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 6.86
+ },
+ "sfx/dailysounds/explosions/lighter_flick.mp3": {
+  "sounds_like": "rhythmic metallic clicks of a cigarette lighter wheel flicking",
+  "feeling": "tactile, nervous anticipation, gritty street vibe",
+  "use_when": "a character trying to spark an idea, nervous waiting, or showing tactile close-up EDC gear",
+  "avoid_when": "hype transitions or sudden impactful punchlines",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 8.39
+ },
+ "sfx/dailysounds/explosions/lighter_flick_and_flame.mp3": {
+  "sounds_like": "metallic lighter flick followed by the steady hiss of an open flame",
+  "feeling": "cool, cinematic, relaxed, dangerous",
+  "use_when": "lighting a candle, cooking prep shots, dramatic slow-mo reveals, or gritty transitions",
+  "avoid_when": "fast-paced meme slapstick or cheerful corporate tutorials",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 6.0
+ },
+ "sfx/dailysounds/explosions/match_flame_and_extinguish.mp3": {
+  "sounds_like": "a match scratch, quiet steady burn, and a soft puff extinguishing it",
+  "feeling": "intimate, fragile, fleeting, ASMR-like",
+  "use_when": "end-screen fades, sudden loss of hope, or cozy lifestyle morning routines",
+  "avoid_when": "high-energy action cuts or bombastic flex reveals",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 6.49
+ },
+ "sfx/dailysounds/explosions/match_lighting.mp3": {
+  "sounds_like": "sharp abrasive match head scraping across a box and sparking",
+  "feeling": "sudden inspiration, friction, ignition",
+  "use_when": "the exact frame an idea pops into someone's head or a fiery visual effect appears",
+  "avoid_when": "smooth digital software walk-throughs or tranquil scenic drone shots",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 3.19
+ },
+ "sfx/dailysounds/explosions/match_strike_and_light.mp3": {
+  "sounds_like": "crisp match strike followed instantly by a flare of combustion",
+  "feeling": "punchy, ignition, sudden start",
+  "use_when": "accenting a quick text pop-up, quick snap-zoom cut, or lighting up a dark scene",
+  "avoid_when": "deep cinematic bass drops or soft pastel UI notifications",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 3.33
+ },
+ "sfx/dailysounds/explosions/multiple_rocket_launch.mp3": {
+  "sounds_like": "rapid barrage of soaring rockets whooshing into the sky",
+  "feeling": "aggressive bombardment, intense escalation, chaos",
+  "use_when": "unleashing a flood of comments, rapid-fire stats, or gaming killstreak highlights",
+  "avoid_when": "minimalist lifestyle videos or low-energy narration",
+  "strength": "big",
+  "kind": "whoosh",
+  "length_s": 4.86
+ },
+ "sfx/dailysounds/explosions/nuclear_explosion.mp3": {
+  "sounds_like": "colossal low-end blast boom followed by a roaring shockwave",
+  "feeling": "catastrophic, earth-shattering, ultimate destruction",
+  "use_when": "over-the-top meme fails, total disaster punchlines, or mind-blown realization cuts",
+  "avoid_when": "subtle listicle bullet points or gentle transitions",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 6.93
+ },
+ "sfx/dailysounds/explosions/nuclear_explosion_2.mp3": {
+  "sounds_like": "deep distant detonation with heavy bass impact and long rolling decay",
+  "feeling": "dramatic, weighty, monumental, cinematic devastation",
+  "use_when": "dramatic plot twists, shocking revelations, or slow-motion destruction clips",
+  "avoid_when": "lighthearted jokes, micro-interactions, or quick informative shorts",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 9.37
+ },
+ "sfx/dailysounds/explosions/nuke_explosion_with_glass_impacts.mp3": {
+  "sounds_like": "massive blast followed by raining shattered glass",
+  "feeling": "catastrophic shock, total devastation, apocalyptic ruin",
+  "use_when": "showing a devastating explosion in gaming, an absolute visual collapse, or a meme depicting complete destruction",
+  "avoid_when": "minor mistakes, lighthearted comedy punchlines, or quiet talking-head videos",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 9.0
+ },
+ "sfx/dailysounds/explosions/phoenix_fire.mp3": {
+  "sounds_like": "crackling fire bursts and magical swooshing flames",
+  "feeling": "fiery power, scorching intensity, fantasy aggression",
+  "use_when": "accompanying fire spell graphics, fiery screen wipe transitions, or roasting someone ruthlessly on screen",
+  "avoid_when": "peaceful nature clips, cold tech tutorials, or water-themed visuals",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 8.95
+ },
+ "sfx/dailysounds/explosions/plasma_lighter.mp3": {
+  "sounds_like": "high-pitched electric arc hum and buzz",
+  "feeling": "futuristic, stinging electric tension, high-tech current",
+  "use_when": "close-up shots of high-tech gadgets, electrical taser gags, or glowing plasma HUD animations",
+  "avoid_when": "cinematic emotional scenes, heavy organic impact hits, or cozy acoustic clips",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 8.81
+ },
+ "sfx/dailysounds/explosions/rocket_booster_fire_loop.mp3": {
+  "sounds_like": "continuous deep roar of a rocket engine thrust",
+  "feeling": "extreme propulsion, immense velocity, relentless forward power",
+  "use_when": "space rocket launches, speed ramps showing superfast flight, or 'to the moon' crypto/stock memes",
+  "avoid_when": "subtle comedy pauses, delicate dialogue, or quick transition cuts",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 4.14
+ },
+ "sfx/dailysounds/explosions/screaming_firework.mp3": {
+  "sounds_like": "screaming bottle rocket ascent ending in a snap",
+  "feeling": "chaotic, piercing anticipation, chaotic prank energy",
+  "use_when": "chaotic backyard stunt fails, fireworks pranks, or a projectile screaming across the frame",
+  "avoid_when": "somber documentary scenes, corporate product presentations, or mellow ASMR",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 5.18
+ },
+ "sfx/dailysounds/explosions/single_bottle_rocket.mp3": {
+  "sounds_like": "hissing rocket launch whoosh with a distant pop",
+  "feeling": "quick burst of momentum, playful celebration",
+  "use_when": "small firework launches, fast zoom-outs, or celebratory micro-animations",
+  "avoid_when": "massive bass drop moments, heavy disaster scenes, or whisper-soft intros",
+  "strength": "medium",
+  "kind": "pop",
+  "length_s": 4.1
+ },
+ "sfx/dailysounds/explosions/single_match_strike_variations.mp3": {
+  "sounds_like": "abrasive scratching strikes of a wooden match",
+  "feeling": "tactile, intimate, tense ignition",
+  "use_when": "lighting a candle in ASMR/vlogs, campfire survival montages, or slow-burn dramatic build-ups",
+  "avoid_when": "high-octane action scenes, loud memes, or fast digital motion graphics",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 8.64
+ },
+ "sfx/dailysounds/explosions/submarine_implosion.mp3": {
+  "sounds_like": "groaning metal hull followed by a deep submerged crunch",
+  "feeling": "claustrophobic dread, crushing pressure, abyssal horror",
+  "use_when": "deep-sea mystery videos, sub implosion lore breakdowns, or crushing psychological shock moments",
+  "avoid_when": "playful comedic errors, bright lifestyle vlogs, or upbeat dance clips",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 9.3
+ },
+ "sfx/dailysounds/explosions/whistler_rocket.mp3": {
+  "sounds_like": "shrill whistle rocket climbing fast and exploding",
+  "feeling": "ear-piercing suspense, chaotic rise, sudden pop",
+  "use_when": "chaotic fast-motion cutaways, firework celebrations, or an escalating screamer meme visual",
+  "avoid_when": "chill study beats, corporate explainer videos, or soft narrative voiceovers",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 7.17
+ },
+ "sfx/dailysounds/flipping_book_pages_2.mp3": {
+  "sounds_like": "rapid flutter of paper book pages flipping",
+  "feeling": "studious, nostalgic, satisfying tactile reading",
+  "use_when": "study-with-me montages, rapid research sequences, skimming through documents, or book aesthetic edits",
+  "avoid_when": "hard-hitting trap beats, combat gaming montages, or high-energy tech transitions",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 3.56
+ },
+ "sfx/dailysounds/funny/baby_clown_horn_honk.mp3": {
+  "sounds_like": "squeaky rubber bicycle horn honk",
+  "feeling": "playfully goofy and clownish",
+  "use_when": "poking someone on the nose, teasing a friend making a silly mistake, or highlighting a clown moment",
+  "avoid_when": "serious arguments, dramatic plot turns, or clean corporate promos",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.43
+ },
+ "sfx/dailysounds/funny/can_i_get_an_um_yeah.mp3": {
+  "sounds_like": "man asking 'can I get an, oh yeah? yeah' through a low-quality mic",
+  "feeling": "awkwardly hilarious and ironic hype",
+  "use_when": "seeking validation for a questionable life choice, celebrating an underwhelming win, or cutting into an awkward vlog pause",
+  "avoid_when": "serious heartfelt stories, formal tutorials, or fast aesthetic montages",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 7.17
+ },
+ "sfx/dailysounds/funny/cartoon_balloon_blowing.mp3": {
+  "sounds_like": "repeated cartoon puffs inflating a balloon with rubber squeaks",
+  "feeling": "mounting cartoonish tension before an inevitable pop",
+  "use_when": "someone's ego swelling, a character's face getting visibly red with rage, or an exaggerated waiting moment",
+  "avoid_when": "fast snappy jump cuts, realistic action scenes, or somber moods",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 8.95
+ },
+ "sfx/dailysounds/funny/cartoon_pop.mp3": {
+  "sounds_like": "clean cartoon mouth pop",
+  "feeling": "light, snappy, and cheerful",
+  "use_when": "revealing an icon, popping in a text graphic, or showing a sudden cute idea",
+  "avoid_when": "heavy impact hits, scary jump scares, or intense emotional scenes",
+  "strength": "soft",
+  "kind": "pop",
+  "length_s": 0.63
+ },
+ "sfx/dailysounds/funny/cartoon_ricochet_2.mp3": {
+  "sounds_like": "cartoon ricochet bullet twang and whistle",
+  "feeling": "slapstick dodge and lucky escape",
+  "use_when": "barely avoiding a disaster, dodging an awkward confrontation, or sudden darting eye movements",
+  "avoid_when": "realistic firearm scenes, heavy dramatic grief, or minimalist tech videos",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.01
+ },
+ "sfx/dailysounds/funny/cartoon_slide_whistle.mp3": {
+  "sounds_like": "slide whistle wandering up and down in pitch",
+  "feeling": "goofy indecision, stumbling, and confusion",
+  "use_when": "someone wobbling or losing balance, wildly fluctuating statistics, or comical confusion",
+  "avoid_when": "high-energy workout clips, cool flexing moments, or serious documentary scenes",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 8.79
+ },
+ "sfx/dailysounds/funny/cartoon_whistle_single.mp3": {
+  "sounds_like": "quick rising slide whistle chirp",
+  "feeling": "perky, curious, and sudden lift",
+  "use_when": "an eyebrow raise, quick upward camera tilt, or an unexpected silly discovery popping into frame",
+  "avoid_when": "heavy drops, sad endings, or downward falling objects",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 1.82
+ },
+ "sfx/dailysounds/funny/give_me_your_chromosomes.mp3": {
+  "sounds_like": "deep demonic pitch-shifted voice demanding chromosomes",
+  "feeling": "cursed, menacingly absurd, and surreal",
+  "use_when": "zooming in on an unsettling cursed face, surreal gaming glitch reveals, or dark unhinged humor",
+  "avoid_when": "brand-safe client work, wholesome lifestyle vlogs, or family-friendly content",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 4.82
+ },
+ "sfx/dailysounds/funny/high_pitch_clown_horn.mp3": {
+  "sounds_like": "high-pitched rapid double honk of a small clown horn",
+  "feeling": "mocking, silly, and ridiculous",
+  "use_when": "calling someone out for acting like a clown, booping an animal on the snout, or highlighting an epic fail",
+  "avoid_when": "touching sentimental tributes, high-stakes drama, or polished UI tutorials",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.49
+ },
+ "sfx/dailysounds/funny/huap_huap_huap.mp3": {
+  "sounds_like": "rhythmic mouth-suction popping sound effects",
+  "feeling": "odd, rhythmic, and brainrot-induced awkwardness",
+  "use_when": "cutting between characters staring blankly, pacing out an awkward thinking montage, or stop-motion quirky skits",
+  "avoid_when": "smooth cinematic B-roll, high-impact beat drops, or solemn narration",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 4.17
+ },
+ "sfx/dailysounds/funny/i_am_covid_19.mp3": {
+  "sounds_like": "deep distorted robot voice saying I am coronavirus I have come to steal your chromosomes",
+  "feeling": "absurd, surreal, shitpost menace",
+  "use_when": "introducing a bizarre villain in a meme edit or cutting to an unhinged surreal punchline",
+  "avoid_when": "serious medical discussions or authentic dramatic storytelling",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 8.17
+ },
+ "sfx/dailysounds/funny/i_am_covid_19_2.mp3": {
+  "sounds_like": "deep robotic voice announcing I am coronavirus",
+  "feeling": "deadpan, ominous, internet meme parody",
+  "use_when": "a sudden funny boss encounter, an awkward cutaway, or an unexpected fail",
+  "avoid_when": "sincere educational videos or dramatic real-life stories",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 5.86
+ },
+ "sfx/dailysounds/funny/oh_yeahhhh.mp3": {
+  "sounds_like": "deep sultry whispered male voice saying oh yeah",
+  "feeling": "seductive, comedic swagger, cheeky satisfaction",
+  "use_when": "slow-motion food closeups, showing off a slick flex, or reacting to a guilty pleasure",
+  "avoid_when": "fast-paced chaotic gameplay or sad, serious moments",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 1.96
+ },
+ "sfx/dailysounds/funny/slide_whistle.mp3": {
+  "sounds_like": "classic cartoon slide whistle pitching up and down",
+  "feeling": "goofy, whimsical, slapstick cartoon energy",
+  "use_when": "someone slipping, bouncing, stretching, or making a silly physical mistake",
+  "avoid_when": "modern sleek tech edits, serious tutorials, or heavy drama",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 3.63
+ },
+ "sfx/dailysounds/funny/wow.mp3": {
+  "sounds_like": "excited male voice gushing over a cutie pie",
+  "feeling": "wholesome, endearing, affectionate awe",
+  "use_when": "revealing an adorable puppy, cat, or baby, or sarcastically praising an ugly creature",
+  "avoid_when": "tense action sequences, fitness hype reels, or formal corporate videos",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 8.65
+ },
+ "sfx/dailysounds/funny/your_leg_was_going_back_and_forth.mp3": {
+  "sounds_like": "casual male voice observing that your leg was going back and forth",
+  "feeling": "deadpan, slightly awkward, observational humor",
+  "use_when": "calling out someone nervously bouncing their leg or caught doing a repetitive motion",
+  "avoid_when": "fast action montages, hype edits, or dramatic emotional reveals",
+  "strength": "soft",
+  "kind": "voice",
+  "length_s": 3.22
+ },
+ "sfx/dailysounds/gentle_success_chime.mp3": {
+  "sounds_like": "delicate glockenspiel chime arpeggio",
+  "feeling": "clean, satisfying, gentle accomplishment",
+  "use_when": "checking off an on-screen task, a subtle app UI interaction, or a soft aesthetic tip reveal",
+  "avoid_when": "loud abrasive meme cuts, heavy bass drops, or sudden jump scares",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 2.08
+ },
+ "sfx/dailysounds/guitar_wah_wah.mp3": {
+  "sounds_like": "funky 70s electric guitar wah wah lick",
+  "feeling": "cheeky, retro, slyly flirtatious",
+  "use_when": "a vintage 70s adult film style parody joke, cheesy pickup line, or retro comedic transition",
+  "avoid_when": "minimalist aesthetic vlogs, tech reviews, or serious topics",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 4.05
+ },
+ "sfx/dailysounds/happy_ending_sax.mp3": {
+  "sounds_like": "upbeat retro saxophone and brass victory fanfare",
+  "feeling": "triumphant, celebratory, cheesy happy ending",
+  "use_when": "wrapping up a successful challenge, a cheesy sitcom ending card, or finishing a gaming quest",
+  "avoid_when": "grim cliffhangers, quiet introspective vlogs, or fail compilations",
+  "strength": "big",
+  "kind": "music-sting",
+  "length_s": 5.98
+ },
+ "sfx/dailysounds/heartbeat.mp3": {
+  "sounds_like": "deep muffled rhythmic heartbeat thuds",
+  "feeling": "tense, claustrophobic, high anxiety",
+  "use_when": "building suspense before a 1v1 clutch, a jump scare, or an extremely stressful decision",
+  "avoid_when": "casual conversational clips, lighthearted comedy, or upbeat montages",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 8.0
+ },
+ "sfx/dailysounds/human/agony_yell.mp3": {
+  "sounds_like": "man screaming in agonized pain",
+  "feeling": "extreme suffering and dramatic defeat",
+  "use_when": "a gamer dies tragically, an over-the-top physical fail occurs, or a dramatic meme breakdown happens",
+  "avoid_when": "subtle humor, calm vlogs, or genuinely distressing real-life situations",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 2.05
+ },
+ "sfx/dailysounds/human/agony_yelp.mp3": {
+  "sounds_like": "guttural scream and yelp of agony",
+  "feeling": "sudden pain, rage, and shock",
+  "use_when": "getting hit by surprise in a game, stubbing a toe, or taking unexpected damage",
+  "avoid_when": "happy celebrations, peaceful moments, or sleek product reveals",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 2.1
+ },
+ "sfx/dailysounds/human/baby_boy_laugh.mp3": {
+  "sounds_like": "baby giggling and laughing joyfully",
+  "feeling": "wholesome, innocent, and cheerful",
+  "use_when": "cute pet clips, heartwarming baby moments, or wholesome comedy highlights",
+  "avoid_when": "dark humor, edgy gaming moments, or intense action cuts",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 2.38
+ },
+ "sfx/dailysounds/human/cat_call_whistle.mp3": {
+  "sounds_like": "two-tone wolf whistle",
+  "feeling": "flirty, cheeky, and admiring",
+  "use_when": "revealing an impressive outfit, a car showcase, a glow-up transformation, or an attractive character",
+  "avoid_when": "serious professional clips, tragic news, or inappropriate harassment contexts",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.83
+ },
+ "sfx/dailysounds/human/cough.mp3": {
+  "sounds_like": "throat-clearing and dry coughing fits",
+  "feeling": "awkward, sick, or dusty",
+  "use_when": "someone delivers an awkward silence joke, feigns sickness to skip work, or uncovers ancient dusty loot",
+  "avoid_when": "energetic hype montages, romantic scenes, or clean aesthetic edits",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.66
+ },
+ "sfx/dailysounds/human/cracking_knuckles.mp3": {
+  "sounds_like": "knuckles cracking and popping",
+  "feeling": "locked in, ready to fight, focused preparation",
+  "use_when": "a gamer sits upright to sweat a match, someone prepares to type a massive argument, or pre-workout focus",
+  "avoid_when": "gentle emotional vlogs, luxury aesthetic reveals, or quiet ASMR",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 4.73
+ },
+ "sfx/dailysounds/human/deep_breath.mp3": {
+  "sounds_like": "deep inhalation followed by a slow exhale",
+  "feeling": "relief, mindfulness, and gathering composure",
+  "use_when": "surviving a tight clutch round, steadying aim before a sniper shot, or stepping out into fresh air",
+  "avoid_when": "chaotic fast-paced memes or punchy fast cuts",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 3.63
+ },
+ "sfx/dailysounds/human/fast_heartbeat.mp3": {
+  "sounds_like": "rapid thumping pulse of a racing heartbeat",
+  "feeling": "adrenaline rush, panic, and extreme suspense",
+  "use_when": "a 1v1 final showdown in an FPS game, a horror game chase sequence, or waiting for test results",
+  "avoid_when": "chill relaxing tutorials, bright comedy, or smooth transitions",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 3.69
+ },
+ "sfx/dailysounds/human/female_voodoo_war_chant.mp3": {
+  "sounds_like": "female voice performing an intense ritual chant",
+  "feeling": "mystic, primal, and intimidating",
+  "use_when": "summoning rituals in fantasy content, warrior character introductions, or dark occult edits",
+  "avoid_when": "casual day-in-the-life vlogs, modern tech unboxings, or light comedy",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 4.89
+ },
+ "sfx/dailysounds/human/french_person_speaking.mp3": {
+  "sounds_like": "French man speaking greeting phrases slowly",
+  "feeling": "stereotypically French, sophisticated, or comically pretentious",
+  "use_when": "introducing a French recipe, showing footage of Paris, or making a joke about French culture",
+  "avoid_when": "serious competitive gaming, high-energy edits, or gritty action scenes",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 5.93
+ },
+ "sfx/dailysounds/human/grunt.mp3": {
+  "sounds_like": "man grunting under heavy strain",
+  "feeling": "intense physical struggle, heavy lifting, or exhaustion",
+  "use_when": "showing extreme gym PRs, carrying awkward furniture, or humorous physical exertion clips",
+  "avoid_when": "lighthearted or effortless tasks",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 3.59
+ },
+ "sfx/dailysounds/human/ho_ho_ho.mp3": {
+  "sounds_like": "deep Santa Claus laugh and Merry Christmas greeting",
+  "feeling": "festive, jolly, nostalgic, and seasonal",
+  "use_when": "Christmas specials, gift reveals, holiday sales promos, or ironic winter jokes",
+  "avoid_when": "serious drama or non-holiday content",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 5.98
+ },
+ "sfx/dailysounds/human/inhale_and_exhale_breathing.mp3": {
+  "sounds_like": "slow deliberate deep breaths in and out",
+  "feeling": "focused, tense, meditative, or catching one's breath",
+  "use_when": "pre-clutch gaming moments, calm-before-the-storm sequences, or wellness tutorials",
+  "avoid_when": "high-energy, fast-paced meme edits",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 6.47
+ },
+ "sfx/dailysounds/human/inhaler_wheeze_and_use.mp3": {
+  "sounds_like": "wheezing breath followed by an inhaler click and spray puff",
+  "feeling": "asthmatic panic, nerd trope, or out of breath shock",
+  "use_when": "comedic panic reactions, nerd stereotype gags, or intense cardio fails",
+  "avoid_when": "serious medical emergencies or aggressive flex videos",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 4.03
+ },
+ "sfx/dailysounds/human/karate_screams.mp3": {
+  "sounds_like": "martial arts karate chops and shouted kiai yells",
+  "feeling": "action-packed, combative, aggressive, and cartoonish",
+  "use_when": "parody fight scenes, rapid action cuts, slapping captions, or ninja meme edits",
+  "avoid_when": "gentle vlog content or calm aesthetics",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 4.27
+ },
+ "sfx/dailysounds/human/kids_chuckling.mp3": {
+  "sounds_like": "little kids playfully giggling and chuckling",
+  "feeling": "innocent, wholesome, lighthearted, and playful",
+  "use_when": "cute pet bloopers, wholesome parenting moments, or silly innocent fails",
+  "avoid_when": "gritty action, dark humor, or adult themes",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 3.56
+ },
+ "sfx/dailysounds/human/kids_coaster_scream.mp3": {
+  "sounds_like": "high-pitched thrilled rollercoaster scream",
+  "feeling": "pure adrenaline, thrill, chaos, and fast motion",
+  "use_when": "fast zoom-ins, crazy drops, theme park POVs, or dizzying spinning edits",
+  "avoid_when": "sad fails or quiet talking-head videos",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 3.22
+ },
+ "sfx/dailysounds/human/labored_woman_cough.mp3": {
+  "sounds_like": "labored wet coughing fit",
+  "feeling": "sickly, grossed out, choking, or dusty",
+  "use_when": "someone tasting awful food, inhaling smoke/vape clouds, or dramatic sickness gags",
+  "avoid_when": "clean beauty or appetite-inducing food recipes",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 3.75
+ },
+ "sfx/dailysounds/human/man_sigh.mp3": {
+  "sounds_like": "exhausted male sigh of relief or defeat",
+  "feeling": "resignation, fatigue, defeat, or post-stress relief",
+  "use_when": "finishing a tedious chore, failing an exam, or surviving a close call",
+  "avoid_when": "high-hype victory celebrations",
+  "strength": "soft",
+  "kind": "voice",
+  "length_s": 2.65
+ },
+ "sfx/dailysounds/human/sneeze_1.mp3": {
+  "sounds_like": "sharp sudden violent sneeze",
+  "feeling": "abrupt, startled, comedic disruption",
+  "use_when": "sudden jump cuts, interrupting a serious monologue, or allergy fails",
+  "avoid_when": "seamless transitions or elegant visuals",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 1.41
+ },
+ "sfx/dailysounds/human/sneeze_3.mp3": {
+  "sounds_like": "a quick, sharp sneeze",
+  "feeling": "sudden, casual, mildly comedic",
+  "use_when": "someone abruptly sneezes on camera, a sudden fast transition, or cutting off a speaker for comedic effect",
+  "avoid_when": "dramatic moments or when high energy impact is needed",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 0.5
+ },
+ "sfx/dailysounds/human/sneeze_4.mp3": {
+  "sounds_like": "a loud, exaggerated sneeze",
+  "feeling": "dramatic, goofy, attention-grabbing",
+  "use_when": "slapstick comedy, a cartoonish reaction to dust or pepper, or interrupting a serious monologue",
+  "avoid_when": "serious medical discussions or clean aesthetic tutorials",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 1.15
+ },
+ "sfx/dailysounds/human/stomach_growling.mp3": {
+  "sounds_like": "loud, gurgling stomach rumbling",
+  "feeling": "hungry, embarrassed, anxious, gross",
+  "use_when": "zooming in on food cravings, awkward quiet silences, or showing someone urgently needing the restroom",
+  "avoid_when": "glamour shots, recipes where food should look appetizing without toilet humor",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 9.95
+ },
+ "sfx/dailysounds/human/woman_rough_cough_and_vomit.mp3": {
+  "sounds_like": "rough coughing turning into gagging and retching",
+  "feeling": "disgusted, sick, nauseated",
+  "use_when": "reacting to terrible food, nasty smells, cringe content, or showing illness",
+  "avoid_when": "lighthearted humor, high-energy hype edits, or subtle reactions",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 5.05
+ },
+ "sfx/dailysounds/human/woman_sigh.mp3": {
+  "sounds_like": "a deep, weary breath out through the mouth",
+  "feeling": "exhausted, exasperated, overwhelmed",
+  "use_when": "showing burnout, finishing a grueling workout or workday, or reacting to bad news",
+  "avoid_when": "hype transitions, upbeat moments, or energetic reveals",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 2.1
+ },
+ "sfx/dailysounds/human/woman_sigh_2.mp3": {
+  "sounds_like": "a quiet, resigned vocal sigh",
+  "feeling": "disappointed, annoyed, unbothered defeat",
+  "use_when": "minor inconveniences, facepalm moments, or giving up on a petty task",
+  "avoid_when": "massive physical disasters or hype climaxes",
+  "strength": "soft",
+  "kind": "voice",
+  "length_s": 2.29
+ },
+ "sfx/dailysounds/impacts/ball_kick_hitting_a_wall.mp3": {
+  "sounds_like": "a heavy rubber ball slamming into a hard wall",
+  "feeling": "blunt, punchy, physical impact",
+  "use_when": "sports clips, physical fails, text landing with heavy weight, or punchy whip pan cuts",
+  "avoid_when": "sharp or metallic visual collisions",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.27
+ },
+ "sfx/dailysounds/impacts/beaker_glass_break.mp3": {
+  "sounds_like": "thin glass shattering with clattering shards",
+  "feeling": "fragile destruction, sudden accident, sharp fail",
+  "use_when": "dropping delicate items, a sudden realization of failure, or a scientific experiment going wrong",
+  "avoid_when": "heavy metal clashes or soft visual bumps",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.05
+ },
+ "sfx/dailysounds/impacts/bone_break.mp3": {
+  "sounds_like": "dry wood or bone snapping with deep crunches",
+  "feeling": "visceral, painful, wince-inducing",
+  "use_when": "exaggerated injury replays, violent meme fails, neck cracks, or brutal gaming takedowns",
+  "avoid_when": "gentle comedy, food reviews, or relaxing vlogs",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 9.62
+ },
+ "sfx/dailysounds/impacts/bottle_glass_break.mp3": {
+  "sounds_like": "a glass bottle smashing and shards skittering across the floor",
+  "feeling": "chaotic, messy, aggressive accident",
+  "use_when": "bar fight edits, violent dropped object fails, or dramatic slapstick collisions",
+  "avoid_when": "clean UI transitions or quiet intimate edits",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 2.57
+ },
+ "sfx/dailysounds/impacts/brick_toss_tumble_and_throw.mp3": {
+  "sounds_like": "a heavy brick dropping and tumbling on concrete",
+  "feeling": "rough, solid, and physically grounded",
+  "use_when": "dropping building materials, a heavy object landing in a DIY video, or a blunt comedic drop",
+  "avoid_when": "sleek UI overlays, digital notifications, or high-tech graphics",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 7.23
+ },
+ "sfx/dailysounds/impacts/car_crash.mp3": {
+  "sounds_like": "tires screeching into a violent car crash and shattering metal",
+  "feeling": "chaotic, catastrophic, and shockingly abrupt",
+  "use_when": "a devastating fail, an unexpected disaster clip, or an exaggerated meme smash cut",
+  "avoid_when": "minor mistakes, subtle comedic beats, or calm tutorial pacing",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 9.07
+ },
+ "sfx/dailysounds/impacts/coaster_clank.mp3": {
+  "sounds_like": "the mechanical clinking of a roller coaster chain lift",
+  "feeling": "impending dread, steady build-up, and tension",
+  "use_when": "slowly building suspense before a big reveal, a countdown, or a roller coaster scene",
+  "avoid_when": "a sudden jump scare, a hard landing, or a quick punchline",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 6.72
+ },
+ "sfx/dailysounds/impacts/crushing_a_pop_can.mp3": {
+  "sounds_like": "an empty soda can getting crunched and crumpled",
+  "feeling": "crisp, crinkly, and satisfyingly tactile",
+  "use_when": "recycling shots, ASMR destruction, crushing defeat graphics, or trash cleanups",
+  "avoid_when": "heavy industrial destruction or deep bass cinematic hits",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 2.57
+ },
+ "sfx/dailysounds/impacts/earth_magic_short_impact_2.mp3": {
+  "sounds_like": "a fantasy earth spell slamming into the ground with low rumble",
+  "feeling": "magical, seismic, and dramatic",
+  "use_when": "anime or gaming edits, an earth-shattering title card, or a magical ability visual",
+  "avoid_when": "everyday vlogging, mundane real-life drops, or clean corporate promos",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.75
+ },
+ "sfx/dailysounds/impacts/getting_checked_into_the_wall.mp3": {
+  "sounds_like": "a player getting body-slammed hard into hockey rink boards",
+  "feeling": "jarring, forceful, and painful",
+  "use_when": "someone running straight into a wall, extreme physical wipeouts, or aggressive sports checks",
+  "avoid_when": "smooth transitions, soft falls, or delicate on-screen motion",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 8.46
+ },
+ "sfx/dailysounds/impacts/glass_plate_break.mp3": {
+  "sounds_like": "a ceramic or glass plate dropping and shattering into pieces",
+  "feeling": "fragile, shocking, and instantly disastrous",
+  "use_when": "an accidental drop in the kitchen, a dramatic deal breaker, or a comedic freeze frame on an 'oops' moment",
+  "avoid_when": "heavy metal clashes, low-frequency bass impacts, or victories",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.75
+ },
+ "sfx/dailysounds/impacts/gymnastics_mat_land.mp3": {
+  "sounds_like": "feet sticking a heavy landing on a thick foam gymnastics mat",
+  "feeling": "cushioned, solid, and deep",
+  "use_when": "landing a backflip, falling onto a mattress, or a stunt fail that lands safely on foam",
+  "avoid_when": "hard concrete crashes or sharp glass breakage",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.5
+ },
+ "sfx/dailysounds/impacts/gymnastics_trampoline_hits.mp3": {
+  "sounds_like": "rhythmic thuds and spring creaks on a gymnastics trampoline",
+  "feeling": "bouncy, athletic, and energetic",
+  "use_when": "trampoline park clips, parkour prep bounces, or repetitive jumping montages",
+  "avoid_when": "singular crushing impacts, high-stakes drama, or still graphics",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 3.45
+ },
+ "sfx/dailysounds/impacts/hammer_strikes_on_a_spoon.mp3": {
+  "sounds_like": "a small metal hammer tapping rhythmically against metal cutlery",
+  "feeling": "tinkering, precise, and resonant",
+  "use_when": "artisan metal crafting montages, fine DIY adjustments, or clockwork mechanics",
+  "avoid_when": "massive bass impacts, digital button clicks, or soft cushion landings",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 4.26
+ },
+ "sfx/dailysounds/impacts/medium_tree_chop.mp3": {
+  "sounds_like": "axe chopping rhythmically into a wooden tree trunk",
+  "feeling": "laborious, rugged, steady outdoor effort",
+  "use_when": "showing woodcutting, Minecraft IRL challenges, survival shelter builds, or heavy rustic crafting steps",
+  "avoid_when": "clean digital typography animations or modern tech vlogs",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 7.56
+ },
+ "sfx/dailysounds/impacts/melon_hits_and_smash.mp3": {
+  "sounds_like": "wet fleshy thuds followed by a messy melon smash",
+  "feeling": "visceral, gory, comically destructive",
+  "use_when": "punching a zombie in a gaming clip, crushing fruit in slow-mo, or exaggerated head-bonk sound design",
+  "avoid_when": "clean corporate infographics or delicate cooking tutorials",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 8.67
+ },
+ "sfx/dailysounds/impacts/melon_hits_variations.mp3": {
+  "sounds_like": "dull, meaty thuds hitting a solid melon",
+  "feeling": "blunt, concussive, heavy body impact",
+  "use_when": "scoring body blows in a mock fight skit, boxing drills, or physical slapstick falls",
+  "avoid_when": "high-tech transitions or sleek UI card reveals",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 6.56
+ },
+ "sfx/dailysounds/impacts/metal_crash.mp3": {
+  "sounds_like": "a violent clattering crash of heavy sheet metal and barrels",
+  "feeling": "chaotic, catastrophic, abruptly loud",
+  "use_when": "a sudden vehicle crash, falling over a pile of scrap, or dramatic meme fail moments",
+  "avoid_when": "subtle jokes, calm conversational pauses, or quiet vlogs",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 5.7
+ },
+ "sfx/dailysounds/impacts/muddy_slaps.mp3": {
+  "sounds_like": "wet, squelchy slapping sounds in thick mud",
+  "feeling": "gross, sloppy, comical, messy",
+  "use_when": "someone slips in mud, steps into sludge, or lands face-first into cake or slime",
+  "avoid_when": "serious cinematic edits or minimalist aesthetic reels",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 7.53
+ },
+ "sfx/dailysounds/impacts/plate_glass_break.mp3": {
+  "sounds_like": "a pane of plate glass shattering into raining shards",
+  "feeling": "sudden shock, sharp destruction, alarm",
+  "use_when": "a ball flies through a window, an explosive entrance, or an extreme stunt fail",
+  "avoid_when": "gentle everyday transitions or relaxing lifestyle content",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 2.59
+ },
+ "sfx/dailysounds/impacts/plate_glass_window_break.mp3": {
+  "sounds_like": "a large window breaking with heavy glass tumbling down",
+  "feeling": "destructive, jarring, high-stakes breach",
+  "use_when": "fourth-wall-breaking effects, throwing objects out a window, or sudden accident memes",
+  "avoid_when": "subtle visual accents or soft UI button presses",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 2.05
+ },
+ "sfx/dailysounds/impacts/potion_drink_and_glass_smash.mp3": {
+  "sounds_like": "fast liquid gulping followed immediately by a glass bottle smashing",
+  "feeling": "reckless, manic, hyper-energized, tavern barbarian vibe",
+  "use_when": "chugging an energy drink in a skit, drinking a potion before a gaming battle, or dramatic toast finishes",
+  "avoid_when": "serious sit-down interviews or calm aesthetic coffee routines",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 5.21
+ },
+ "sfx/dailysounds/impacts/punching_sounds.mp3": {
+  "sounds_like": "classic action movie punch impacts and whooshing thwacks",
+  "feeling": "cinematic, aggressive, cartoonish violence",
+  "use_when": "fast-paced martial arts skits, beating up a dummy, or landing impactful comedic insults",
+  "avoid_when": "soft emotional dialogue or corporate marketing explainers",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 8.67
+ },
+ "sfx/dailysounds/impacts/punching_sounds_2.mp3": {
+  "sounds_like": "heavy boxing glove thuds landing solidly on a body",
+  "feeling": "concussive, dense, punishing physical impact",
+  "use_when": "sparring workout reels, heavy MMA striking montages, or knockout fail clips",
+  "avoid_when": "light digital overlays or cute animal videos",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 8.67
+ },
+ "sfx/dailysounds/impacts/single_ice_impact.mp3": {
+  "sounds_like": "heavy muffled thud on frozen ground",
+  "feeling": "dense, heavy, blunt force",
+  "use_when": "heavy object dropping on dirt or snow, physical blunt landings, heavy cargo impact",
+  "avoid_when": "sharp metallic clangs, energetic modern transitions, tech ui",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 3.49
+ },
+ "sfx/dailysounds/impacts/snowball_hit_variations.mp3": {
+  "sounds_like": "powdery snowball splatting against a surface",
+  "feeling": "soft, harmless, wintry impact",
+  "use_when": "snowball fights, soft thrown projectiles hitting, playful winter vlog moments",
+  "avoid_when": "heavy action punches, dramatic cinematic hits, tech UI",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 7.16
+ },
+ "sfx/dailysounds/impacts/something_breaking.mp3": {
+  "sounds_like": "crisp wooden stick or plastic snapping",
+  "feeling": "sudden rupture, sharp breakage, tactile snap",
+  "use_when": "breaking small twigs, snapping a card or tool, subtle bone-crack comedy effect",
+  "avoid_when": "huge explosions, smooth floating transitions, liquid splashes",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 2.36
+ },
+ "sfx/dailysounds/impacts/stick_breaking_in_the_woods.mp3": {
+  "sounds_like": "dry twig cracking underfoot in a quiet forest",
+  "feeling": "stealthy, suspenseful, sudden accidental giveaway",
+  "use_when": "stealth fails, horror jumpscare setup, walking in the woods in outdoor vlogs",
+  "avoid_when": "fast-paced hyperpop edits, neon tech graphics, loud brawl sequences",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 7.77
+ },
+ "sfx/dailysounds/impacts/various_impacts.mp3": {
+  "sounds_like": "series of heavy body punches hitting a punching bag",
+  "feeling": "raw, physical, athletic combat impact",
+  "use_when": "boxing or gym workout montages, fight sequences, landing multiple physical hits",
+  "avoid_when": "whimsical cartoon comedy, gentle UI notifications, serene nature shots",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 7.35
+ },
+ "sfx/dailysounds/impacts/wrestling_dojo.mp3": {
+  "sounds_like": "dramatic karate yell followed by a heavy body slam on a mat",
+  "feeling": "cheesy martial arts action, over-the-top, goofy defeat",
+  "use_when": "mock fights, getting knocked down comically, over-dramatic wrestling fails",
+  "avoid_when": "serious somber topics, modern corporate slides, quiet aesthetic vlogs",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 3.26
+ },
+ "sfx/dailysounds/impacts/yeeting_the_plate.mp3": {
+  "sounds_like": "ceramic plate crashing and shattering on the floor",
+  "feeling": "aggressive, destructive, sudden rage or catastrophic drop",
+  "use_when": "dramatic rage quits, accidental kitchen drops, explosive reaction cuts",
+  "avoid_when": "peaceful aesthetic b-roll, gentle ui clicks, uplifting happy moments",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 2.57
+ },
+ "sfx/dailysounds/jaw_harp_wacky_boing.mp3": {
+  "sounds_like": "wacky twangy jaw harp boing",
+  "feeling": "cartoonish, silly, goofy, quirky",
+  "use_when": "cartoonish fails, introducing an eccentric character, goofy rural or cowboy skits",
+  "avoid_when": "serious drama, high-fashion aesthetic reels, scary horror cuts",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 2.33
+ },
+ "sfx/dailysounds/jumbo_popcorn_pop.mp3": {
+  "sounds_like": "rapid popping of popcorn kernels in hot oil",
+  "feeling": "crackling, anticipation, cozy cinema vibe",
+  "use_when": "cooking b-roll, movie night discussions, comment section grab-your-popcorn drama setups",
+  "avoid_when": "high-impact action cuts, sad emotional reflections, tech hardware reviews",
+  "strength": "medium",
+  "kind": "pop",
+  "length_s": 3.8
+ },
+ "sfx/dailysounds/lackluster_applause.mp3": {
+  "sounds_like": "unenthusiastic scattered golf applause from a small room",
+  "feeling": "awkward, sarcastically polite, anticlimactic",
+  "use_when": "pitiful flexes, dad jokes falling flat, sarcastic congratulations for minimal effort",
+  "avoid_when": "genuine epic victories, massive hype reveals, dramatic intense trailers",
+  "strength": "soft",
+  "kind": "meme",
+  "length_s": 4.82
+ },
+ "sfx/dailysounds/lightsaber_low_end_whoosh.mp3": {
+  "sounds_like": "deep sci-fi energy hum and low-end whoosh passes",
+  "feeling": "cinematic, weighty, and ominous",
+  "use_when": "smooth slow-motion pan, cinematic sci-fi transition, or moving heavy tech on screen",
+  "avoid_when": "bouncy cartoon sketches, fast comedy cuts, or bright lightweight UI elements",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 6.86
+ },
+ "sfx/dailysounds/loud_yay.mp3": {
+  "sounds_like": "children cheering YAY with a sudden burst of party horns and confetti",
+  "feeling": "chaotically triumphant and funny",
+  "use_when": "beating a ridiculous challenge, hitting a milestone, or landing a headshot meme",
+  "avoid_when": "serious storylines, depressing fails, or subtle quiet cuts",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 4.92
+ },
+ "sfx/dailysounds/magic_poof.mp3": {
+  "sounds_like": "sparkling magic chime burst with a soft puff",
+  "feeling": "enchanted, mystical, and whimsical",
+  "use_when": "revealing an upgraded item, fairy dust effect, or magical transformation graphic",
+  "avoid_when": "gritty action edits, realistic tech tutorials, or aggressive bass drops",
+  "strength": "medium",
+  "kind": "pop",
+  "length_s": 2.59
+ },
+ "sfx/dailysounds/magic_poof_2.mp3": {
+  "sounds_like": "playful rising whistle into a twinkling magic poof",
+  "feeling": "cartoonish, miraculous, and lighthearted",
+  "use_when": "an unexpected object suddenly pops into view, quick visual gag, or instant makeover cut",
+  "avoid_when": "dark horror aesthetics, serious corporate presentations, or real-life drama",
+  "strength": "medium",
+  "kind": "pop",
+  "length_s": 1.99
+ },
+ "sfx/dailysounds/mechanical_keyboard.mp3": {
+  "sounds_like": "rhythmic clicky mechanical keyboard typing",
+  "feeling": "focused, tactile, and productive",
+  "use_when": "text being typed out on screen, coding montages, or typing into a search engine",
+  "avoid_when": "high-energy action impacts, emotional pauses, or outdoor vlog scenes",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 9.53
+ },
+ "sfx/dailysounds/ninja_smoke_screen_poof.mp3": {
+  "sounds_like": "ninja smoke bomb burst with a quick rushing impact",
+  "feeling": "stealthy, sudden, and abrupt",
+  "use_when": "a person instantly vanishes from the frame, quick escape gag, or smoke bomb graphic",
+  "avoid_when": "gentle bullet point reveals, soft cozy vlogs, or subtle ambient b-roll",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.82
+ },
+ "sfx/dailysounds/oh_shoot_dang_it_doesn_t_work.mp3": {
+  "sounds_like": "spoken voice saying Oh shoot dang it doesn't work",
+  "feeling": "relatable, defeated, and funny",
+  "use_when": "a lifehack completely fails, DIY gadget snaps, or software immediately crashes",
+  "avoid_when": "triumphant reveals, epic sports highlights, or sleek product promos",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 4.1
+ },
+ "sfx/dailysounds/ohhhh_yeahhh.mp3": {
+  "sounds_like": "deep raspy male voice saying Oh yeah",
+  "feeling": "cheesy, smug, and comedic",
+  "use_when": "flexing a finished gourmet meal, showing off a clean outfit, or satisfying results reveal",
+  "avoid_when": "sad fails, intense fitness grinds, or minimal corporate videos",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 4.34
+ },
+ "sfx/dailysounds/pop.mp3": {
+  "sounds_like": "clean wooden bubble pop",
+  "feeling": "crisp, tactile, and minimal",
+  "use_when": "a sticker, title card, or bullet point pops up on screen",
+  "avoid_when": "major plot reveals, heavy cinematic hits, or loud meme punchlines",
+  "strength": "soft",
+  "kind": "pop",
+  "length_s": 1.78
+ },
+ "sfx/dailysounds/rizz_2.mp3": {
+  "sounds_like": "playful two-tone wolf whistle",
+  "feeling": "flirty, cheeky, and appreciative",
+  "use_when": "showcasing an attractive outfit transformation, admiring a clean setup, or humorous catcall meme",
+  "avoid_when": "professional business videos, depressing fails, or intense suspenseful scenes",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 3.67
+ },
+ "sfx/dailysounds/scan_denied.mp3": {
+  "sounds_like": "electronic access denied buzz",
+  "feeling": "rejection, error, locked out",
+  "use_when": "showing a wrong answer, failed verification, or an explicit fail moment",
+  "avoid_when": "positive rewards or organic, emotional storytelling",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 5.96
+ },
+ "sfx/dailysounds/single_record_scratch.mp3": {
+  "sounds_like": "DJ vinyl record scratches",
+  "feeling": "playful rhythm, classic turntable pause",
+  "use_when": "cutting off background music, comical freeze frames, or street-style edits",
+  "avoid_when": "serious corporate explainers or quiet, dramatic moments",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 9.02
+ },
+ "sfx/dailysounds/swish_with_chain_and_net.mp3": {
+  "sounds_like": "basketball swishing through a chain net",
+  "feeling": "perfection, satisfaction, streetball flex",
+  "use_when": "sports highlight clips, trickshot successes, or hitting a target cleanly",
+  "avoid_when": "shots that bounce off the rim or non-athletic contexts",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 0.8
+ },
+ "sfx/dailysounds/switch_click.mp3": {
+  "sounds_like": "crisp mechanical switch click",
+  "feeling": "tactile, precise, satisfying activation",
+  "use_when": "toggling an onscreen switch, selecting a menu item, or flipping a light",
+  "avoid_when": "big explosive scene changes or heavy cinematic transitions",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 4.05
+ },
+ "sfx/dailysounds/thump.mp3": {
+  "sounds_like": "muffled hollow thud",
+  "feeling": "grounded impact, understated weight",
+  "use_when": "text cards dropping into frame, subtle cut accents, or deadpan comedic moments",
+  "avoid_when": "epic climaxes or bright, upbeat UI notifications",
+  "strength": "soft",
+  "kind": "hit",
+  "length_s": 7.58
+ },
+ "sfx/dailysounds/transitions/crunchy_poof.mp3": {
+  "sounds_like": "dusty poof of smoke with a crunch",
+  "feeling": "magical disappearance, comical puff",
+  "use_when": "an item vanishing, smoke puff animation, or humorous disappear cut",
+  "avoid_when": "realistic physical collisions or serious dramatic sequences",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 3.22
+ },
+ "sfx/dailysounds/transitions/fast_to_slow_rip.mp3": {
+  "sounds_like": "paper rip slowing down",
+  "feeling": "tactile friction, physical tear",
+  "use_when": "paper tear transitions, unboxing reels, or sticker peel reveals",
+  "avoid_when": "sleek digital UI demonstrations or glossy tech reviews",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 5.19
+ },
+ "sfx/dailysounds/transitions/fast_whoosh.mp3": {
+  "sounds_like": "snappy whip whoosh",
+  "feeling": "fast-paced, clean velocity",
+  "use_when": "whip pan camera moves, fast title fly-ins, and rapid speed cuts",
+  "avoid_when": "slow, reflective emotional scenes or stationary static cuts",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.5
+ },
+ "sfx/dailysounds/transitions/fire_magic_whoosh.mp3": {
+  "sounds_like": "fiery combustion whoosh",
+  "feeling": "intense, aggressive, burning energy",
+  "use_when": "hot take graphics, fiery action transitions, or high-energy power flexes",
+  "avoid_when": "calm tutorial vlogs or delicate aesthetic reels",
+  "strength": "big",
+  "kind": "whoosh",
+  "length_s": 4.03
+ },
+ "sfx/dailysounds/transitions/slow_to_fast_rip.mp3": {
+  "sounds_like": "paper rip accelerating into a fast tear",
+  "feeling": "building tension ending in an abrupt snap",
+  "use_when": "ripping tape open, dynamic split-screen transitions, or quick unmaskings",
+  "avoid_when": "smooth corporate presentations or minimal interface edits",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 3.08
+ },
+ "sfx/dailysounds/transitions/swoosh_2.mp3": {
+  "sounds_like": "clean airy whip swoosh",
+  "feeling": "quick, smooth momentum",
+  "use_when": "camera whips across a scene, fast text pops in, or transitioning between speaking points",
+  "avoid_when": "heavy impacts, slow emotional speeches, or stationary slides",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 5.05
+ },
+ "sfx/dailysounds/transitions/whoosh.mp3": {
+  "sounds_like": "smooth breezy air swipe",
+  "feeling": "seamless and fluid movement",
+  "use_when": "swipe cuts, slides appearing on screen, or quick panning shots",
+  "avoid_when": "high-energy punchlines, dramatic bass-heavy reveals, or subtle UI clicks",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 7.05
+ },
+ "sfx/dailysounds/ui-ux/8_bit_radar_ping.mp3": {
+  "sounds_like": "8-bit radar chirp and sonar ping",
+  "feeling": "retro sci-fi scanning and tracking",
+  "use_when": "tracking a location on a map, retro gaming HUD graphics, or scanning a target",
+  "avoid_when": "modern minimalist UI, serious dramatic cuts, or fast-paced hype edits",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 5.03
+ },
+ "sfx/dailysounds/ui-ux/8_bit_wind_spell.mp3": {
+  "sounds_like": "8-bit pixel wind spell",
+  "feeling": "nostalgic retro magic and fantasy power",
+  "use_when": "retro game clips, pixel art animations, casting an ability, or unlocking a game perk",
+  "avoid_when": "clean corporate tech tutorials, realistic vlogs, or heavy bass drops",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 3.54
+ },
+ "sfx/dailysounds/ui-ux/alarm_beeps.mp3": {
+  "sounds_like": "digital bedside alarm clock beeping",
+  "feeling": "urgency, morning wake-up, or deadline alert",
+  "use_when": "morning routine montages, waking up skits, deadline reminders, or countdown alerts",
+  "avoid_when": "relaxing aesthetic vlogs, subtle UI button presses, or hype transitions",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 5.03
+ },
+ "sfx/dailysounds/ui-ux/arcade_power_up.mp3": {
+  "sounds_like": "retro synth arcade power-up chirp",
+  "feeling": "charging up, energetic boost, and playful progress",
+  "use_when": "leveling up graphics, stat boosts, character power-ups, or unlocking an achievement",
+  "avoid_when": "serious documentaries, tragic news stories, or grounded realistic scenes",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 1.28
+ },
+ "sfx/dailysounds/ui-ux/business_phone_ring.mp3": {
+  "sounds_like": "corporate desk landline phone ringing",
+  "feeling": "business call, unexpected interruption, or workplace routine",
+  "use_when": "client calling skit, incoming phone call graphic overlay, or corporate comedy sketch",
+  "avoid_when": "futuristic sci-fi clips, fast-paced action sequences, or emotional climaxes",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 8.05
+ },
+ "sfx/dailysounds/ui-ux/countdown_beeps.mp3": {
+  "sounds_like": "starting line countdown beeps",
+  "feeling": "tense anticipation building to a launch",
+  "use_when": "3-2-1 timer on screen, racing start lights, speedrun challenges, or game launch",
+  "avoid_when": "calm conversational podcasts, casual vlogging, or ambient background moments",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 4.38
+ },
+ "sfx/dailysounds/ui-ux/crisp_button_click.mp3": {
+  "sounds_like": "crisp tactile digital button click",
+  "feeling": "satisfying precision and clean feedback",
+  "use_when": "tapping an onscreen button, checking off a checklist box, or toggling a setting",
+  "avoid_when": "dramatic reveals, large visual cuts, or heavy comedic sound design",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.68
+ },
+ "sfx/dailysounds/ui-ux/crystal_sparkle.mp3": {
+  "sounds_like": "magical shimmering crystal sparkle",
+  "feeling": "enchanting, spotless, pristine, and magical",
+  "use_when": "showing off a shiny clean object, beauty glow-ups, tooth ding, or magical item reveal",
+  "avoid_when": "grimy gritty scenes, heavy combat action, or depressing fail moments",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 2.38
+ },
+ "sfx/dailysounds/ui-ux/digital_phone_ring.mp3": {
+  "sounds_like": "chirping digital office phone ring",
+  "feeling": "expectant, official, urgent incoming communication",
+  "use_when": "simulating an incoming call graphic, pop-up caller ID, or someone waiting for an answer",
+  "avoid_when": "quiet emotional dialogue or subtle UI button taps",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 6.7
+ },
+ "sfx/dailysounds/ui-ux/electronic_bubbler.mp3": {
+  "sounds_like": "sci-fi liquid gurgling and synthetic bubbles",
+  "feeling": "quirky, scientific, playful brewing",
+  "use_when": "potions brewing, crazy lab experiments, chemistry animations, or a strange idea bubbling up",
+  "avoid_when": "fast punchy hit points or solemn documentary cuts",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 1.13
+ },
+ "sfx/dailysounds/ui-ux/energy_charge_up.mp3": {
+  "sounds_like": "high-tech energy beam or laser charging up",
+  "feeling": "rising tension, powering up, imminent blast",
+  "use_when": "a character charging a special attack, power meters filling up, or prepping a massive flex",
+  "avoid_when": "instantaneous impacts or quiet vlog conversations",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 1.12
+ },
+ "sfx/dailysounds/ui-ux/escape_alarm.mp3": {
+  "sounds_like": "blaring factory evacuation siren or emergency klaxon",
+  "feeling": "urgent panic, severe hazard, chaos",
+  "use_when": "a containment breach, getting caught in 4K, emergency warning popups, or a chaotic escape sequence",
+  "avoid_when": "peaceful educational explainers or small subtle mistakes",
+  "strength": "big",
+  "kind": "ui",
+  "length_s": 8.12
+ },
+ "sfx/dailysounds/ui-ux/game_menu_change.mp3": {
+  "sounds_like": "rhythmic high-pitched digital menu pings",
+  "feeling": "tactile, organized, gaming interface navigation",
+  "use_when": "cycling through an on-screen inventory, ticking through a bulleted list, or selecting menu options",
+  "avoid_when": "dramatic cinematic drops or meme punchlines",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 6.12
+ },
+ "sfx/dailysounds/ui-ux/intruder_alert_alarm.mp3": {
+  "sounds_like": "pulsing low warning horn or security alarm",
+  "feeling": "ominous alert, danger approaching, intruder detected",
+  "use_when": "red warning borders pulsing on screen, someone trespassing where they should not, or system breaches",
+  "avoid_when": "celebratory achievements or high-energy slapstick",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 6.56
+ },
+ "sfx/dailysounds/ui-ux/long_modulated_censor_beep.mp3": {
+  "sounds_like": "sustained classic television censor bleep",
+  "feeling": "comedic censorship, explicit frustration, unhinged rant",
+  "use_when": "bleeping out an extended profanity, covering a full sentence meltdown, or blurring sensitive info",
+  "avoid_when": "quick single-syllable comedic curse cuts or quiet serious moments",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 4.63
+ },
+ "sfx/dailysounds/ui-ux/military_base_nuclear_alarm.mp3": {
+  "sounds_like": "deep resonant nuclear bunker horn blare",
+  "feeling": "impending catastrophe, overwhelming doom, monumental alert",
+  "use_when": "final boss reveals, worst-case scenario unfolding, or screen-shaking apocalyptic warning graphics",
+  "avoid_when": "casual low-stakes humor or light UI transitions",
+  "strength": "big",
+  "kind": "ui",
+  "length_s": 6.4
+ },
+ "sfx/dailysounds/ui-ux/short_high_censor_beep.mp3": {
+  "sounds_like": "short high-pitched censor bleep",
+  "feeling": "abrupt, comedic, radio-edit interruption",
+  "use_when": "bleeping out a single curse word or suddenly cutting off an inappropriate remark for humor",
+  "avoid_when": "drawn-out rants or heartfelt sincere moments",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.34
+ },
+ "sfx/dailysounds/ui-ux/slot_machine_win_and_lose.mp3": {
+  "sounds_like": "casino slot machine reel spin and win chime followed by a sad fail slide",
+  "feeling": "rollercoaster twist, instant regret, sudden bad luck",
+  "use_when": "someone gambling their luck and immediately losing, how it started vs how it ended, or a gacha roll fail",
+  "avoid_when": "genuine uncomplicated victories or serious dramatic edits",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 9.02
+ },
+ "sfx/dailysounds/ui-ux/soft_interface_tap.mp3": {
+  "sounds_like": "soft digital tap or wooden surface click",
+  "feeling": "subtle, clean, tactile feedback",
+  "use_when": "minimalist text popping in, tapping an icon, or cycling through menu options",
+  "avoid_when": "explosive scene transitions or high-energy dramatic moments",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.48
+ },
+ "sfx/dailysounds/ui-ux/subtle_error_tone.mp3": {
+  "sounds_like": "gentle low double-beep error chime",
+  "feeling": "mild mistake, gentle rejection, slight bump in the road",
+  "use_when": "a wrong answer appearing on screen, a minor fail text pop, or soft system denial",
+  "avoid_when": "catastrophic fails or high-intensity action sequences",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.96
+ },
+ "sfx/dailysounds/ui-ux/toggle_click.mp3": {
+  "sounds_like": "crisp mechanical switch snap",
+  "feeling": "satisfying, deliberate, decisive toggle",
+  "use_when": "flipping a setting on screen, checking off a to-do item, or a sharp before-and-after cut",
+  "avoid_when": "smooth slow-motion shots or emotional storytelling",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.68
+ },
+ "sfx/dailysounds/ui-ux/various_game_powerups.mp3": {
+  "sounds_like": "rapid 8-bit retro gaming powerup chimes",
+  "feeling": "nostalgic, playful, gamified progression",
+  "use_when": "leveling up stats on screen, racking up followers, or showcasing gaming-style achievements",
+  "avoid_when": "serious documentaries, corporate talking heads, or sad moments",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 9.23
+ },
+ "sfx/dailysounds/ui-ux/warning_beeps.mp3": {
+  "sounds_like": "urgent repetitive electronic alarm beeps",
+  "feeling": "tension, time running out, hazard alert",
+  "use_when": "a timer counting down to zero, low battery alert, or approaching danger in a clip",
+  "avoid_when": "calm tutorial steps, chill aesthetic montages, or relaxing vlogs",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 1.48
+ },
+ "sfx/meme/among-us-reveal.mp3": {
+  "sounds_like": "creepy sci-fi synth sting and drone",
+  "feeling": "betrayal, eerie suspicion, dramatic reveal",
+  "use_when": "exposing who someone really is, a twist reveal, or pointing out someone being suspicious",
+  "avoid_when": "wholesome family moments or rapid upbeat montage edits",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 4.57
+ },
+ "sfx/meme/anime-ahh.mp3": {
+  "sounds_like": "high-pitched anime girl gasp of surprise",
+  "feeling": "flustered, caught off-guard, sudden embarrassment",
+  "use_when": "surprise or embarrassment, a sudden blush reaction, or getting unexpectedly called out",
+  "avoid_when": "serious gritty storytelling or professional product overviews",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 0.84
+ },
+ "sfx/meme/anime-wow.mp3": {
+  "sounds_like": "sparkling fairy chimes paired with an impressed anime wow",
+  "feeling": "awe, glamorous, over-the-top dazzle",
+  "use_when": "an impressive flex, luxury reveal, showing off expensive gear, or an incredible aesthetic result",
+  "avoid_when": "funny fails, sad moments, or dark cinematic cuts",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 4.18
+ },
+ "sfx/meme/apple-pay.mp3": {
+  "sounds_like": "signature double-tone payment confirmation chime",
+  "feeling": "effortless spending, high roller, instant transaction",
+  "use_when": "spending money, buying something expensive, or cutting to a luxury checkout screen",
+  "avoid_when": "budget-saving tips, broke memes, or non-financial contexts",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.41
+ },
+ "sfx/meme/boing.mp3": {
+  "sounds_like": "cartoonish twangy metal spring bounce",
+  "feeling": "goofy, bouncy, lighthearted slapstick",
+  "use_when": "a silly bounce, a playful moment, someone jumping awkwardly, or funny physical comedy",
+  "avoid_when": "dramatic arguments, solemn news, or serious fitness tutorials",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.56
+ },
+ "sfx/meme/bone-crack.mp3": {
+  "sounds_like": "a violent, crunchy bone fracture",
+  "feeling": "visceral pain and brutal shock",
+  "use_when": "a harsh truth drops, a savage roast lands, or a painful mistake is exposed",
+  "avoid_when": "lighthearted banter, gentle corrections, or upbeat moments",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.07
+ },
+ "sfx/meme/bonk.mp3": {
+  "sounds_like": "a cartoonish hollow wooden bonk",
+  "feeling": "playful defeat and silly reprimand",
+  "use_when": "shutting down a foolish idea, getting caught doing something dumb, or comedic fails",
+  "avoid_when": "serious debates or moments requiring genuine tension",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.43
+ },
+ "sfx/meme/box-box.mp3": {
+  "sounds_like": "crackling F1 team radio saying 'box, box'",
+  "feeling": "urgent pivot, tactical retreat, and sudden exit",
+  "use_when": "making a sudden change of plans, bailing out of an awkward situation, or concluding a segment",
+  "avoid_when": "steady, unchanging scenes or emotional conversations",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 1.28
+ },
+ "sfx/meme/bruh.mp3": {
+  "sounds_like": "a deep, reverberant voice saying 'bruh'",
+  "feeling": "speechless disappointment and dry exasperation",
+  "use_when": "someone says something absurdly stupid, a predictable fail occurs, or an awkward pause",
+  "avoid_when": "hyped celebrations or earnest, emotional storytelling",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 0.82
+ },
+ "sfx/meme/capcut-explosion.mp3": {
+  "sounds_like": "a rising cinematic whoosh bursting into a huge explosion",
+  "feeling": "over-the-top shock and mind-blowing impact",
+  "use_when": "a game-changing stat is revealed, an unbelievable plot twist, or mock-epic meme edits",
+  "avoid_when": "understated moments, quiet dialogues, or serious documentary scenes",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 3.2
+ },
+ "sfx/meme/cash-register.mp3": {
+  "sounds_like": "a vintage cash register bell chime and drawer opening",
+  "feeling": "wealth, profit, and commercial value",
+  "use_when": "displaying revenue numbers, announcing a sale, or highlighting high costs",
+  "avoid_when": "financial losses, somber situations, or personal matters",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.3
+ },
+ "sfx/meme/cat-laugh.mp3": {
+  "sounds_like": "high-pitched, wheezing squeaky cat laughter",
+  "feeling": "uncontrollable silliness and infectious comedy",
+  "use_when": "highlighting a genuinely funny blooper or an absurdly comical moment",
+  "avoid_when": "dry sarcasm, serious topics, or sophisticated humor",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 3.63
+ },
+ "sfx/meme/dexter.mp3": {
+  "sounds_like": "creeping, plucked acoustic strings from the Dexter theme",
+  "feeling": "mischievous scheming and undercover plotting",
+  "use_when": "sneaking around a rule, planning a clever trick, or doing something devious",
+  "avoid_when": "fast action cuts, loud punchlines, or sudden reveals",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 10.71
+ },
+ "sfx/meme/dun-dun-dun.mp3": {
+  "sounds_like": "dramatic three-beat orchestral brass stabs",
+  "feeling": "theatrical suspense, shock, and impending doom",
+  "use_when": "a shocking plot twist, an ominous realization, or exaggerated melodrama",
+  "avoid_when": "subtle, modern pacing or casual vlog transitions",
+  "strength": "big",
+  "kind": "music-sting",
+  "length_s": 5.12
+ },
+ "sfx/meme/emotional-damage.mp3": {
+  "sounds_like": "an accented man yelling 'emotional damage!'",
+  "feeling": "second-hand embarrassment and comical devastation",
+  "use_when": "reacting to someone else getting brutally roasted or verbally dismantled",
+  "avoid_when": "self-directed fails, creator vulnerability, or serious life struggles",
+  "strength": "big",
+  "kind": "voice",
+  "length_s": 3.32
+ },
+ "sfx/meme/fahhh.mp3": {
+  "sounds_like": "A distorted screaming vocal shout of FAHHH echoing away",
+  "feeling": "Agonizing defeat, painful realization, and tragic disaster",
+  "use_when": "A massive blunder, losing all your money, failing a challenge, or an 'oh no' catastrophe",
+  "avoid_when": "Uplifting celebrations, victorious moments, or gentle informational segments",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 2.28
+ },
+ "sfx/meme/galaxy-brain.mp3": {
+  "sounds_like": "A booming trap 808 remix of Gotye's Somebody That I Used to Know",
+  "feeling": "Cosmic intellect, transcendence, and absurd overthought logic",
+  "use_when": "Over-analyzing a simple problem, showcasing a galaxy brain life hack, or escalating absurd reasoning",
+  "avoid_when": "Fast quick-cut edits, sincere emotional speeches, or solemn news clips",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 18.98
+ },
+ "sfx/meme/gta-wasted.mp3": {
+  "sounds_like": "A slow-motion sub bass drop followed by an ominous synth drone and bell",
+  "feeling": "Total devastation, wiped out, and fatal defeat",
+  "use_when": "Someone gets knocked out, an epic physical crash, or a catastrophic failure where the screen freezes",
+  "avoid_when": "Lighthearted minor bloopers, upbeat transitions, or subtle conversational cuts",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 7.76
+ },
+ "sfx/meme/huh.mp3": {
+  "sounds_like": "A high-pitched confused cat squeak vocalizing 'Huh?'",
+  "feeling": "Bafflement, pure confusion, and stunned double-takes",
+  "use_when": "Someone says something nonsensical, an illogical hot take, or an awkward pause of bewilderment",
+  "avoid_when": "Serious dramatic storytelling, intense hype montages, or high-octane action",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.3
+ },
+ "sfx/meme/metal-gear-alert.mp3": {
+  "sounds_like": "A sharp, piercing Metal Gear synth alert screech",
+  "feeling": "Instant panic, getting busted, and sudden realization",
+  "use_when": "Someone gets caught red-handed, an unexpected threat appears, or spotting an awkward detail",
+  "avoid_when": "Relaxed lifestyle b-roll, calm voiceovers, or gradual slow reveals",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 1.93
+ },
+ "sfx/meme/metal-pipe.mp3": {
+  "sounds_like": "A hollow reverberant metal pipe violently clattering on concrete",
+  "feeling": "Chaotic absurdity, brain-scrambling surprise, and slapstick shock",
+  "use_when": "Random object drops, nonsensical punchlines, abrupt cuts to cursed clips, or Gen-Z meme humor",
+  "avoid_when": "Polished corporate videos, sentimental clips, or subtle storytelling",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 2.79
+ },
+ "sfx/meme/mission-failed.mp3": {
+  "sounds_like": "A military radio voice announcing 'Mission failed, we'll get 'em next time'",
+  "feeling": "Resigned disappointment, tactical defeat, and ironic optimism",
+  "use_when": "A calculated plan completely backfires, getting rejected on camera, or admitting defeat",
+  "avoid_when": "Major victories, explosive jump scares, or physical impact beats",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 2.17
+ },
+ "sfx/meme/mlg-airhorn.mp3": {
+  "sounds_like": "A rapid triple blast of classic MLG stadium airhorns",
+  "feeling": "Maximum hype, ironic 2010s flexing, and loud celebration",
+  "use_when": "Landing an absurd trickshot, delivering an undisputed roast, or flexing a huge win",
+  "avoid_when": "Understated classy edits, sensitive personal stories, or minimalist design clips",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 3.13
+ },
+ "sfx/meme/oh-hell-nah.mp3": {
+  "sounds_like": "A low-pitched male voice saying 'Oh my god bro... aw hell nah man...'",
+  "feeling": "Disgusted disbelief, utter dismay, and pure skepticism",
+  "use_when": "Reacting to terrible food abominations, disastrous haircuts, or horrifyingly cursed clips",
+  "avoid_when": "Triumphant achievements, polished ads, or high-energy sports montages",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 10.8
+ },
+ "sfx/meme/punch.mp3": {
+  "sounds_like": "A fleshy cartoonish punch and crisp slap impact",
+  "feeling": "Physical force, stinging burn, and abrupt shutdown",
+  "use_when": "A hard-hitting punchline, a savage verbal comeback, or an on-screen slapstick hit",
+  "avoid_when": "Delicate UI interactions, smooth ambient transitions, or tender dialogue scenes",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.53
+ },
+ "sfx/meme/record-scratch.mp3": {
+  "sounds_like": "vinyl turntable needle scratch coming to a sudden halt",
+  "feeling": "an abrupt record-scratch pause, sudden confusion, or unexpected plot twist",
+  "use_when": "a character gets interrupted, plans go wrong instantly, or a speaker drops a sudden 'wait, what?' revelation",
+  "avoid_when": "smooth narrative transitions, serious documentaries, or high-energy uninterrupted montages",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.65
+ },
+ "sfx/meme/rizz.mp3": {
+  "sounds_like": "smooth electric guitar lick and suave bass flourish",
+  "feeling": "flirty confidence, smooth charisma, or an effortless flex",
+  "use_when": "highlighting someone pulling off extreme charm, landing a slick comeback, or displaying peak rizz",
+  "avoid_when": "serious or sad moments, professional business tutorials, or clumsy fails",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 1.93
+ },
+ "sfx/meme/roblox-oof.mp3": {
+  "sounds_like": "short pitched-up vocal grunt from Roblox",
+  "feeling": "playful pain, minor embarrassment, or a petty fail",
+  "use_when": "someone bumps their head, loses a small bet, gets rejected mildly, or suffers a comedic video game death",
+  "avoid_when": "serious physical injury, heartbreaking storytelling, or high-stakes dramatic climaxes",
+  "strength": "soft",
+  "kind": "meme",
+  "length_s": 1.0
+ },
+ "sfx/meme/sad-violin.mp3": {
+  "sounds_like": "melodramatic, weeping solo violin playing a sad lament",
+  "feeling": "mock pity, exaggerated tragedy, or sarcastic sadness",
+  "use_when": "someone complains about a tiny first-world problem, loses pocket change, or feigns remorse",
+  "avoid_when": "genuine grief, real tragic news stories, or upbeat action-packed scenes",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 4.55
+ },
+ "sfx/meme/shocked.mp3": {
+  "sounds_like": "sudden cinematic dramatic sting with sharp intake and deep sub rumble",
+  "feeling": "jaw-dropping shock, disbelief, and sudden alarm",
+  "use_when": "revealing an unbelievable statistic, a shocking price tag, or an unexpected twist in a story",
+  "avoid_when": "casual conversational remarks, calm aesthetic vlogs, or subtle micro-edits",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.42
+ },
+ "sfx/meme/spongebob-fail.mp3": {
+  "sounds_like": "wobbly muted brass fail fanfare descending in pitch",
+  "feeling": "clowning failure, complete incompetence, and cartoonish disappointment",
+  "use_when": "a plan totally backfires, an ambitious attempt flops embarrassingly, or a punchline leaves someone looking silly",
+  "avoid_when": "victorious celebrations, genuinely dark or distressing accidents, or sleek professional content",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 3.38
+ },
+ "sfx/meme/taco-bell-bong.mp3": {
+  "sounds_like": "deep metallic bell gong resonating like the Taco Bell logo chime",
+  "feeling": "a punchline hitting with a heavy, comedic thud or an unexpected impact",
+  "use_when": "someone gets smacked in the face, a dry joke delivers its punchline, or a massive fail lands on screen",
+  "avoid_when": "quiet sentimental clips, fast-paced dialogue cuts, or subtle UI popups",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.88
+ },
+ "sfx/meme/undertaker-bell.mp3": {
+  "sounds_like": "deep, ominous funeral toll of a heavy church bell",
+  "feeling": "dread, impending doom, or the terrifying arrival of an unstoppable final boss",
+  "use_when": "an imposing opponent enters the scene, a boss walks in unexpectedly, or someone is definitely about to get destroyed",
+  "avoid_when": "lighthearted comedy, quick happy tutorials, or playful romance clips",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 4.21
+ },
+ "sfx/meme/vine-boom.mp3": {
+  "sounds_like": "massive, reverberating cinematic bass impact boom",
+  "feeling": "abrupt emphasis, meme-tier drama, and unhinged suspicion or shock",
+  "use_when": "landing a wild statement in a hook, zooming dramatically into someone's suspicious face, or emphasizing an absurd fact",
+  "avoid_when": "soft ambient videos, continuous voiceover without pauses, or delicate emotional scenes",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 1.25
+ },
+ "sfx/meme/wait-a-minute-who-are-you.mp3": {
+  "sounds_like": "a puzzled young voice saying 'Wait a minute... who are you?'",
+  "feeling": "baffled suspicion, sudden confusion, and identity intrigue",
+  "use_when": "an unknown character randomly enters the frame, an unrecognizable guest appears, or a bizarre profile pops up",
+  "avoid_when": "fast action sequences, intense somber drama, or scenes where the subject's identity is already well known",
+  "strength": "medium",
+  "kind": "voice",
+  "length_s": 6.87
+ },
+ "sfx/meme/windows-xp-error.mp3": {
+  "sounds_like": "classic Windows XP error chime",
+  "feeling": "playful mistake, system malfunction, or sudden blunder",
+  "use_when": "showing a foolish decision, a brain freeze, or an error graphic pop-up",
+  "avoid_when": "serious emotional scenes, triumphant achievements, or realistic drama",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.9
+ },
+ "sfx/meme/wrong-buzzer.mp3": {
+  "sounds_like": "loud game show wrong answer buzzer",
+  "feeling": "harsh rejection, incorrect guess, or comedic penalty",
+  "use_when": "stamping a red X on screen, calling out a bad take, or failing a quiz",
+  "avoid_when": "correct achievements, aesthetic lifestyle clips, or subtle transitions",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 1.06
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_1.mp3": {
+  "sounds_like": "low cinematic bass riser ending in a soft snap",
+  "feeling": "escalating suspense, tension, and impending reveal",
+  "use_when": "building anticipation right before a dramatic punchline, reveal, or twist",
+  "avoid_when": "casual conversational talking heads or silly slapstick memes",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 1.88
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_2.mp3": {
+  "sounds_like": "high airy synth drone rising in pitch",
+  "feeling": "eerie mystery, nervous anticipation, and unresolved tension",
+  "use_when": "leading into a shocking discovery, a plot twist, or a thriller hook",
+  "avoid_when": "high-energy dance reels, fast comedic cuts, or cheerful vlogs",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 0.94
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_3.mp3": {
+  "sounds_like": "dark sub-bass swell snapping into a whip impact",
+  "feeling": "sudden shock, abrupt danger, and punchy impact",
+  "use_when": "rapid zooms into an expressive reaction or sudden trailer-style title hits",
+  "avoid_when": "gentle everyday tutorials, calm voiceovers, or lighthearted jokes",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 1.07
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_4.mp3": {
+  "sounds_like": "ominous metallic drone rising steadily",
+  "feeling": "dread, suspense, and impending consequence",
+  "use_when": "setting up a true crime detail, conspiracy hook, or high-stakes cliffhanger",
+  "avoid_when": "light comedy, cute pet videos, or rapid meme sequences",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 1.93
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_reveal.mp3": {
+  "sounds_like": "extended dramatic orchestral swell resolving into a resonant impact",
+  "feeling": "epic climax, grand revelation, and high cinematic drama",
+  "use_when": "unveiling the final transformation, main project reveal, or major climax of a story",
+  "avoid_when": "quick micro-cuts, disposable b-roll shots, or low-stakes vlog moments",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 4.08
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_sliced.mp3": {
+  "sounds_like": "rapid stuttering riser cutting off abruptly",
+  "feeling": "glitchy acceleration, digital urgency, and fast tempo",
+  "use_when": "montage speed ramps, glitch transitions, or accelerating screen captures",
+  "avoid_when": "organic acoustic clips, slow sentimental moments, or quiet talking heads",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 2.06
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_whip_1.mp3": {
+  "sounds_like": "quick rushing whoosh resolving into a whip snap",
+  "feeling": "snappy motion, kinetic redirection, and quick focus",
+  "use_when": "fast whip-pan camera movements, rapid subject reframes, or snappy scene transitions",
+  "avoid_when": "still graphic overlays, slow emotional storytelling, or ambient b-roll",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.85
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_whip_2.mp3": {
+  "sounds_like": "low-pitched rising air sweep ending in a clean whip flick",
+  "feeling": "swift momentum, punchy transition, and sudden shift",
+  "use_when": "dynamic swipe transitions, kinetic text reveals, or snapping back from a flashback",
+  "avoid_when": "calm informational lectures, subtle UI cues, or delicate ambient scenes",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.06
+ },
+ "sfx/videoeditingsfx/buildups/dramatic_buildup_whip_3.mp3": {
+  "sounds_like": "rising airy whoosh snapping into a sharp whip crack",
+  "feeling": "tense build-up suddenly snapping into high alert",
+  "use_when": "Use right before a punchline, a sudden smash cut, or an intense plot twist.",
+  "avoid_when": "Avoid in calm instructional tutorials or subtle background moments.",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 0.94
+ },
+ "sfx/videoeditingsfx/camera-fx/analog_shutter.mp3": {
+  "sounds_like": "vintage manual camera shutter clicking multiple times with film winding",
+  "feeling": "nostalgic, rhythmic snapshot capture",
+  "use_when": "Use when showing a photo montage, scrapbook flip, or polaroid photo reveals.",
+  "avoid_when": "Avoid on modern smartphone interface popups or fast-paced gaming edits.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 9.0
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_1.mp3": {
+  "sounds_like": "single crisp dslr camera shutter snap",
+  "feeling": "sharp, frozen in time, momentary capture",
+  "use_when": "Use on a freeze-frame effect, a screenshot reveal, or flashing a photo evidence on screen.",
+  "avoid_when": "Avoid for smooth video transitions or soft emotional talking head clips.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 0.39
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_2.mp3": {
+  "sounds_like": "camera shutter click followed by a small electric motor winding",
+  "feeling": "documenting a specific detail or receipt",
+  "use_when": "Use when pulling up receipts, taking a discreet picture, or freezing on an awkward facial expression.",
+  "avoid_when": "Avoid for heavy cinematic impacts or loud memes.",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 0.63
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_3.mp3": {
+  "sounds_like": "quick mechanical shutter snap and film slide",
+  "feeling": "candid snapshot moment",
+  "use_when": "Use on a quick photograph pop-in or when pausing playback to highlight something circled on screen.",
+  "avoid_when": "Avoid during high-energy fight scenes or dramatic climaxes.",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 1.02
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_4.mp3": {
+  "sounds_like": "analog shutter release with a distinctive mechanical film advance lever",
+  "feeling": "indie, retro, authentic photography vibe",
+  "use_when": "Use for aesthetic lifestyle vlogs, film photo reveals, or 'caught in 4k' comedic freeze frames.",
+  "avoid_when": "Avoid when showing high-tech futuristic graphics or modern software UI.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 0.29
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_5.mp3": {
+  "sounds_like": "rapid burst-fire camera shutter clicking",
+  "feeling": "paparazzi frenzy, fame, high pressure",
+  "use_when": "Use when showing off a high-fashion fit, sudden celebrity flex, or cycling rapidly through a barrage of photos.",
+  "avoid_when": "Avoid for a single static image or calm vlog transitions.",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 0.34
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_6.mp3": {
+  "sounds_like": "modern camera shutter with high-speed electronic motor drive",
+  "feeling": "pro sports photography, polished professional capture",
+  "use_when": "Use when snapping dynamic action stills or showcasing product photo highlights.",
+  "avoid_when": "Avoid for vintage film themes or subtle UI clicks.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 0.42
+ },
+ "sfx/videoeditingsfx/camera-fx/camera_focus_shutter.mp3": {
+  "sounds_like": "camera autofocus beep, lens adjusting, and final shutter click",
+  "feeling": "focusing in on target, precise confirmation",
+  "use_when": "Use when zooming in on a suspicious detail, focusing on a face in the background, or framing an object.",
+  "avoid_when": "Avoid for rapid cuts where the sound takes too long to resolve.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 7.7
+ },
+ "sfx/videoeditingsfx/camera-fx/shutter_5dm4.mp3": {
+  "sounds_like": "heavy professional dslr mirror slap and shutter release",
+  "feeling": "satisfying, high-end, premium mechanical snap",
+  "use_when": "Use as a definitive freeze-frame on a punchy reaction, meme still, or professional portrait reveal.",
+  "avoid_when": "Avoid for cheap phone camera UI interactions or airy subtle transitions.",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 0.65
+ },
+ "sfx/videoeditingsfx/camera-fx/shutter_zenit.mp3": {
+  "sounds_like": "vintage SLR camera mechanical shutter click and manual film advance",
+  "feeling": "tactile, nostalgic, authentic capture",
+  "use_when": "freezing a frame into a retro photo polaroid or snapping a still shot transition",
+  "avoid_when": "modern smartphone screen taps or futuristic UI animations",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.81
+ },
+ "sfx/videoeditingsfx/camera-fx/vintage_flash.mp3": {
+  "sounds_like": "vintage camera flash bulb burst with high-pitch capacitor recharge whine",
+  "feeling": "blinding, classic, sudden snapshot in time",
+  "use_when": "white-flash screen transitions or introducing a paparazzi photo cut",
+  "avoid_when": "quiet dialogue or subtle ambient scenes",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.8
+ },
+ "sfx/videoeditingsfx/camera-fx/vintage_flash_long.mp3": {
+  "sounds_like": "continuous rapid cycle of vintage camera clicks, flashes, and winding",
+  "feeling": "hectic, high-profile, paparazzi swarm",
+  "use_when": "a frantic red-carpet photoshoot montage or rapid-fire gallery reel",
+  "avoid_when": "single photo reveals or quiet introspective moments",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 36.94
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_bang.mp3": {
+  "sounds_like": "huge cinematic trailer boom with dark sub-bass and long reverberant tail",
+  "feeling": "epic, earth-shaking, monumental gravity",
+  "use_when": "a major documentary reveal, shocking plot twist, or bold title card slam",
+  "avoid_when": "casual conversational vlog clips or light comedy",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 12.04
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_boom.mp3": {
+  "sounds_like": "heavy low-frequency sub boom impact with a dark resonant tail",
+  "feeling": "ominous, heavy, dread-inducing",
+  "use_when": "highlighting a disastrous mistake, a grim statistic, or a serious turning point",
+  "avoid_when": "upbeat product showcases or bright funny memes",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 2.78
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_glass_hit.mp3": {
+  "sounds_like": "cinematic impact layered with breaking glass and high metallic shimmer",
+  "feeling": "fragile, shocking, sharp disillusionment",
+  "use_when": "shattering expectations, revealing a betrayal, or a sudden illusion break",
+  "avoid_when": "peaceful transitions or warm cozy lifestyle clips",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 5.46
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_heavy_hit.mp3": {
+  "sounds_like": "tight punchy cinematic impact with a solid low thud and metallic ring",
+  "feeling": "authoritative, impactful, resolute",
+  "use_when": "slamming a key takeaway point on screen or cutting to a powerful hook statement",
+  "avoid_when": "gentle nature footage or light comedic banter",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 5.12
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_riser_wildfire.mp3": {
+  "sounds_like": "long eerie synth riser slowly escalating in distortion and pitch to a peak",
+  "feeling": "mounting panic, intense anticipation, escalating stakes",
+  "use_when": "building suspense toward a countdown ending, climax, or high-stakes reveal",
+  "avoid_when": "fast-paced short cuts where tension needs to resolve immediately",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 12.02
+ },
+ "sfx/videoeditingsfx/cinematic/cinematic_whoosh_reverse.mp3": {
+  "sounds_like": "sucking reverse cinematic whoosh building into an abrupt cut",
+  "feeling": "rewinding, time-bending, sudden anticipation",
+  "use_when": "jumping back into a flashback, reverse-motion footage, or rewind transitions",
+  "avoid_when": "forward-moving energetic action cuts",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 5.85
+ },
+ "sfx/videoeditingsfx/cinematic/inception_thump.mp3": {
+  "sounds_like": "deep brassy Inception-style horn blast combined with an ominous sub thump",
+  "feeling": "monumental, apocalyptic, chillingly grand",
+  "use_when": "revealing an unbelievable conspiracy, mind-blowing scale comparison, or cliffhanger",
+  "avoid_when": "casual daily life vlogs or quick pop culture memes",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 3.51
+ },
+ "sfx/videoeditingsfx/impacts/deep_hit.mp3": {
+  "sounds_like": "deep cinematic sub boom with a long decaying low-end tail",
+  "feeling": "weighty, dramatic, and foreboding",
+  "use_when": "dropping a critical plot twist, cutting to black, or emphasizing an ominous revelation in an essay",
+  "avoid_when": "lighthearted comedy sketches, fast-paced dancing, or casual daily vlogs",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 3.94
+ },
+ "sfx/videoeditingsfx/impacts/deep_hit_2.mp3": {
+  "sounds_like": "massive atmospheric sub drop fading into low rumbling air",
+  "feeling": "epic, ominous, and cinematic",
+  "use_when": "establishing a major threat, introducing a serious documentary hook, or pausing on a shocking cliffhanger",
+  "avoid_when": "quick kinetic typography popups, meme jokes, or bright upbeat tutorials",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 9.6
+ },
+ "sfx/videoeditingsfx/impacts/deep_hit_3.mp3": {
+  "sounds_like": "dark synth pulse boom with lingering low-frequency resonance",
+  "feeling": "mysterious, tense, and unnerving",
+  "use_when": "uncovering a dark mystery, revealing a secret statistic, or building tension before a jump scare",
+  "avoid_when": "happy lifestyle montages, colorful product unboxings, or casual banter",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 5.14
+ },
+ "sfx/videoeditingsfx/impacts/dramatic_impact.mp3": {
+  "sounds_like": "sucking whoosh riser slamming into a gigantic trailer brass boom",
+  "feeling": "climactic, shocking, and high-stakes",
+  "use_when": "the ultimate drop of a teaser, a massive fail replay, or a huge cinematic trailer reveal",
+  "avoid_when": "subtle text animations, minor transitions, or everyday conversation clips",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 8.57
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit.mp3": {
+  "sounds_like": "tight metallic industrial strike with sharp bite and controlled decay",
+  "feeling": "sharp, forceful, and precise",
+  "use_when": "slamming a bold title card onto the screen, hard cutting on an action beat, or emphasizing a key statistic",
+  "avoid_when": "gentle emotional narratives, smooth vlog travel transitions, or acoustic scenes",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 2.38
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit_1.mp3": {
+  "sounds_like": "heavy low-frequency muffled punch with a quick swoosh transient",
+  "feeling": "solid, grounded, and sudden",
+  "use_when": "a sudden beat drop, cut-to-reaction shot, or landing an impactful text graphic",
+  "avoid_when": "playful cartoonish animations, delicate UI notifications, or slow ambient b-roll",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.83
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit_2.mp3": {
+  "sounds_like": "sharp metallic whip-crack impact with short metallic reverb",
+  "feeling": "jarring, punchy, and alert",
+  "use_when": "rapid whip pans, sudden zoom snaps, or cutting abruptly to interrupt a speaker",
+  "avoid_when": "cinematic panoramic landscape shots or slow relaxing montages",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 2.53
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit_3.mp3": {
+  "sounds_like": "crisp mechanical clank like a heavy latch or iron tool strike",
+  "feeling": "technical, decisive, and gritty",
+  "use_when": "locking a tech spec box on screen, stamping a verdict badge, or snappy gadget edits",
+  "avoid_when": "soft lifestyle vlogs, comedy punchlines, or emotional confessions",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.28
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit_4.mp3": {
+  "sounds_like": "dense metallic anvil slam with a ringy overtone",
+  "feeling": "final, authoritative, and rigid",
+  "use_when": "striking down a myth, flashing an alert graphic, or punctuating a bold fact on screen",
+  "avoid_when": "subtle page turns, floating icon reveals, or calm ambient speaking",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.62
+ },
+ "sfx/videoeditingsfx/impacts/impact_hit_launch.mp3": {
+  "sounds_like": "punchy kick hit pushing into an airy whoosh decay",
+  "feeling": "propulsive, energetic, and dynamic",
+  "use_when": "launching into a fast camera fly-through, chapter jump, or rapid dynamic photo zoom",
+  "avoid_when": "static paused screens, sombre sad moments, or delicate interface clicks",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.88
+ },
+ "sfx/videoeditingsfx/impacts/impact_subdrop.mp3": {
+  "sounds_like": "deep sub-bass drop rumble decaying slowly",
+  "feeling": "ominous, heavy, and dramatic",
+  "use_when": "introducing a grave topic, hitting a monumental milestone stat, or placing an epic title card",
+  "avoid_when": "fast-paced lighthearted comedy or upbeat vlogs",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 16.0
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_1.mp3": {
+  "sounds_like": "cinematic reverse cymbal swell cutting abruptly",
+  "feeling": "focused tension and mounting anticipation",
+  "use_when": "building up right before a dramatic reveal, beat drop, or hard cut",
+  "avoid_when": "calm dialogue scenes or cheerful background narration",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.05
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_10.mp3": {
+  "sounds_like": "short reverse suction whoosh",
+  "feeling": "snappy, sudden inward pull",
+  "use_when": "cueing a quick visual rewind, snappy whip pan, or sudden snap zoom",
+  "avoid_when": "slow cinematic reveals that require long tension",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.63
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_11.mp3": {
+  "sounds_like": "long textured metallic reverse drone rising steadily",
+  "feeling": "creeping dread, high stakes, and theatrical scale",
+  "use_when": "a long countdown or narrative buildup leading into a shocking twist or documentary climax",
+  "avoid_when": "short 5-second rapid TikTok shorts or subtle UI prompts",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 6.92
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_2.mp3": {
+  "sounds_like": "shimmering reverse metallic swell",
+  "feeling": "magical intrigue and ethereal suspense",
+  "use_when": "transitioning into a dream sequence, flashback, or sleek logo reveal",
+  "avoid_when": "gritty street-style edits or fast chaotic memes",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.11
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_3.mp3": {
+  "sounds_like": "clean airy reverse suction sweep",
+  "feeling": "deliberate suspense and cinematic momentum",
+  "use_when": "swelling right into a major headline or dramatic silence",
+  "avoid_when": "casual conversational clips with no dramatic turning point",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.44
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_4.mp3": {
+  "sounds_like": "crisp reverse cymbal rushing forward",
+  "feeling": "sharp anticipation and crisp forward energy",
+  "use_when": "leading up to a speed ramp, sports transition, or high-energy title card",
+  "avoid_when": "static talking-head videos with zero motion",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 2.93
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_5.mp3": {
+  "sounds_like": "sci-fi textured reverse sweep",
+  "feeling": "futuristic, technical, and modern",
+  "use_when": "introducing high-tech gadgets, motion graphic overlays, or glitch cuts",
+  "avoid_when": "organic acoustic vlogs or slapstick humor",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 2.5
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_6.mp3": {
+  "sounds_like": "punchy reverse vacuum whoosh",
+  "feeling": "abrupt suction and sudden time-warp effect",
+  "use_when": "instant rewind moments, rapid camera flips, or sudden zooms into a subject",
+  "avoid_when": "extended suspense sequences",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.33
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_7.mp3": {
+  "sounds_like": "powerful cinematic reverse cymbal crescendo",
+  "feeling": "epic, grand-scale theatrical tension",
+  "use_when": "the final seconds of a climax build right before a massive drop or punchline",
+  "avoid_when": "subtle animated text pops or low-key conversational scenes",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 3.41
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_8.mp3": {
+  "sounds_like": "dark cinematic reverse swell ending on a heavy sub hit",
+  "feeling": "sudden ominous dread and dark tension",
+  "use_when": "introducing a sinister villain, unveiling a dark plot twist, or flipping into a serious mystery",
+  "avoid_when": "cheerful product unboxings, playful comedy, or casual daily vlogs",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 3.39
+ },
+ "sfx/videoeditingsfx/reverse-fx/cinematic_reverse_9.mp3": {
+  "sounds_like": "vacuum-like reverse bass sweep snapping into a clean stop",
+  "feeling": "urgent wind-up and sharp transition",
+  "use_when": "rewinding footage, snapping back to reality, or pulling focus into a shocking statement",
+  "avoid_when": "gentle voiceover explanations or warm, relaxing B-roll",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.14
+ },
+ "sfx/videoeditingsfx/risers/cinematic_riser_fast_stuttery_cyberpunk_futuristic.mp3": {
+  "sounds_like": "rapidly stuttering cyberpunk synth riser speeding up into a drop",
+  "feeling": "intense digital countdown and high-tech panic",
+  "use_when": "gaming montage climaxes, intense countdowns before a beat drop, or high-tech trailer sequences",
+  "avoid_when": "slow aesthetic lifestyle videos or acoustic storytelling",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 7.01
+ },
+ "sfx/videoeditingsfx/risers/cinematic_riser_fast_tremolo_big_hit.mp3": {
+  "sounds_like": "fast tremolo synth swell crashing into a massive cinematic impact",
+  "feeling": "overwhelming suspense breaking into explosive revelation",
+  "use_when": "dramatic trailer climaxes, explosive action beat drops, or high-stakes cliffhangers",
+  "avoid_when": "subtle UI demos, lighthearted jokes, or quiet dialogue scenes",
+  "strength": "big",
+  "kind": "riser",
+  "length_s": 5.45
+ },
+ "sfx/videoeditingsfx/risers/riser_1.mp3": {
+  "sounds_like": "smooth ascending electronic tone with airy whoosh texture",
+  "feeling": "upward momentum and rising hype",
+  "use_when": "building energy right before a punchline, chart spike, or key title card",
+  "avoid_when": "sad or reflective personal stories and slow-paced tutorials",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 4.06
+ },
+ "sfx/videoeditingsfx/risers/riser_2.mp3": {
+  "sounds_like": "deep resonant sci-fi synth drone climbing in pitch",
+  "feeling": "futuristic intrigue and focused anticipation",
+  "use_when": "showcasing cutting-edge tech gadgets, futuristic concepts, or clean motion design builds",
+  "avoid_when": "slapstick comedy or rustic outdoor vlogs",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.73
+ },
+ "sfx/videoeditingsfx/risers/riser_3.mp3": {
+  "sounds_like": "bright whooshing synth sweep rushing upward quickly",
+  "feeling": "swift excitement and immediate forward drive",
+  "use_when": "quick 2-to-3 second transitions leading into product hero shots or rapid stat reveals",
+  "avoid_when": "extended suspense sequences that require a slow, creeping build",
+  "strength": "medium",
+  "kind": "riser",
+  "length_s": 3.25
+ },
+ "sfx/videoeditingsfx/ui/apple_pay_success.mp3": {
+  "sounds_like": "classic double-tone Apple Pay success chime",
+  "feeling": "instant validation, payment complete, satisfying transaction",
+  "use_when": "flexing a purchase, closing a business deal on screen, or hitting a checkout button animation",
+  "avoid_when": "Android-themed visuals, moments of financial loss, or serious dramatic scenes",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 1.54
+ },
+ "sfx/videoeditingsfx/ui/button_pressed.mp3": {
+  "sounds_like": "gentle tactile digital click",
+  "feeling": "clean, responsive interface feedback",
+  "use_when": "tapping a button in an app walkthrough, toggling a switch, or switching UI tabs",
+  "avoid_when": "dramatic cinematic transitions or high-energy punchlines needing big impact",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.74
+ },
+ "sfx/videoeditingsfx/ui/chime.mp3": {
+  "sounds_like": "bright shimmering melodic bell chime",
+  "feeling": "friendly notification, bright idea, clean achievement",
+  "use_when": "a clever lifehack tip pops up, a lightbulb icon appears, or showing a completed clean result",
+  "avoid_when": "dark horror edits, intense combat gaming clips, or bad news reveals",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 1.59
+ },
+ "sfx/videoeditingsfx/ui/click_button.mp3": {
+  "sounds_like": "soft hollow button tap",
+  "feeling": "clean, tactile digital interaction",
+  "use_when": "tapping an on-screen button, selecting an option in a tutorial, or showing an app menu switch",
+  "avoid_when": "heavy impact transitions or cinematic title reveals",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 2.04
+ },
+ "sfx/videoeditingsfx/ui/game_start.mp3": {
+  "sounds_like": "rising retro arcade fanfare",
+  "feeling": "exciting start of a challenge or gaming run",
+  "use_when": "kicking off a speedrun, starting a challenge timer, or introducing a game-like segment",
+  "avoid_when": "serious drama or somber storytelling",
+  "strength": "medium",
+  "kind": "music-sting",
+  "length_s": 1.44
+ },
+ "sfx/videoeditingsfx/ui/game_ui.mp3": {
+  "sounds_like": "rhythmic heavy mechanical footsteps",
+  "feeling": "robotic, ponderous, and imposing",
+  "use_when": "a robot walking on screen, sci-fi b-roll, or slow intimidating character walk cycles",
+  "avoid_when": "subtle text animations or fast paced comedic cuts",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 6.26
+ },
+ "sfx/videoeditingsfx/ui/hover.mp3": {
+  "sounds_like": "chill acoustic guitar chord progression",
+  "feeling": "peaceful, relaxed, and thoughtful",
+  "use_when": "vlog morning routines, calming cooking sequences, or introspective voiceover breaks",
+  "avoid_when": "fast-paced meme edits or high-octane gaming montages",
+  "strength": "soft",
+  "kind": "music-sting",
+  "length_s": 14.21
+ },
+ "sfx/videoeditingsfx/ui/notification_1.mp3": {
+  "sounds_like": "bright two-tone digital chime",
+  "feeling": "informative, modern alert",
+  "use_when": "a message notification pops up, a comment appears on screen, or displaying a key reminder",
+  "avoid_when": "punchlines or intense action sequences",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 1.96
+ },
+ "sfx/videoeditingsfx/ui/pop_sound.mp3": {
+  "sounds_like": "crisp cork pop",
+  "feeling": "playful, snappy, and satisfying",
+  "use_when": "a sticker, tip bubble, image cutout, or lower-third graphic pops into view",
+  "avoid_when": "heavy cinematic reveals or serious narrative moments",
+  "strength": "soft",
+  "kind": "pop",
+  "length_s": 1.36
+ },
+ "sfx/videoeditingsfx/ui/success.mp3": {
+  "sounds_like": "magical sparkling chime ding",
+  "feeling": "triumphant, rewarding, and sparkling",
+  "use_when": "unlocking an achievement, completing a build, revealing a polished final result, or earning money",
+  "avoid_when": "fails, gloomy moments, or minimal aesthetic edits",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 3.03
+ },
+ "sfx/videoeditingsfx/ui/swipe.mp3": {
+  "sounds_like": "quick airy swipe whoosh",
+  "feeling": "smooth, rapid lateral movement",
+  "use_when": "swiping through photos, panning across screens, or fast slide transitions between clips",
+  "avoid_when": "static text popups or heavy slams",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.08
+ },
+ "sfx/videoeditingsfx/ui/ui_back_sound.mp3": {
+  "sounds_like": "gentle liquid droplet blip",
+  "feeling": "subtle, friendly, and clean",
+  "use_when": "closing a menu, tapping back, or soft minimal icons appearing quietly on screen",
+  "avoid_when": "dramatic announcements or impactful punchlines",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.74
+ },
+ "sfx/videoeditingsfx/ui/ui_sound.mp3": {
+  "sounds_like": "mellow futuristic tech blip",
+  "feeling": "sleek, modern, and electronic",
+  "use_when": "highlighting a tech feature, displaying futuristic hud graphics, or cycling through digital settings",
+  "avoid_when": "rustic, cozy, or acoustic themes",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 3.24
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_3.mp3": {
+  "sounds_like": "gentle electronic double tap or digital blip",
+  "feeling": "clean, tactile, and modern",
+  "use_when": "introducing a minimalist on-screen graphic or tapping a digital UI button",
+  "avoid_when": "major scene transitions or heavy dramatic reveals",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 3.11
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_4.mp3": {
+  "sounds_like": "warm wooden-digital double click",
+  "feeling": "friendly, smooth, and satisfyingly tactile",
+  "use_when": "checking off a list item or popping up a social media badge",
+  "avoid_when": "fast action edits or high-energy impact cuts",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.68
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_6.mp3": {
+  "sounds_like": "high-pitched crisp digital chirping click",
+  "feeling": "precise, fast, and futuristic",
+  "use_when": "highlighting a cursor movement, rapid data readout, or quick icon tap",
+  "avoid_when": "organic storytelling, emotional scenes, or heavy hits",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 0.89
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_7.mp3": {
+  "sounds_like": "bright two-tone upward digital chime",
+  "feeling": "positive, confirmed, and rewarding",
+  "use_when": "signaling a completed action, correct answer pop-up, or success notification",
+  "avoid_when": "negative outcomes, errors, or somber moments",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 2.04
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_8.mp3": {
+  "sounds_like": "gentle descending two-tone UI pluck",
+  "feeling": "subtle, informative, and neat",
+  "use_when": "displaying a secondary alert, subtle hint box, or expanding a dropdown",
+  "avoid_when": "hype beats, loud comedy moments, or full-screen transitions",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 1.18
+ },
+ "sfx/videoeditingsfx/ui/ui_sound_off.mp3": {
+  "sounds_like": "descending digital power-down chirp",
+  "feeling": "closed, canceled, or deactivated",
+  "use_when": "toggling a switch off, dismissing a modal window, or showing an aborted action",
+  "avoid_when": "winning moments, positive celebrations, or big reveals",
+  "strength": "soft",
+  "kind": "ui",
+  "length_s": 3.34
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/deep_whoosh_1.mp3": {
+  "sounds_like": "deep sub-bass cinematic wind whoosh",
+  "feeling": "weighty, immersive, and suspenseful",
+  "use_when": "transitioning between cinematic scenes or revealing large title text",
+  "avoid_when": "tiny UI button clicks or lighthearted comedic skits",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 3.16
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/deep_whoosh_2.mp3": {
+  "sounds_like": "low heavy rushing whoosh with an airy tail",
+  "feeling": "dark, powerful, and swift",
+  "use_when": "executing a fast whip pan or cutting between high-tension scenes",
+  "avoid_when": "casual bright vlogs or soft conversational cuts",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 3.06
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/deep_whoosh_3.mp3": {
+  "sounds_like": "rushing cinematic pass with deep low-end resonance",
+  "feeling": "dramatic, punchy, and fast-moving",
+  "use_when": "masking a fast camera zoom or swiping across a fullscreen split screen",
+  "avoid_when": "subtle text popups or relaxed acoustic background scenes",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 3.18
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/deep_whoosh_4.mp3": {
+  "sounds_like": "massive deep cinematic whoosh sweep",
+  "feeling": "epic, monumental, and high-stakes",
+  "use_when": "launching a high-budget intro sequence or dramatic trailer-style title card",
+  "avoid_when": "micro-edits, casual talking-head cuts, or light jokes",
+  "strength": "big",
+  "kind": "whoosh",
+  "length_s": 4.05
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/fast_whoosh.mp3": {
+  "sounds_like": "Quick sharp whip of air",
+  "feeling": "Fast, snappy, and instantaneous",
+  "use_when": "Fast whip pans, rapid jump cuts, or text popping onto screen quickly",
+  "avoid_when": "Slow emotional scenes or calm cinematic pans",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 0.8
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/short_whoosh_metal.mp3": {
+  "sounds_like": "Sweeping airy whoosh with a metallic sheen",
+  "feeling": "Sleek, modern, and high-tech",
+  "use_when": "Tech gadget reveals, futuristic UI cards sliding in, or sleek clean transitions",
+  "avoid_when": "Raw outdoor vlogs or goofy comedic skits",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.06
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_1.mp3": {
+  "sounds_like": "Clean airy swish passing by",
+  "feeling": "Smooth, understated, and natural",
+  "use_when": "Standard B-roll slide transitions, subtle graphic wipes, and lower-third overlays",
+  "avoid_when": "Climactic action impacts or heavy dramatic reveals",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.47
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_2.mp3": {
+  "sounds_like": "Soft quick breeze swoosh",
+  "feeling": "Gentle, unobtrusive, and fluid",
+  "use_when": "Small icon fly-ins, casual swipe transitions, or seamless talking-head cuts",
+  "avoid_when": "Epic fight sequences or massive bold title drops",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.31
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swish_1.mp3": {
+  "sounds_like": "Low resonant gust rushing past",
+  "feeling": "Deep, moody, and cinematic",
+  "use_when": "Cinematic speed ramps, tense scene shifts, or mysterious visual reveals",
+  "avoid_when": "Bright bubbly vlog animations or rapid playful text pops",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.23
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swish_2.mp3": {
+  "sounds_like": "Hollow draft of wind sweeping across",
+  "feeling": "Fluid, organic, and calm",
+  "use_when": "Sweeping scenic B-roll transitions, gentle camera pans, or floating image cards",
+  "avoid_when": "High-octane gaming montages needing punchy snappy audio",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.6
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swish_3.mp3": {
+  "sounds_like": "Light airy whip of wind",
+  "feeling": "Crisp, lightweight, and subtle",
+  "use_when": "Flipping between photo carousels, minimalist text reveals, or subtle graphic cues",
+  "avoid_when": "Heavy action scenes, explosive transitions, or loud punchlines",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 1.68
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swish_slicing.mp3": {
+  "sounds_like": "Sharp cutting whip or blade slice",
+  "feeling": "Aggressive, precise, and razor-sharp",
+  "use_when": "Fast weapon swings, sharp diagonal wipe cuts, or energetic workout edits",
+  "avoid_when": "Cozy lifestyle vlogs or gentle emotional storytelling",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.15
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh.mp3": {
+  "sounds_like": "Full-bodied cinematic air rush",
+  "feeling": "Dynamic, purposeful, and energetic",
+  "use_when": "Rapid zooms into maps, full-screen video wipes, or large graphic transitions",
+  "avoid_when": "Delicate quiet voiceover moments or tiny notification badges",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.33
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh2.mp3": {
+  "sounds_like": "Deep sweeping rush of air with low-end weight",
+  "feeling": "Heavy, impactful, and grand",
+  "use_when": "Major section title cards, heavy object sliding into frame, or dramatic trailer cuts",
+  "avoid_when": "Lighthearted comedy punchlines or rapid micro-interactions",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.62
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_1.mp3": {
+  "sounds_like": "smooth airy swoosh with an open resonant tail",
+  "feeling": "clean cinematic motion and fluid movement",
+  "use_when": "panning between scenes or sweeping a title across the frame",
+  "avoid_when": "heavy impact punchlines or subtle UI micro-clicks",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.14
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_3.mp3": {
+  "sounds_like": "deep rushing wind whoosh with low-end weight",
+  "feeling": "powerful momentum and sleek transitional drive",
+  "use_when": "fast camera whip pans and major visual topic switches",
+  "avoid_when": "delicate popups or lighthearted cartoon moments",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.82
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_4.mp3": {
+  "sounds_like": "hollow breezy air sweep passing by smoothly",
+  "feeling": "gentle speed and seamless spatial transition",
+  "use_when": "sliding graphic overlays on screen or gliding between b-roll shots",
+  "avoid_when": "hard-hitting punchlines or high-energy beat drops",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.66
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_5.mp3": {
+  "sounds_like": "swift clean air swipe",
+  "feeling": "agile, fast-paced, and responsive motion",
+  "use_when": "quick lateral cuts, fast text slides, or rapid photo swipes",
+  "avoid_when": "epic slow-motion reveals or dramatic heavy stops",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 1.75
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_crash.mp3": {
+  "sounds_like": "rushing swoosh crashing into a metallic impact",
+  "feeling": "dramatic shock, sudden arrival, and intense emphasis",
+  "use_when": "abrupt plot twists, harsh fails, or big dramatic title drops",
+  "avoid_when": "calm conversational cuts and subtle ambient graphics",
+  "strength": "big",
+  "kind": "hit",
+  "length_s": 0.86
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_fast_1.mp3": {
+  "sounds_like": "ultra-fast snappy whip swish",
+  "feeling": "nimble, tight, and brisk momentum",
+  "use_when": "rapid-fire cuts, fast icon pop-ins, or quick bullet points",
+  "avoid_when": "grand cinematic transitions or heavy bass drops",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.68
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_fast_with_thud.mp3": {
+  "sounds_like": "fast whoosh landing with a solid dull thud",
+  "feeling": "grounded weight and decisive visual arrival",
+  "use_when": "an image or sticker slams onto the screen and locks into place",
+  "avoid_when": "fluid continuous pans without a distinct landing point",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 0.65
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_quick_low.mp3": {
+  "sounds_like": "subtle low-frequency muffled air rush",
+  "feeling": "understated, sleek, and non-distracting movement",
+  "use_when": "minimalist lower third entries or dark-themed screen transitions",
+  "avoid_when": "hype energetic moments or bright cartoonish popups",
+  "strength": "soft",
+  "kind": "whoosh",
+  "length_s": 0.78
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_sharp_hit.mp3": {
+  "sounds_like": "high-speed swoosh snapping into a sharp click hit",
+  "feeling": "punchy, sharp, and immediate emphasis",
+  "use_when": "punchline text hitting the screen or quick jump cuts on key words",
+  "avoid_when": "gentle emotional scenes and soft background fades",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 1.28
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/swoosh_sharp_hit_mp3.mp3": {
+  "sounds_like": "rapid whoosh ending in a crisp click-impact",
+  "feeling": "decisive, snappy, and percussive precision",
+  "use_when": "bold kinetic captions locking into place or cutting to a sharp reaction",
+  "avoid_when": "continuous camera pans that lack an abrupt stop",
+  "strength": "medium",
+  "kind": "hit",
+  "length_s": 0.82
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/whoosh_achievement.mp3": {
+  "sounds_like": "ethereal swooshing whoosh layered with bright sparkling chimes",
+  "feeling": "magical, uplifting, rewarding, like unlocking an achievement",
+  "use_when": "revealing an accomplishment, level-up badge, major milestone stat, or magical product transformation",
+  "avoid_when": "aggressive beat drops, dark tense scenes, or slapstick meme fails",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 2.12
+ },
+ "sfx/videoeditingsfx/whoosh-transitions/whoosh_coarse_harsh.mp3": {
+  "sounds_like": "gritty abrasive whoosh with a rough air snap",
+  "feeling": "raw, aggressive, kinetic, and abrupt",
+  "use_when": "fast whip-pan cuts, aggressive swipe transitions, fast punchy text pop-ins, or action sports motions",
+  "avoid_when": "slow aesthetic vlogs, soft emotional stories, or gentle UI clicks",
+  "strength": "medium",
+  "kind": "whoosh",
+  "length_s": 0.44
+ },
+ "sfx/commons/small_dog_bark.mp3": {
+  "sounds_like": "small dog barking and yapping",
+  "feeling": "alert, playful, slightly irritating",
+  "use_when": "showing a pet dog reacting, comedic annoyance, or small animal barks in vlogs",
+  "avoid_when": "serious or dramatic scenes, or when portraying an intimidating guard dog",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.61
+ },
+ "sfx/meme/bruh-2.mp3": {
+  "sounds_like": "deep deadpan voice saying bruh",
+  "feeling": "disappointment, secondhand embarrassment, flat disbelief",
+  "use_when": "reacting to a dumb comment, cringe joke, or awkward social fail",
+  "avoid_when": "hype transitions, fast action cuts, or genuinely serious moments",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 0.82
+ },
+ "sfx/meme/really-bruh.mp3": {
+  "sounds_like": "man asking really really bruh in disbelief",
+  "feeling": "exasperated disbelief, calling out utter nonsense",
+  "use_when": "someone makes a ridiculous mistake, tells an obvious lie, or does something blatantly stupid",
+  "avoid_when": "wholesome victories, subtle background sound design, or serious storytelling",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 2.54
+ },
+ "sfx/meme/really-n-bleep.mp3": {
+  "sounds_like": "voice saying really followed by a bleeped expletive",
+  "feeling": "stunned disbelief, calling cap on absurd claims",
+  "use_when": "calling out obviously fake stunts, staged videos, or unbelievably dumb excuses",
+  "avoid_when": "brand-safe clean corporate content, wholesome clips, or serious news",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.6
+ },
+ "sfx/commons/phone_ring.mp3": {
+  "sounds_like": "classic telephone double ring",
+  "feeling": "incoming call, attention",
+  "use_when": "someone gets a phone call in the story, a call comes in",
+  "avoid_when": "nobody calls or texts",
+  "strength": "medium",
+  "kind": "foley",
+  "length_s": 1.8
+ },
+ "sfx/meme/get-out.mp3": {
+  "sounds_like": "an enraged voice screaming GET OUT at full volume",
+  "feeling": "aggressive rejection, shock, outraged disbelief",
+  "use_when": "someone says an unforgivably bad take, makes a cringe pun, or gets kicked off screen",
+  "avoid_when": "subtle comedy, serious or dramatic scenes, educational tutorials",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 1.03
+ },
+ "sfx/meme/wait-what.mp3": {
+  "sounds_like": "a sharp voice exclaiming Wait, WHAT?!",
+  "feeling": "sudden confusion, comedic disbelief, a double-take",
+  "use_when": "an unexpected plot twist, noticing an absurd detail in the background, or hearing confusing logic",
+  "avoid_when": "predictable moments, somber narratives, smooth continuous dialog",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.39
+ },
+ "sfx/meme/what.mp3": {
+  "sounds_like": "Lil Jon shouting a loud, aggressive 'WHAT?!'",
+  "feeling": "sudden shock, intense hype, absurd disbelief, or hyped comedic confusion",
+  "use_when": "dropping a jaw-dropping plot twist, insane gaming clip, ridiculous price reveal, or extreme punchline",
+  "avoid_when": "serious storytelling, subtle dry jokes, chill vlogs, or quiet aesthetic content",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 1.57
+ },
+ "sfx/meme/aura-phonk.mp3": {
+  "sounds_like": "hypnotic drift phonk beat with deep rumbling bass and dreamy synth lead",
+  "feeling": "mysterious aura, detached confidence, cold focus",
+  "use_when": "aura farming clips, sigma stare edits, gym PR build-ups, and slow-motion walk-ups",
+  "avoid_when": "upbeat comedic sketches, silly bloopers, or cozy morning vlogs",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 28.19
+ },
+ "sfx/meme/cheering.mp3": {
+  "sounds_like": "compact live audience cheering and whistling enthusiastically",
+  "feeling": "supportive triumph, cheeky validation, celebratory punchline",
+  "use_when": "ironic celebration of a trivial task completed, winning a friendly bet, or wholesome achievement reveals",
+  "avoid_when": "earth-shattering athletic triumphs that need a deafening arena roar",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 4.99
+ },
+ "sfx/meme/crowd-chanting-at-stadium.mp3": {
+  "sounds_like": "massive soccer crowd clapping and chanting rhythmically in unison",
+  "feeling": "stadium unity, high-energy camaraderie, fanatical hype",
+  "use_when": "sports highlights, backing up a friend's bold statement, or hyped team challenge clips",
+  "avoid_when": "intimate talking-head reels, quiet tutorials, or micro UI animations",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 11.07
+ },
+ "sfx/meme/crowd-cheer-and-applause.mp3": {
+  "sounds_like": "auditorium crowd applauding warmly with scattered cheers",
+  "feeling": "polite respect, formal recognition, proud milestone",
+  "use_when": "finishing a complex DIY build, receiving a diploma, or revealing a successful project",
+  "avoid_when": "chaotic gaming montage clutch moments or intense fitness drops",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 3.8
+ },
+ "sfx/meme/giga-chad-sigma.mp3": {
+  "sounds_like": "the iconic Bring Me The Horizon vocal cut dropping into a heavy metal guitar riff",
+  "feeling": "peak masculine superiority, giga chad confidence, unapologetic flex",
+  "use_when": "based opinion drops, jawline posture memes, chad transformation reveals, and unapologetic self-care routines",
+  "avoid_when": "vulnerable emotional confessions, modest fails, or subtle corporate edits",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 14.95
+ },
+ "sfx/meme/matrix-phonk.mp3": {
+  "sounds_like": "fast cowbell phonk groove with punchy distorted kick drums",
+  "feeling": "adrenaline rush, dark gritty momentum, drift car energy",
+  "use_when": "automotive drift sequences, high-octane FPS gaming clips, and fast-paced aesthetic montage cuts",
+  "avoid_when": "peaceful nature clips, soft acoustic vlogs, or corporate software demos",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 18.07
+ },
+ "sfx/meme/metamorphosis-reverb-slowed-faded.mp3": {
+  "sounds_like": "slowed and reverbed phonk track with a muffled eerie build breaking into a heavy drop",
+  "feeling": "villain arc, quiet menace, hypnotic slow-motion transformation",
+  "use_when": "physique reveals, anime transformation edits, villain backstories, and cold motivational reels",
+  "avoid_when": "fast-talking product explainers, slapstick comedy, or bright sunny cooking videos",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 23.59
+ },
+ "sfx/meme/sigma.mp3": {
+  "sounds_like": "deep Russian vocal over a bouncy phonk synth bassline",
+  "feeling": "cynical swagger, sigma rule logic, effortless nonchalance",
+  "use_when": "smug reaction faces, delivering an unbothered comeback, or displaying sigma mindset rules",
+  "avoid_when": "sincere tearjerker clips, family-friendly children's content, or technical walkthroughs",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 18.54
+ },
+ "sfx/meme/stadium-goal-cheer.mp3": {
+  "sounds_like": "deafening stadium roar erupting instantly as fans celebrate a goal",
+  "feeling": "pure ecstasy, monumental clutch, explosive victory",
+  "use_when": "impossible trickshots landing, overtime buzzer-beaters, or dramatic clutch wins in competitive gaming",
+  "avoid_when": "minor mundane achievements or sarcasm where a subdued golf clap would be funnier",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 10.74
+ },
+ "sfx/dailysounds/vhs_tape_hiss.mp3": {
+  "sounds_like": "continuous analog tape hiss and low rumble of a blank VHS cassette",
+  "feeling": "nostalgic, retro, atmospheric, slightly eerie",
+  "use_when": "layering under 90s camcorder overlays, analog horror transitions, or creating a lo-fi vintage flashback vibe",
+  "avoid_when": "clean digital tech reviews, fast-paced modern vlogs, or upbeat bright content",
+  "strength": "soft",
+  "kind": "real-world",
+  "length_s": 8.0
+ },
+ "sfx/meme/gah-dayum.mp3": {
+  "sounds_like": "deep, soulful vocal exclamation saying 'Gah-dayum!'",
+  "feeling": "stunned admiration, sudden shock, comedic disbelief",
+  "use_when": "reacting to an incredible food reveal, an insane physical flex, or an overwhelmingly shocking sight",
+  "avoid_when": "formal corporate clips, quiet understated humor, or somber discussions",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 1.14
+ },
+ "sfx/meme/hell-yeah-shout.mp3": {
+  "sounds_like": "screaming raspy voice shouting 'HELL YEAH!' at full volume",
+  "feeling": "unhinged hype, chaotic victory, raw adrenaline",
+  "use_when": "celebrating an absurd win, doing something reckless or wild with friends, or landing an extreme stunt",
+  "avoid_when": "calm tutorial videos, sophisticated aesthetic edits, or low-energy chill content",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 2.21
+ },
+ "sfx/meme/hell-yeah.mp3": {
+  "sounds_like": "deep, gritty male voice firmly stating 'Hell yeah!'",
+  "feeling": "badass approval, stoic satisfaction, confident agreement",
+  "use_when": "validating a tough flex, agreeing with a relatable take, or locking in a satisfying masculine win",
+  "avoid_when": "frantic high-speed meme montages, lighthearted cutesy moments, or family-friendly kid content",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.59
+ },
+ "sfx/cars/engine-rev.mp3": {
+  "sounds_like": "deep sports car engine revving up",
+  "feeling": "power, acceleration, and raw horsepower ready to unleash",
+  "use_when": "showing a luxury car, teasing a high-energy montage, or gearing up for a big challenge",
+  "avoid_when": "quiet talking head tutorials or calm reflective moments",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 2.6
+ },
+ "sfx/cars/police-siren.mp3": {
+  "sounds_like": "blaring police siren wail",
+  "feeling": "panic, urgency, and the tension of getting caught",
+  "use_when": "a comedic busted moment, confessing a sketchy life hack, or an actual police chase cut",
+  "avoid_when": "somber, relaxing, or subtle lifestyle videos",
+  "strength": "big",
+  "kind": "real-world",
+  "length_s": 4.0
+ },
+ "sfx/cars/tire-screech.mp3": {
+  "sounds_like": "sharp car tire skid and screech",
+  "feeling": "abrupt interruption, sudden panic, and narrow escapes",
+  "use_when": "halting the action abruptly, a sudden change of mind, or someone nearly crashing or falling",
+  "avoid_when": "flowing transitions, smooth storytelling, or peaceful scenes",
+  "strength": "medium",
+  "kind": "real-world",
+  "length_s": 1.9
+ },
+ "sfx/meme/here-we-go.mp3": {
+  "sounds_like": "Mario-style voice cheerfully shouting Here we go!",
+  "feeling": "nostalgic hype, fun anticipation, and jumping headfirst into chaos",
+  "use_when": "starting a gaming challenge, kicking off a fast-paced tutorial, or leaping into an adventure",
+  "avoid_when": "somber news, dramatic cinematic clips, or professional corporate videos",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 1.42
+ },
+ "sfx/meme/run-vine.mp3": {
+  "sounds_like": "whispered Run voice followed by an intense electronic beat drop",
+  "feeling": "pure panic, impending doom, and fight-or-flight comedic chaos",
+  "use_when": "a subject spots an imminent threat, an epic fail begins, or someone sprints away in terror",
+  "avoid_when": "serious danger, tranquil clips, or subtle dialogue scenes",
+  "strength": "big",
+  "kind": "meme",
+  "length_s": 2.0
+ },
+ "sfx/pew/cute-pew.mp3": {
+  "sounds_like": "high-pitched cute vocal laser zap",
+  "feeling": "playful, cheeky, and adorable",
+  "use_when": "showing a cute sticker pop-up, a flirtatious wink, or highlighting a goofy visual detail",
+  "avoid_when": "heavy physical impacts, serious dramatic scenes, or aggressive gaming montages",
+  "strength": "soft",
+  "kind": "voice",
+  "length_s": 0.5
+ },
+ "sfx/pew/hd-pew.mp3": {
+  "sounds_like": "crisp synth arcade laser shot",
+  "feeling": "punchy, energetic, and retro",
+  "use_when": "snapping a graphic or text banner onto screen, shooting an emoji across the frame, or on a finger-gun gesture",
+  "avoid_when": "somber talking heads, realistic nature vlogs, or heavy cinematic action",
+  "strength": "medium",
+  "kind": "ui",
+  "length_s": 0.42
+ },
+ "sfx/pew/laser-pew-pew-pew.mp3": {
+  "sounds_like": "triple rapid-fire retro laser blaster burst",
+  "feeling": "frantic, arcade-like, and comedic",
+  "use_when": "three bullet points or icons popping up back-to-back, rapid-fire roasts, or exaggerated finger-gun shooting",
+  "avoid_when": "a single quiet notification, minimal clean edits, or serious dramatic storytelling",
+  "strength": "medium",
+  "kind": "meme",
+  "length_s": 2.0
+ }
+}

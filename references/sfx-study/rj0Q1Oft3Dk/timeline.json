@@ -1,0 +1,824 @@
+{
+ "measured": {
+  "length_s": 14.0,
+  "band": {
+   "top": 0.219,
+   "bottom": 0.781
+  },
+  "framing": "band",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "flash",
+    "t": 4.1,
+    "what": "black flash/tint"
+   },
+   {
+    "type": "cut",
+    "t": 4.7,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 7.6,
+    "what": "new shot"
+   },
+   {
+    "type": "flash",
+    "t": 8.0,
+    "what": "red flash/tint"
+   },
+   {
+    "type": "cut",
+    "t": 9.2,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 11.0,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 12.7,
+    "what": "new shot"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 1.0,
+    "strength": 2.9,
+    "in_word": false,
+    "vs_voice_db": -5.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.55,
+    "strength": 5.2,
+    "in_word": false,
+    "vs_voice_db": -16.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 1.88,
+    "strength": 2.6,
+    "in_word": false,
+    "vs_voice_db": -21.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 2.7,
+    "strength": 4.3,
+    "in_word": false,
+    "vs_voice_db": -2.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.1,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": -6.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 3.45,
+    "strength": 4.2,
+    "in_word": false,
+    "vs_voice_db": -16.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 4.08,
+    "strength": 7.0,
+    "in_word": false,
+    "vs_voice_db": -10.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 4.85,
+    "strength": 5.5,
+    "in_word": false,
+    "vs_voice_db": -19.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 5.11,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -12.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 7.17,
+    "strength": 5.8,
+    "in_word": false,
+    "vs_voice_db": -19.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 7.57,
+    "strength": 6.8,
+    "in_word": false,
+    "vs_voice_db": -2.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 8.7,
+    "strength": 6.3,
+    "in_word": false,
+    "vs_voice_db": -5.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.1,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": -7.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.45,
+    "strength": 5.4,
+    "in_word": false,
+    "vs_voice_db": -16.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.01,
+    "strength": 3.5,
+    "in_word": false,
+    "vs_voice_db": -21.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.6,
+    "strength": 6.1,
+    "in_word": false,
+    "vs_voice_db": -9.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.95,
+    "strength": 3.5,
+    "in_word": false,
+    "vs_voice_db": -22.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.8,
+    "strength": 4.8,
+    "in_word": false,
+    "vs_voice_db": -14.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.05,
+    "strength": 3.7,
+    "in_word": false,
+    "vs_voice_db": -8.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.35,
+    "strength": 3.7,
+    "in_word": false,
+    "vs_voice_db": -8.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.6,
+    "strength": 3.7,
+    "in_word": false,
+    "vs_voice_db": -17.3
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": -12.4,
+   "music_vs_voice_db": -13.9,
+   "separated": true
+  },
+  "text": {
+   "hook": {
+    "center_y": -0.358,
+    "size": 0.0492,
+    "color": "#fdfdfd",
+    "highlight_color": "#ea0001",
+    "uppercase": false,
+    "lines": 2,
+    "top": -0.358,
+    "bottom": -0.308,
+    "text": "TJR really paid S30k to rent a S3m bugatti"
+   },
+   "captions": {
+    "center_y": 0.043,
+    "size": 0.0367,
+    "color": "#f3ff2a",
+    "highlight_color": null,
+    "uppercase": false,
+    "words_per_caption": 1,
+    "changes_per_s": 1.0,
+    "cycle": [
+     "#0fc5df",
+     "#f3ff2a",
+     "#5aff1e"
+    ]
+   }
+  },
+  "per_10s": {
+   "cut": 3.6,
+   "zoom_punch": 0.0,
+   "flash": 1.4,
+   "popup": 0.0,
+   "sound_hit": 15.0
+  }
+ },
+ "words": [
+  {
+   "w": "I",
+   "s": 0.0,
+   "e": 0.02
+  },
+  {
+   "w": "don't",
+   "s": 0.02,
+   "e": 0.18
+  },
+  {
+   "w": "even",
+   "s": 0.18,
+   "e": 0.28
+  },
+  {
+   "w": "need",
+   "s": 0.3,
+   "e": 0.42
+  },
+  {
+   "w": "this",
+   "s": 0.48,
+   "e": 0.6
+  },
+  {
+   "w": "thing",
+   "s": 0.6,
+   "e": 0.72
+  },
+  {
+   "w": "anymore.",
+   "s": 0.74,
+   "e": 1.0
+  },
+  {
+   "w": "I",
+   "s": 1.02,
+   "e": 1.04
+  },
+  {
+   "w": "already",
+   "s": 1.06,
+   "e": 1.24
+  },
+  {
+   "w": "larped",
+   "s": 1.3,
+   "e": 1.5
+  },
+  {
+   "w": "it.",
+   "s": 1.56,
+   "e": 1.62
+  },
+  {
+   "w": "I",
+   "s": 1.8,
+   "e": 1.82
+  },
+  {
+   "w": "fooled",
+   "s": 1.98,
+   "e": 2.2
+  },
+  {
+   "w": "the",
+   "s": 2.26,
+   "e": 2.32
+  },
+  {
+   "w": "entire",
+   "s": 2.38,
+   "e": 2.7
+  },
+  {
+   "w": "internet",
+   "s": 2.78,
+   "e": 3.12
+  },
+  {
+   "w": "that",
+   "s": 3.26,
+   "e": 3.36
+  },
+  {
+   "w": "I",
+   "s": 3.42,
+   "e": 3.44
+  },
+  {
+   "w": "bought",
+   "s": 3.54,
+   "e": 3.7
+  },
+  {
+   "w": "a",
+   "s": 3.8,
+   "e": 3.82
+  },
+  {
+   "w": "Bugatti",
+   "s": 3.86,
+   "e": 4.2
+  },
+  {
+   "w": "and",
+   "s": 4.26,
+   "e": 4.34
+  },
+  {
+   "w": "I",
+   "s": 4.36,
+   "e": 4.38
+  },
+  {
+   "w": "just",
+   "s": 4.46,
+   "e": 4.58
+  },
+  {
+   "w": "rented",
+   "s": 4.64,
+   "e": 4.88
+  },
+  {
+   "w": "it",
+   "s": 4.92,
+   "e": 5.0
+  },
+  {
+   "w": "for",
+   "s": 5.02,
+   "e": 5.1
+  },
+  {
+   "w": "$30",
+   "s": 5.16,
+   "e": 5.38
+  },
+  {
+   "w": ",000",
+   "s": 5.38,
+   "e": 5.86
+  },
+  {
+   "w": "for",
+   "s": 5.2,
+   "e": 5.28
+  },
+  {
+   "w": "the",
+   "s": 5.39,
+   "e": 5.61
+  },
+  {
+   "w": "day.",
+   "s": 5.63,
+   "e": 6.11
+  },
+  {
+   "w": "Was",
+   "s": 6.39,
+   "e": 6.49
+  },
+  {
+   "w": "it",
+   "s": 6.53,
+   "e": 6.59
+  },
+  {
+   "w": "worth",
+   "s": 6.59,
+   "e": 6.75
+  },
+  {
+   "w": "it?",
+   "s": 6.85,
+   "e": 6.93
+  },
+  {
+   "w": "Yes.",
+   "s": 7.35,
+   "e": 7.53
+  },
+  {
+   "w": "We",
+   "s": 7.57,
+   "e": 7.65
+  },
+  {
+   "w": "made",
+   "s": 7.69,
+   "e": 7.83
+  },
+  {
+   "w": "a",
+   "s": 7.85,
+   "e": 7.87
+  },
+  {
+   "w": "YouTube",
+   "s": 7.87,
+   "e": 8.23
+  },
+  {
+   "w": "video.",
+   "s": 8.27,
+   "e": 8.65
+  },
+  {
+   "w": "What's",
+   "s": 8.91,
+   "e": 9.05
+  },
+  {
+   "w": "done",
+   "s": 9.07,
+   "e": 9.17
+  },
+  {
+   "w": "is",
+   "s": 9.21,
+   "e": 9.27
+  },
+  {
+   "w": "done.",
+   "s": 9.29,
+   "e": 9.41
+  },
+  {
+   "w": "I",
+   "s": 9.43,
+   "e": 9.45
+  },
+  {
+   "w": "don't",
+   "s": 9.47,
+   "e": 9.61
+  },
+  {
+   "w": "even",
+   "s": 9.61,
+   "e": 9.73
+  },
+  {
+   "w": "need",
+   "s": 9.75,
+   "e": 9.87
+  },
+  {
+   "w": "this",
+   "s": 9.91,
+   "e": 10.05
+  },
+  {
+   "w": "thing",
+   "s": 10.05,
+   "e": 10.17
+  },
+  {
+   "w": "anymore.",
+   "s": 10.21,
+   "e": 10.45
+  },
+  {
+   "w": "I",
+   "s": 10.49,
+   "e": 10.51
+  },
+  {
+   "w": "already",
+   "s": 10.51,
+   "e": 10.69
+  },
+  {
+   "w": "larped",
+   "s": 10.75,
+   "e": 10.93
+  },
+  {
+   "w": "it.",
+   "s": 11.01,
+   "e": 11.07
+  },
+  {
+   "w": "I",
+   "s": 11.09,
+   "e": 11.11
+  },
+  {
+   "w": "already",
+   "s": 11.23,
+   "e": 11.39
+  },
+  {
+   "w": "larped",
+   "s": 11.43,
+   "e": 11.61
+  },
+  {
+   "w": "it.",
+   "s": 11.69,
+   "e": 11.73
+  },
+  {
+   "w": "And",
+   "s": 11.79,
+   "e": 11.85
+  },
+  {
+   "w": "you",
+   "s": 11.87,
+   "e": 11.93
+  },
+  {
+   "w": "guys",
+   "s": 11.97,
+   "e": 12.11
+  },
+  {
+   "w": "can",
+   "s": 12.13,
+   "e": 12.21
+  },
+  {
+   "w": "do",
+   "s": 12.25,
+   "e": 12.29
+  },
+  {
+   "w": "the",
+   "s": 12.33,
+   "e": 12.41
+  },
+  {
+   "w": "same",
+   "s": 12.41,
+   "e": 12.55
+  },
+  {
+   "w": "for",
+   "s": 12.59,
+   "e": 12.65
+  },
+  {
+   "w": "$30",
+   "s": 12.66,
+   "e": 12.86
+  },
+  {
+   "w": ",000",
+   "s": 12.86,
+   "e": 13.32
+  },
+  {
+   "w": "for",
+   "s": 12.69,
+   "e": 12.81
+  },
+  {
+   "w": "one",
+   "s": 12.97,
+   "e": 13.09
+  },
+  {
+   "w": "day.",
+   "s": 13.11,
+   "e": 13.85
+  }
+ ],
+ "facts": "length 14.0 s\npicture is a band from 22% to 78% of the frame height, black (or a still background) above and below (framing = band)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 5 at 4.7, 7.6, 9.2, 11.0, 12.7 s\nzoom_punch: 0 at - s\nflash: 2 at 4.1 (black flash/tint), 8.0 (red flash/tint) s\npopup: 0 at - s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 1.00(x2.9,-5dB), 1.55(x5.2,-16dB), 1.88(x2.6,-21dB), 2.70(x4.3,-3dB), 3.10(x4.4,-7dB), 3.45(x4.2,-17dB), 4.08(x7.0,-10dB), 4.85(x5.5,-19dB), 5.11(x3.2,-12dB), 7.17(x5.8,-20dB), 7.57(x6.8,-3dB), 8.70(x6.3,-6dB), 9.10(x4.4,-7dB), 9.45(x5.4,-16dB), 10.01(x3.5,-21dB), 10.60(x6.1,-9dB), 10.95(x3.5,-22dB), 12.80(x4.8,-15dB), 13.05(x3.7,-9dB), 13.35(x3.7,-8dB), 13.60(x3.7,-17dB)\nsound effects sit -12.4 dB against the voice; music -13.9 dB against the voice\nhook (OCR): centre -0.358 of the frame from the middle, font size 0.049 of the frame height, colour #fdfdfd, key words #ea0001, normal case, 2 line(s), reads 'TJR really paid S30k to rent a S3m bugatti'\ncaptions (OCR): centre +0.043 of the frame from the middle, font size 0.037 of the frame height, colour #f3ff2a, key words None, normal case, 1 words at a time, changes 1.0x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 3,
+   "how": "Hard cuts alternating between b-roll clips and the creator speaking in front of a garage."
+  },
+  "zoom_punch": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": true,
+   "count": 2,
+   "how": "Brief 0.1s to 0.2s full-frame black or warm red tint overlays accentuating cuts and key phrases."
+  },
+  "cutaway_image": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "cutaway_video": {
+   "used": true,
+   "count": 3,
+   "how": "Centre band B-roll footage featuring exterior car driving, interior cockpit reactions, and waterfront lifestyle shots."
+  },
+  "logo_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "emoji_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 6,
+   "how": "Dynamic aerodynamic whooshes, riser swooshes, and low sub-bass thuds accenting cuts and visual transitions."
+  }
+ },
+ "layout": "Letterboxed horizontal/custom 16:9 style band occupying the center (approx 22% to 78% height), surrounded by pure black bars top and bottom. A persistent headline hook stays anchored in the top black letterbox bar, while single-word dynamic captions overlay the lower chest/center area.",
+ "hook": "Persistent title card in upper third black bar: 'TJR really paid $30k to rent a $3m bugatti 💀', bold white sans-serif with '$3m bugatti' emphasized in bright red, lasts throughout entire video.",
+ "captions": "Fast 1-word dynamic captions at a time, positioned vertically centered around chest height (+0.043 from center), bold sans font with neon green/cyan styling and heavy black outline drop shadow.",
+ "music": "Subtle low-key electronic beat with synthesized bass pulses and airy ambient chords keeping rhythmic tension under speech.",
+ "events": [
+  {
+   "start": 1.55,
+   "end": 1.95,
+   "type": "sound_effect",
+   "trigger_word": "it",
+   "what": "Fast aerodynamic whoosh swoosh with car pass-by texture",
+   "position": "",
+   "why": "Accompanies the fast whip transition into the moving Bugatti b-roll."
+  },
+  {
+   "start": 1.9,
+   "end": 4.6,
+   "type": "cutaway_video",
+   "trigger_word": "fooled",
+   "what": "B-roll cut of blue Bugatti Chiron driving outside under canopy structure. (checked: Blue Bugatti Chiron driving outdoors under a canopy structure)",
+   "position": "centre band",
+   "why": "Visually confirms the subject of the claim ('Bugatti') as he explains how he tricked the internet."
+  },
+  {
+   "start": 4.08,
+   "end": 4.680000000000001,
+   "type": "sound_effect",
+   "trigger_word": "Bugatti",
+   "what": "Low whoosh impact with subtle sub-bass thud",
+   "position": "",
+   "why": "Accents the flash transition and cut back to creator talking on camera."
+  },
+  {
+   "start": 4.1,
+   "end": 4.25,
+   "type": "flash",
+   "trigger_word": "rented",
+   "what": "Dark subtle flash tint accentuating the cut. (measured: black flash/tint)",
+   "position": "full frame",
+   "why": "Emphasizes the transition moment back to speaker."
+  },
+  {
+   "start": 4.7,
+   "end": 7.6,
+   "type": "cut",
+   "trigger_word": "rented",
+   "what": "Cut back to creator speaking in front of open dark garage. (measured: new shot)",
+   "position": "centre band",
+   "why": "Returns focus to his direct camera admission regarding the rental cost."
+  },
+  {
+   "start": 7.17,
+   "end": 7.65,
+   "type": "sound_effect",
+   "trigger_word": "Yes",
+   "what": "Punchy riser swoosh transition",
+   "position": "",
+   "why": "Dramatizes the punch cut into the energetic in-car reaction b-roll."
+  },
+  {
+   "start": 7.6,
+   "end": 8.9,
+   "type": "cutaway_video",
+   "trigger_word": "We",
+   "what": "Cut to cockpit driving b-roll looking at creator laughing/hyped inside the moving car. (checked: Cockpit shot of creator reacting inside the moving car)",
+   "position": "centre band",
+   "why": "Brings energetic proof of the content creation referenced ('YouTube video')."
+  },
+  {
+   "start": 8.0,
+   "end": 8.15,
+   "type": "flash",
+   "trigger_word": "YouTube",
+   "what": "Subtle warm red/amber flash tint overlay. (measured: red flash/tint)",
+   "position": "full frame",
+   "why": "Punch up impact during high energy cockpit shot."
+  },
+  {
+   "start": 8.7,
+   "end": 9.2,
+   "type": "sound_effect",
+   "trigger_word": "video",
+   "what": "Clean air whoosh transition",
+   "position": "",
+   "why": "Smoothly transitions out of the cockpit clip back to the A-roll explanation."
+  },
+  {
+   "start": 9.2,
+   "end": 11.0,
+   "type": "cut",
+   "trigger_word": "done",
+   "what": "Cut back to speaking headshot outside garage. (measured: new shot)",
+   "position": "centre band",
+   "why": "Grounds the commentary as he explains the loop/conclusion."
+  },
+  {
+   "start": 10.6,
+   "end": 11.05,
+   "type": "sound_effect",
+   "trigger_word": "larped",
+   "what": "Quick swish whoosh sound effect",
+   "position": "",
+   "why": "Emphasizes the cut to the lifestyle phone-checking b-roll."
+  },
+  {
+   "start": 11.0,
+   "end": 12.0,
+   "type": "cutaway_video",
+   "trigger_word": "already",
+   "what": "Cut to lifestyle b-roll clip of creator looking down at his phone against waterfront skyline. (checked: Creator looking at his phone by a waterfront skyline)",
+   "position": "centre band",
+   "why": "Illustrates 'larping' and social media interaction."
+  },
+  {
+   "start": 12.7,
+   "end": 14.0,
+   "type": "cut",
+   "trigger_word": "for",
+   "what": "Cut back to speaking creator delivering final sentence concluding the loop. (measured: new shot)",
+   "position": "centre band",
+   "why": "Restores eye contact for the final closing punchline."
+  },
+  {
+   "start": 12.8,
+   "end": 13.1,
+   "type": "sound_effect",
+   "trigger_word": "$30,000",
+   "what": "Subtle whoosh cut accent",
+   "position": "",
+   "why": "Punctuate the return to the final camera punchline loop."
+  }
+ ],
+ "recipe": [
+  "WHEN introducing a featured luxury car or key subject -> DO cutaway_video of vehicle exterior b-roll + SOUND fast aerodynamic whoosh swoosh",
+  "WHEN transitioning back from b-roll to talking head -> DO cut to speaker with subtle dark flash tint + SOUND low whoosh impact with sub-bass thud",
+  "WHEN describing the firsthand experience or hype inside the car -> DO cutaway_video of cockpit reaction footage + SOUND punchy riser swoosh transition",
+  "WHEN emphasizing a key narrative detail mid-clip -> DO flash subtle warm red or amber tint overlay",
+  "WHEN concluding a b-roll sequence and resuming commentary -> DO cut back to talking headshot + SOUND clean air whoosh transition",
+  "WHEN mentioning past activities or lifestyle context -> DO cutaway_video of lifestyle b-roll + SOUND quick swish whoosh",
+  "WHEN delivering the final punchline or loop conclusion -> DO cut back to creator talking head + SOUND subtle whoosh cut accent"
+ ],
+ "check": {
+  "added_from_measured": 0,
+  "dropped_not_on_frames": [
+   "12.7s cutaway_video: Extreme close-up shot panning across custom alloy wheel of the supercar."
+  ],
+  "dropped_sounds_not_heard": []
+ }
+}

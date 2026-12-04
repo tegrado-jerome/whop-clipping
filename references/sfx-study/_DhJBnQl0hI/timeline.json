@@ -1,0 +1,853 @@
+{
+ "measured": {
+  "length_s": 34.1,
+  "band": {
+   "top": 0.0,
+   "bottom": 1.0
+  },
+  "framing": "fill",
+  "music_under_voice": true,
+  "events": [
+   {
+    "type": "popup",
+    "t": 0.7,
+    "what": "something appears/changes middle-right"
+   },
+   {
+    "type": "popup",
+    "t": 1.5,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "popup",
+    "t": 2.3,
+    "what": "something appears/changes top-right"
+   },
+   {
+    "type": "popup",
+    "t": 3.4,
+    "what": "something appears/changes top-centre"
+   },
+   {
+    "type": "popup",
+    "t": 4.2,
+    "what": "something appears/changes top-centre"
+   },
+   {
+    "type": "popup",
+    "t": 5.5,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "popup",
+    "t": 6.6,
+    "what": "something appears/changes top-left"
+   },
+   {
+    "type": "cut",
+    "t": 9.3,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 12.5,
+    "what": "something appears/changes top-centre"
+   },
+   {
+    "type": "popup",
+    "t": 15.3,
+    "what": "something appears/changes top-centre"
+   },
+   {
+    "type": "popup",
+    "t": 16.5,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "popup",
+    "t": 21.9,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 23.6,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "cut",
+    "t": 25.8,
+    "what": "new shot"
+   },
+   {
+    "type": "cut",
+    "t": 27.4,
+    "what": "new shot"
+   },
+   {
+    "type": "popup",
+    "t": 27.9,
+    "what": "something appears/changes bottom-left"
+   },
+   {
+    "type": "popup",
+    "t": 28.7,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 29.5,
+    "what": "something appears/changes middle-left"
+   },
+   {
+    "type": "popup",
+    "t": 30.5,
+    "what": "something appears/changes bottom-left"
+   },
+   {
+    "type": "popup",
+    "t": 31.3,
+    "what": "something appears/changes middle-centre"
+   },
+   {
+    "type": "popup",
+    "t": 32.1,
+    "what": "something appears/changes bottom-left"
+   },
+   {
+    "type": "zoom_punch",
+    "t": 33.4,
+    "what": "punch out x0.90"
+   }
+  ],
+  "sound_hits": [
+   {
+    "type": "sound_hit",
+    "t": 0.98,
+    "strength": 6.6,
+    "in_word": false,
+    "vs_voice_db": -19.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 9.7,
+    "strength": 3.7,
+    "in_word": false,
+    "vs_voice_db": -26.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.25,
+    "strength": 3.0,
+    "in_word": false,
+    "vs_voice_db": -24.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.5,
+    "strength": 3.1,
+    "in_word": false,
+    "vs_voice_db": -51.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 10.75,
+    "strength": 3.3,
+    "in_word": false,
+    "vs_voice_db": -57.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 12.75,
+    "strength": 3.8,
+    "in_word": false,
+    "vs_voice_db": -31.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.3,
+    "strength": 3.1,
+    "in_word": false,
+    "vs_voice_db": -53.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.65,
+    "strength": 3.2,
+    "in_word": false,
+    "vs_voice_db": -42.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 13.9,
+    "strength": 46.7,
+    "in_word": false,
+    "vs_voice_db": -10.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.15,
+    "strength": 6.6,
+    "in_word": false,
+    "vs_voice_db": 13.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.55,
+    "strength": 4.8,
+    "in_word": false,
+    "vs_voice_db": -0.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 14.82,
+    "strength": 49.2,
+    "in_word": false,
+    "vs_voice_db": 30.5
+   },
+   {
+    "type": "sound_hit",
+    "t": 15.3,
+    "strength": 5.5,
+    "in_word": false,
+    "vs_voice_db": 4.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.2,
+    "strength": 5.6,
+    "in_word": false,
+    "vs_voice_db": -22.3
+   },
+   {
+    "type": "sound_hit",
+    "t": 16.7,
+    "strength": 5.5,
+    "in_word": false,
+    "vs_voice_db": -34.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.1,
+    "strength": 4.7,
+    "in_word": false,
+    "vs_voice_db": -0.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 17.4,
+    "strength": 4.7,
+    "in_word": false,
+    "vs_voice_db": 19.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.05,
+    "strength": 4.6,
+    "in_word": false,
+    "vs_voice_db": 37.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.4,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": 34.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 18.7,
+    "strength": 4.4,
+    "in_word": false,
+    "vs_voice_db": 30.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.05,
+    "strength": 4.3,
+    "in_word": false,
+    "vs_voice_db": 14.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.45,
+    "strength": 3.9,
+    "in_word": false,
+    "vs_voice_db": 0.2
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.7,
+    "strength": 3.9,
+    "in_word": false,
+    "vs_voice_db": -10.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 19.95,
+    "strength": 3.4,
+    "in_word": false,
+    "vs_voice_db": -15.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 24.11,
+    "strength": 14.1,
+    "in_word": false,
+    "vs_voice_db": -5.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 25.75,
+    "strength": 13.2,
+    "in_word": false,
+    "vs_voice_db": -10.1
+   },
+   {
+    "type": "sound_hit",
+    "t": 26.0,
+    "strength": 12.0,
+    "in_word": false,
+    "vs_voice_db": -14.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 26.81,
+    "strength": 4.9,
+    "in_word": false,
+    "vs_voice_db": -13.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 27.14,
+    "strength": 7.3,
+    "in_word": false,
+    "vs_voice_db": 6.4
+   },
+   {
+    "type": "sound_hit",
+    "t": 27.56,
+    "strength": 8.3,
+    "in_word": false,
+    "vs_voice_db": 26.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 27.9,
+    "strength": 8.1,
+    "in_word": false,
+    "vs_voice_db": 77.8
+   },
+   {
+    "type": "sound_hit",
+    "t": 28.5,
+    "strength": 7.9,
+    "in_word": false,
+    "vs_voice_db": 50.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 28.8,
+    "strength": 7.8,
+    "in_word": false,
+    "vs_voice_db": 37.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 29.1,
+    "strength": 7.7,
+    "in_word": false,
+    "vs_voice_db": 37.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 29.55,
+    "strength": 7.8,
+    "in_word": false,
+    "vs_voice_db": 75.6
+   },
+   {
+    "type": "sound_hit",
+    "t": 30.35,
+    "strength": 7.6,
+    "in_word": false,
+    "vs_voice_db": 72.9
+   },
+   {
+    "type": "sound_hit",
+    "t": 30.7,
+    "strength": 7.6,
+    "in_word": false,
+    "vs_voice_db": 72.0
+   },
+   {
+    "type": "sound_hit",
+    "t": 31.1,
+    "strength": 7.8,
+    "in_word": false,
+    "vs_voice_db": 77.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 31.35,
+    "strength": 7.8,
+    "in_word": false,
+    "vs_voice_db": 78.7
+   },
+   {
+    "type": "sound_hit",
+    "t": 32.1,
+    "strength": 7.3,
+    "in_word": false,
+    "vs_voice_db": 73.1
+   }
+  ],
+  "sound": {
+   "sfx_vs_voice_db": 2.1,
+   "music_vs_voice_db": -18.9,
+   "separated": true
+  },
+  "text": {
+   "hook": null,
+   "captions": {
+    "center_y": 0.461,
+    "size": 0.0731,
+    "color": "#ebebeb",
+    "highlight_color": "#46b499",
+    "uppercase": true,
+    "words_per_caption": 3,
+    "changes_per_s": 1.06,
+    "cycle": []
+   }
+  },
+  "per_10s": {
+   "cut": 0.9,
+   "zoom_punch": 0.3,
+   "flash": 0.0,
+   "popup": 5.3,
+   "sound_hit": 11.7
+  }
+ },
+ "words": [
+  {
+   "w": "spell",
+   "s": 0.2,
+   "e": 0.46
+  },
+  {
+   "w": "the",
+   "s": 0.52,
+   "e": 0.6
+  },
+  {
+   "w": "word",
+   "s": 0.62,
+   "e": 0.8
+  },
+  {
+   "w": "cat.",
+   "s": 0.82,
+   "e": 0.88
+  },
+  {
+   "w": "wait",
+   "s": 1.02,
+   "e": 1.2
+  },
+  {
+   "w": "is",
+   "s": 1.24,
+   "e": 1.3
+  },
+  {
+   "w": "he",
+   "s": 1.34,
+   "e": 1.4
+  },
+  {
+   "w": "getting",
+   "s": 1.44,
+   "e": 1.62
+  },
+  {
+   "w": "closer",
+   "s": 1.62,
+   "e": 1.88
+  },
+  {
+   "w": "to",
+   "s": 1.94,
+   "e": 2.02
+  },
+  {
+   "w": "me?",
+   "s": 2.08,
+   "e": 2.14
+  },
+  {
+   "w": "spell",
+   "s": 2.76,
+   "e": 3.02
+  },
+  {
+   "w": "the",
+   "s": 3.1,
+   "e": 3.16
+  },
+  {
+   "w": "word",
+   "s": 3.2,
+   "e": 3.46
+  },
+  {
+   "w": "cat.",
+   "s": 3.56,
+   "e": 3.78
+  },
+  {
+   "w": "what",
+   "s": 4.06,
+   "e": 4.2
+  },
+  {
+   "w": "is",
+   "s": 4.22,
+   "e": 4.26
+  },
+  {
+   "w": "he",
+   "s": 4.26,
+   "e": 4.36
+  },
+  {
+   "w": "is",
+   "s": 4.36,
+   "e": 4.42
+  },
+  {
+   "w": "he",
+   "s": 4.46,
+   "e": 4.52
+  },
+  {
+   "w": "twerking?",
+   "s": 4.6,
+   "e": 5.02
+  },
+  {
+   "w": "spell",
+   "s": 5.32,
+   "e": 5.58
+  },
+  {
+   "w": "the",
+   "s": 5.66,
+   "e": 5.72
+  },
+  {
+   "w": "word",
+   "s": 5.76,
+   "e": 6.0
+  },
+  {
+   "w": "cat.",
+   "s": 6.12,
+   "e": 6.36
+  },
+  {
+   "w": "spell",
+   "s": 7.88,
+   "e": 8.12
+  },
+  {
+   "w": "the",
+   "s": 8.22,
+   "e": 8.28
+  },
+  {
+   "w": "word",
+   "s": 8.32,
+   "e": 8.56
+  },
+  {
+   "w": "cat.",
+   "s": 8.68,
+   "e": 8.92
+  },
+  {
+   "w": "you're",
+   "s": 10.84,
+   "e": 11.06
+  },
+  {
+   "w": "going",
+   "s": 11.06,
+   "e": 11.2
+  },
+  {
+   "w": "to",
+   "s": 11.24,
+   "e": 11.28
+  },
+  {
+   "w": "spell",
+   "s": 11.32,
+   "e": 11.5
+  },
+  {
+   "w": "the",
+   "s": 11.54,
+   "e": 11.62
+  },
+  {
+   "w": "word",
+   "s": 11.66,
+   "e": 11.8
+  },
+  {
+   "w": "cat",
+   "s": 11.9,
+   "e": 12.12
+  },
+  {
+   "w": "okay",
+   "s": 12.24,
+   "e": 12.5
+  },
+  {
+   "w": "c",
+   "s": 13.53,
+   "e": 13.55
+  },
+  {
+   "w": "-a",
+   "s": 13.81,
+   "e": 13.85
+  },
+  {
+   "w": "that's",
+   "s": 20.73,
+   "e": 20.93
+  },
+  {
+   "w": "wait",
+   "s": 21.43,
+   "e": 21.65
+  },
+  {
+   "w": "c",
+   "s": 21.73,
+   "e": 21.75
+  },
+  {
+   "w": "-a",
+   "s": 22.05,
+   "e": 22.07
+  },
+  {
+   "w": "-n",
+   "s": 22.33,
+   "e": 22.37
+  },
+  {
+   "w": "spells",
+   "s": 22.57,
+   "e": 23.03
+  },
+  {
+   "w": "con",
+   "s": 23.13,
+   "e": 23.49
+  },
+  {
+   "w": "get",
+   "s": 26.31,
+   "e": 26.45
+  },
+  {
+   "w": "out",
+   "s": 26.57,
+   "e": 26.63
+  },
+  {
+   "w": "of",
+   "s": 26.75,
+   "e": 26.79
+  },
+  {
+   "w": "my",
+   "s": 26.87,
+   "e": 26.99
+  },
+  {
+   "w": "way",
+   "s": 27.11,
+   "e": 30.73
+  }
+ ],
+ "facts": "length 34.1 s\npicture covers the full frame (framing = fill)\nthe audio never drops to silence, so music likely runs under the voice\ncut: 3 at 9.3, 25.8, 27.4 s\nzoom_punch: 1 at 33.4 s\nflash: 0 at - s\npopup: 18 at 0.7, 1.5, 2.3, 3.4, 4.2, 5.5, 6.6, 12.5, 15.3, 16.5, 21.9, 23.6, 27.9, 28.7, 29.5, 30.5, 31.3, 32.1 s\nsound effects found on the split effects/music track (s, x stronger than around, dB vs voice): 0.98(x6.6,-20dB), 9.70(x3.7,-26dB), 10.25(x3.0,-24dB), 10.50(x3.1,-51dB), 10.75(x3.3,-57dB), 12.75(x3.8,-31dB), 13.30(x3.1,-54dB), 13.65(x3.2,-42dB), 13.90(x46.7,-11dB), 14.15(x6.6,+14dB), 14.55(x4.8,-0dB), 14.82(x49.2,+30dB), 15.30(x5.5,+4dB), 16.20(x5.6,-22dB), 16.70(x5.5,-34dB), 17.10(x4.7,-0dB), 17.40(x4.7,+20dB), 18.05(x4.6,+38dB), 18.40(x4.4,+34dB), 18.70(x4.4,+30dB), 19.05(x4.3,+14dB), 19.45(x3.9,+0dB), 19.70(x3.9,-11dB), 19.95(x3.4,-16dB), 24.11(x14.1,-6dB), 25.75(x13.2,-10dB), 26.00(x12.0,-15dB), 26.81(x4.9,-13dB), 27.14(x7.3,+6dB), 27.56(x8.3,+27dB), 27.90(x8.1,+78dB), 28.50(x7.9,+50dB), 28.80(x7.8,+38dB), 29.10(x7.7,+38dB), 29.55(x7.8,+76dB), 30.35(x7.6,+73dB), 30.70(x7.6,+72dB), 31.10(x7.8,+78dB), 31.35(x7.8,+79dB), 32.10(x7.3,+73dB)\nsound effects sit 2.1 dB against the voice; music -18.9 dB against the voice\ncaptions (OCR): centre +0.461 of the frame from the middle, font size 0.073 of the frame height, colour #ebebeb, key words #46b499, UPPER case, 3 words at a time, changes 1.06x a second",
+ "checklist": {
+  "cut": {
+   "used": true,
+   "count": 4,
+   "how": "Used hard cuts between 3D gameplay, 2D UI spelling screen, and sudden jumpscare close-ups."
+  },
+  "zoom_punch": {
+   "used": true,
+   "count": 1,
+   "how": "A punch out (x0.90) to reveal the humorous game-over/title menu screen."
+  },
+  "zoom_smooth": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "shake": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "flash": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "cutaway_image": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "cutaway_video": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "logo_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "emoji_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "text_popup": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "transition": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "speed_change": {
+   "used": false,
+   "count": 0,
+   "how": "not used"
+  },
+  "sound_effect": {
+   "used": true,
+   "count": 4,
+   "how": "Crisp mechanical UI button clicks on interactions, followed by an extremely loud, distorted digital jumpscare roar on the climax cut."
+  }
+ },
+ "layout": "Full-frame gameplay capture fills the 16:9 landscape canvas, with streamer webcam keyed in the bottom-left corner and persistent social handles across the lower third border.",
+ "hook": "No static text hook; immediate auditory hook provided by the robotic TTS voice 'Spell the word cat' paired with the streamer's confused facial expression.",
+ "captions": "Three words at a time in bold uppercase font, colored white/light grey (#ebebeb) with teal-green (#46b499) keyword highlights, centered in the lower frame.",
+ "music": "None; atmospheric eerie stillness interrupted by game clicks and a massive jumpscare scream.",
+ "events": [
+  {
+   "start": 0.0,
+   "end": 9.3,
+   "type": "cut",
+   "trigger_word": "spell",
+   "what": "First-person gameplay in a tiled white room with a green alien figure dancing in the distance while the streamer watches suspiciously. (checked: First-person gameplay in a tiled white room with a dancing green alien in the distance and the streamer reacting in the corner)",
+   "position": "full frame",
+   "why": "Establishes the suspenseful, uncanny game premise and player confusion."
+  },
+  {
+   "start": 9.3,
+   "end": 25.8,
+   "type": "cut",
+   "trigger_word": "okay",
+   "what": "Hard cut to white 2D spelling interface showing 'OK' followed by selectable letter buttons 'C', 'A', 'N', 'T'. (measured: new shot)",
+   "position": "full frame",
+   "why": "Transitions into the puzzle segment where the streamer tries to spell 'CAT' but gets tricked into typing wrong letters."
+  },
+  {
+   "start": 13.9,
+   "end": 14.15,
+   "type": "sound_effect",
+   "trigger_word": "-a",
+   "what": "Mechanical UI button click sound",
+   "position": "",
+   "why": "Auditory feedback as the player clicks letter 'C' in the spelling interface"
+  },
+  {
+   "start": 14.82,
+   "end": 15.1,
+   "type": "sound_effect",
+   "trigger_word": "",
+   "what": "Mechanical UI button click sound",
+   "position": "",
+   "why": "Auditory feedback as the player clicks letter 'A' in the spelling interface"
+  },
+  {
+   "start": 24.11,
+   "end": 24.35,
+   "type": "sound_effect",
+   "trigger_word": "",
+   "what": "Mechanical UI button click sound",
+   "position": "",
+   "why": "Auditory feedback as the player selects letter 'T' completing the word"
+  },
+  {
+   "start": 25.8,
+   "end": 27.4,
+   "type": "cut",
+   "trigger_word": "get",
+   "what": "Hard cut back to 3D room where the alien figure stands motionless facing the player. (measured: new shot)",
+   "position": "full frame",
+   "why": "Creates a brief second of eerie silence and tension before the payoff."
+  },
+  {
+   "start": 27.4,
+   "end": 33.4,
+   "type": "cut",
+   "trigger_word": "way",
+   "what": "Sudden jumpscare cut to full-screen close-up of Dame Tu Cosita alien lunging with ear-splitting scream while the streamer screams in panic. (measured: new shot)",
+   "position": "full frame",
+   "why": "Delivers the shock comedic jumpscare climax of the clip."
+  },
+  {
+   "start": 27.56,
+   "end": 33.16,
+   "type": "sound_effect",
+   "trigger_word": "",
+   "what": "Extremely loud, distorted digital scream and shrieking jumpscare roar",
+   "position": "",
+   "why": "Accompanies the sudden terrifying jumpscare animation filling the screen"
+  },
+  {
+   "start": 33.4,
+   "end": 34.1,
+   "type": "zoom_punch",
+   "trigger_word": "",
+   "what": "Punch cut to the absurd game menu screen reading 'dame tu cosita 2 PLAY' with alien model. (measured: punch out x0.90)",
+   "position": "full frame",
+   "why": "Provides a humorous abrupt outro button ending right after the jumpscare."
+  }
+ ],
+ "recipe": [
+  "WHEN switching between gameplay action and a separate mini-game/interface -> DO hard cut to the new interface screen",
+  "WHEN clicking or selecting interactive UI elements -> DO play a mechanical button click sound (+ SOUND mechanical UI button click sound)",
+  "WHEN triggering a jumpscare climax -> DO cut instantly to an extreme close-up of the monster (+ SOUND loud, distorted jumpscare scream and roar)",
+  "WHEN transitioning to an absurd game-over or title screen following a jumpscare -> DO zoom punch out slightly to re-frame the menu"
+ ],
+ "check": {
+  "added_from_measured": 0,
+  "dropped_not_on_frames": [],
+  "dropped_sounds_not_heard": []
+ }
+}
