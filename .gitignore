@@ -80,5 +80,7 @@ __pycache__/
 *.bak-*
 *.log
 *.tmp
+/tmp_*.py
+/tmp_*.txt
 progress.txt
 publish-log.jsonl
