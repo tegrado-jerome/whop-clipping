@@ -21,7 +21,7 @@ worked campaigns themselves: their folders, footage, rules text and published cl
 | Campaign gates | `campaign.py` (card, live rules, pre-upload check, log), `prebuild.py`, `tools_lock.py`, `lowcpu.py` |
 | Housekeeping | `progress.py`, `retro.py`, `hdr_fix.py` |
 | Rules | `AGENTS.md` (the operating manual), `docs/`, `templates/standard-plan-T15.json` |
-| Setup | `templates/campaign/` (per-campaign skeleton), `docs/models.md`, `docs/assets.md`, `requirements.txt` |
+| Setup | `templates/campaign/` (per-campaign skeleton), `docs/quickstart.md`, `docs/models.md`, `docs/assets.md`, `templates/sfx-placeholders/`, `requirements.txt` |
 
 `AGENTS.md` is the source of truth for how a clip is made: the script method, the standard edit, the text rules,
 the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it before running anything.
