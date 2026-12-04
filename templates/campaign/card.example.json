@@ -1,0 +1,35 @@
+{
+  "campaign": "example-campaign",
+  "approved_by_owner": false,
+  "platforms": ["youtube", "instagram"],
+  "title_must_have": ["@examplecreator", "#exampletag"],
+  "description_must_have": ["@examplecreator", "#exampletag"],
+  "on_screen_must_have": [],
+  "mention_channels": {
+    "@examplecreator": "Example Creator (youtube.com/@examplecreator): pick it from the Studio pop-up, check the name"
+  },
+  "only_sources": ["VIDEOID1", "VIDEOID2"],
+  "length_s": [15, 30],
+  "vpn_country": ["US"],
+  "tier1_vpn": true,
+  "draft_approval": false,
+  "proof_needed": "",
+  "banned": [
+    "footage outside the approved sources",
+    "invented claims or reactions in the hook",
+    "changing the order or meaning of what was said",
+    "cropping or covering faces, the product or burned-in subtitles"
+  ],
+  "extra_rules": [
+    "one rule found in the chat, on the live campaign page or in Discord goes here as soon as it is found"
+  ],
+  "style": {
+    "template": "T15",
+    "text_style": "S8",
+    "edit_density": "standard",
+    "music": "in file, ~10 dB under the voice",
+    "notes": "T1/T2/S1 and sfx_per_20s are the old pre-T15 fields"
+  },
+  "approved_plan": "",
+  "checked_against": ["campaign-rules/", "live campaign page (check minimums + new rules there)"]
+}

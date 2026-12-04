@@ -20,16 +20,18 @@ campaign data, no footage, no account credentials and no published clips.
 | Campaign gates | `campaign.py` (card, live rules, pre-upload check, log), `prebuild.py`, `tools_lock.py`, `lowcpu.py` |
 | Housekeeping | `progress.py`, `retro.py`, `hdr_fix.py` |
 | Rules | `AGENTS.md` (the operating manual), `docs/`, `templates/standard-plan-T15.json` |
+| Setup | `templates/campaign/` (per-campaign skeleton), `docs/models.md`, `requirements.txt` |
 
 `AGENTS.md` is the source of truth for how a clip is made: the script method, the standard edit, the text rules,
 the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it before running anything.
 
 ## Requirements
 
-- Python 3.10+ with `pip install -r requirements.txt` (OpenCV, NumPy, Pillow, MediaPipe)
+- Python 3.10+ with `pip install -r requirements.txt` (OpenCV, NumPy, Pillow, MediaPipe, faster-whisper, easyocr)
 - **ffmpeg** / **ffprobe** on `PATH`, plus **yt-dlp** for fetching source footage and b-roll
-- Optional, per stage: **Whisper** (local transcription), **adb** (phone uploads), a Chromium profile with the
-  Browser MCP extension (Content Rewards), a free Gemini API key (moment finding and b-roll selection)
+- Two MediaPipe models are committed under `tools/models/`; Bandit's checkpoint is not — see `docs/models.md`
+- Optional, per stage: **adb** (phone uploads), a Chromium profile with the Browser MCP extension (Content
+  Rewards), a free Gemini API key (moment finding and b-roll selection)
 - No NVIDIA GPU is assumed: everything runs on CPU (`lowcpu.py` caps builds at 2 and halves the ffmpeg threads)
 
 ## Setup
@@ -42,26 +44,40 @@ pip install -r requirements.txt
 export EDITS_DIR="$HOME/Videos/whop-clipping"     # default; change it if you like
 
 cp accounts.example.json accounts.json            # then fill in your own tokens
-cp secrets/README.md secrets/README.md             # see the secrets/ notes for what each file must contain
 ```
 
 Paths inside `templates/standard-plan-T15.json` are placeholders (`<edits dir>/...`): replace them with your
 own b-roll pieces and song file when you copy the plan for a clip.
 
 No `secrets/`, `accounts.json` or `.browser-profile/` is committed: the tools read them if present and fail
-cleanly if not.
+cleanly if not. What each `secrets/` file must contain is in `secrets/README.md`; the model and binary
+placements are in `docs/models.md`.
+
+**The judge.** `AGENTS.md` says every final is checked frame by frame against real Epiphany Shorts kept in
+`<edits dir>/benchmarks/epiphany/`. That footage is someone else's, so it is not shipped: put a few reference
+Shorts there yourself. Without frames to compare, positions, sizes and sharpness cannot be judged.
 
 ## First run
 
+Every command resolves a campaign folder at the repo root, so create it first — the skeleton and its full
+layout are described in `templates/campaign/README.md`:
+
 ```bash
-python campaign.py claim "my-campaign" --by me     # creates/reads the campaign's card.json
-python campaign.py card  "my-campaign"             # drafts it from campaign-rules/
-python topic_scan.py "my-campaign" <youtube-url>   # top 3 scripts + the code gate
+cp -r templates/campaign "my-campaign"            # then fill campaign-rules/ and resource-materials/
+python campaign.py card  "my-campaign"            # drafts card.json from campaign-rules/, check every field
+python campaign.py claim "my-campaign" --by me    # marks the campaign as yours for this session
+python topic_scan.py "my-campaign" <youtube-url>  # top 3 scripts + the code gate
 python make_clip.py  "my-campaign" previews/topics/<stamp>.json --pick 1   # build + QA, stops on human items
 python campaign.py check "my-campaign" <final.mp4> --title "..." --description "..."   # gate before upload
 ```
 
 `campaign.py check` is deliberately blocking: a FAIL means no upload.
+
+## Learning loop
+
+`templates/workflow-lessons.template.md` is the per-clip retro (`retro.py` measures the steps, you fill the five
+lines: rebuild causes, quality misses, wrong claims, what worked, top problem → fix). It is kept per operator:
+name it `workflow-lessons.md` at the repo root, which is ignored.
 
 ## Tests
 

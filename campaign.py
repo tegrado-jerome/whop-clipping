@@ -70,7 +70,7 @@ def draft_card(campaign):
                   "music": "quiet beat -16 dB", "notes": ""},
         "approved_plan": "",
         "checked_against": ["campaign-rules/", "live CR page (check minimums + new rules there)"],
-        "_draft_note": "Drafted by code from the rules files: Claude checks every field by reading the rules, then the owner approves.",
+        "_draft_note": "Drafted by code from the rules files: the active agent checks every field against the rules, then the owner approves.",
     }
 
 
@@ -98,7 +98,8 @@ def status_lines(campaign, n=15):
 
 
 def summary(card):
-    s = card["style"]
+    s = card.get("style") or {}
+    sfx = f", {s['sfx_per_20s'][0]}-{s['sfx_per_20s'][1]} sfx/20 s" if s.get("sfx_per_20s") else ""
     return "\n".join([
         f"Card: {card['campaign']}   approved by owner: {'YES' if card['approved_by_owner'] else 'NO'}",
         f"  platforms: {', '.join(card['platforms']) or '?'}   length: {card['length_s'][0]}-{card['length_s'][1]} s",
@@ -108,8 +109,8 @@ def summary(card):
         f"  VPN country: {'/'.join(vpn_countries(card))}   Tier 1: {'YES' if card['tier1_vpn'] else 'no'}   draft approval: {'YES' if card['draft_approval'] else 'no'}",
         f"  proof: {card['proof_needed'] or 'none'}   banned: {', '.join(card['banned']) or 'nothing'}",
         *[f"  extra rule: {r}" for r in card["extra_rules"]],
-        f"  style: {s['template']} {s['text_style']} {s['edit_density']}, {s['sfx_per_20s'][0]}-{s['sfx_per_20s'][1]} sfx/20 s, "
-        f"music {s['music']}" + (f", {s['notes']}" if s["notes"] else ""),
+        f"  style: {s.get('template') or '-'} {s.get('text_style') or '-'} {s.get('edit_density') or '-'}{sfx}, "
+        f"music {s.get('music') or '-'}" + (f", {s['notes']}" if s.get("notes") else ""),
         f"  approved plan (copy its style): {card['approved_plan'] or 'none yet (clip 1 sets it)'}",
         f"  live CR page checked: " + (time.strftime('%m-%d %H:%M', time.localtime(card['live_checked_at']))
                                        if card.get("live_checked_at") else "NEVER"),

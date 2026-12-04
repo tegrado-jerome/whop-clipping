@@ -1,5 +1,15 @@
-# Runtime dependencies of the workflow tools (system ffmpeg/ffprobe/yt-dlp are required separately).
+# Core (needed by almost every tool)
 numpy>=1.24
 opencv-python>=4.8
 Pillow>=10.0
 mediapipe>=0.10
+faster-whisper>=1.0        # local transcription (word times, every word check)
+soundfile>=0.12
+easyocr>=1.7               # reading text inside frames (safe zone / watermark checks)
+
+# Optional, per stage
+playwright>=1.40           # cr_submit.py fallback browser
+# torch + torchaudio (CPU build) are needed only by sound_split.py, which drives Bandit
+# voice separation from tools/bandit — see docs/models.md.
+
+# System binaries, not pip packages: ffmpeg, ffprobe, yt-dlp, adb (phone uploads)
