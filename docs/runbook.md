@@ -1,6 +1,6 @@
 # Clipping runbook
 
-Paste the campaign name or link. The agent reads all of its rules and uses its approved source links. Run `python ops.py next "<campaign>" --by <label>`. This works from any coding agent with terminal access. Use the same label to resume the same job from a different agent, or wait for the old claim to expire. The job and approvals are stored in the campaign folder.
+Paste the campaign name or link. Apply the [hard campaign-rules gate](../AGENTS.md) before selecting sources or moments. Recheck the live rules before opening YouTube Studio or attaching a video. Run `python ops.py next "<campaign>" --by <label>`. This works from any coding agent with terminal access. Use the same label to resume the same job from a different agent, or wait for the old claim to expire. The job and approvals are stored in the campaign folder.
 
 1. Show one verified moment at a time with hooks and dialogue. Wait for the owner to say edit or ask for the next moment. Keep the shown hook unless they choose another. Use `--broll` only with owner approval. Use `edit_preset.require_broll` when the approved campaign rules require it, or `edit_preset.no_broll` when they prohibit it.
 2. Show the review card. Apply requested changes together with `plan_edit.py`, then ask `ops.py next` again. When the owner approves the upload file, record that file with the printed command.
