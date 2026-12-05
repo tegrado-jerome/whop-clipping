@@ -1,6 +1,19 @@
 # Tools cheat sheet (read this instead of the tool source code)
 Written 2026-12-03 from the real `add_argument` / plan keys. Never grep the .py files for option names: look here first.
 
+## Plan rails (owner 2026-12-05, in the code, not prose)
+- `plan_schema.py` validates every plan at every door (make_clip, prebuild, edit_template): an unknown key, unknown event type or cp1252-garbled text = `PLAN INVALID` with the valid keys listed, exit 1, nothing built. A hallucinated key can no longer be silently ignored.
+- Plans carry a `version`; every save prints `plan vN saved` (prebuild --autofix, make_clip writes). If your edit is not in the next printed version, it was dropped - look at the .bak, do not retype blindly.
+- Caps: `make_clip` refuses a 3rd build and a 5th run per pick (MAX RENDERS / LOOP CAP = NEED OWNER); `prebuild` refuses run 13 on an UNCHANGED plan. The old "run check-only until OK" loop is dead: change the plan (via --accept / --autofix / a real key fix) or stop.
+- `make_clip --accept` keeps the plan and redoes only the checks; `--redo cut` follows the lines' `cut_pieces` (a hand line edit now re-cuts, never silently keeps the old pieces).
+- A narrow/empty-glyph hook emoji is auto-swapped to a tested round one (owner informed in the report).
+
+## The dispatcher (any model, any CLI)
+- `python ops.py next "<campaign>" --by <label>` = THE next command from repo state (claim -> card -> live rules read -> unsubmitted CR submit first -> the exact make_clip line). `ops.py task ... --pick N --hook "..."` records the owner's pick as the scope card; `ops.py done` clears it. `docs/runbook.md` is the whole session job.
+- `python passrate.py` = campaign economics table (posted/submitted/pass/pending/rejected + PRUNE CANDIDATE verdicts).
+- `python retention.py` = retention due list; `retention.py log <url> <pct>` records it.
+
+
 ## Rules that save renders (from the usage analysis 12-03)
 - Real plan keys: `caption_y`, `reframe[].offset_y / subject_x / scale / crop_bottom`, card `size / screen_y`. These do NOT exist: `caption_pos`, `crop_left`, `no_sfx`, `skip_density`.
 - No Gemini/OpenAI keys exist, so DON'T pass `--no-listen`, `--no-fit`, `--skip-join-listen` out of habit. `--skip-prebuild` only when the owner says so.
