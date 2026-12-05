@@ -16,6 +16,7 @@ never hand-edit plan JSON (plan_schema fails on any bad key); never poll - check
 """
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -40,6 +41,28 @@ def task_file(campaign):
     return campaign / ".task"
 
 
+def claimed_by_other(campaign, by):
+    """True when another session holds a fresh claim: no task cards may be written on its campaign."""
+    f = campaign / ".claim"
+    if not f.is_file():
+        return False
+    try:
+        c = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:  # a corrupt claim file = no claim: re-claim
+        return False
+    return c.get("by") != by and time.time() - c.get("time", 0) < card_tool.CLAIM_HOURS * 3600
+
+
+def read_claim(campaign):
+    f = campaign / ".claim"
+    if not f.is_file():
+        return None
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        return None  # corrupt = treat as unclaimed
+
+
 def load_task(campaign):
     f = task_file(campaign)
     return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
@@ -51,6 +74,9 @@ def newest_topics(campaign):
 
 
 def cmd_task(campaign, a):
+    if claimed_by_other(campaign, "task-writer"):
+        say(f"STOP: {campaign.name} is claimed by another session - ask the owner before scoping work on it.")
+        return
     t = {"time": time.strftime("%m-%d %H:%M"), "pick": a.pick, "hook": a.hook, "title": a.title,
          "accept": a.accept, "note": " ".join(a.rest).strip()}
     task_file(campaign).write_text(json.dumps(t, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -59,6 +85,9 @@ def cmd_task(campaign, a):
 
 
 def cmd_done(campaign):
+    if claimed_by_other(campaign, "task-writer"):
+        say(f"STOP: {campaign.name} is claimed by another session - ask the owner before clearing its scope card.")
+        return
     if task_file(campaign).is_file():
         task_file(campaign).unlink()
         say(f"Scope card cleared for {campaign.name}.")
@@ -69,14 +98,12 @@ def cmd_done(campaign):
 
 def cmd_next(campaign, by):
     # 1. the claim: no session works an owned campaign
-    f = campaign / ".claim"
-    if f.is_file():
-        c = json.loads(f.read_text(encoding="utf-8"))
-        if c["by"] != by and time.time() - c["time"] < card_tool.CLAIM_HOURS * 3600:
-            say(f"STOP: {campaign.name} is claimed by '{c['by']}' since "
-                f"{time.strftime('%H:%M', time.localtime(c['time']))} - ask the owner; do not work on it.")
-            return
-    else:
+    c = read_claim(campaign)
+    if c and c.get("by") != by and time.time() - c.get("time", 0) < card_tool.CLAIM_HOURS * 3600:
+        say(f"STOP: {campaign.name} is claimed by '{c['by']}' since "
+            f"{time.strftime('%H:%M', time.localtime(c['time']))} - ask the owner; do not work on it.")
+        return
+    if not c:
         say(f'RUN:  python campaign.py claim "{campaign.name}" --by {by}',
             "       (it prints status.md; a claim WARNING means stop and ask the owner)",
             f'THEN:  python ops.py next "{campaign.name}" --by {by}')
@@ -119,7 +146,7 @@ def cmd_next(campaign, by):
     t = load_task(campaign)
     topics = newest_topics(campaign)
     if t and t.get("pick") and topics:
-        parts = [f'python make_clip.py "{campaign.name}" "{topics.relative_to(campaign)}" --pick {t["pick"]}']
+        parts = [f'python make_clip.py "{campaign.name}" "{topics.relative_to(campaign).as_posix()}" --pick {t["pick"]}']
         if t.get("hook"):
             parts.append(f'--hook "{t["hook"]}"')
         if t.get("title"):
@@ -141,11 +168,25 @@ def cmd_next(campaign, by):
         vids = campaign / "resource-materials" / "videos.txt"
         first = vids.read_text(encoding="utf-8").strip().splitlines()[0] if vids.is_file() and \
             vids.read_text(encoding="utf-8").strip() else "(add the episode links to resource-materials/videos.txt)"
+        if t and t.get("pick"):
+            say(f"SCOPE CARD WAITING (pick {t['pick']}) but there is no topics scan to build from yet.")
         say("RUN:  fetch the episode (best quality) for: " + first,
             '      then:  python gemini_watch.py "<downloaded episode>"   (background; free key, no VPN)',
             f'      then:  python topic_scan.py "{campaign.name}"        (the code gate picks the top 3)')
         return
-    # 7. picks ready: relay them and wait for the owner's pick
+    # 7. picks ready: relay them and wait for the owner's pick (unless every pick is already built)
+    try:
+        scripts = json.loads(topics.read_text(encoding="utf-8")).get("scripts") or []
+    except ValueError:
+        scripts = []
+    slug = lambda s: re.sub(r"[^a-z0-9]+", "_", s.get("name", "").lower()).strip("_")[:20] or "clip"
+    built = [s for s in scripts if (campaign / "previews" / "clips"
+                                    / f"{slug(s)}_r{s.get('rank')}_state.json").is_file()]
+    if scripts and len(built) >= len(scripts):
+        say(f"Every pick of {topics.stem} is built: show the owner the finals' reports (one block each,",
+            "HUMAN items only) - they approve a final, then propose the channel and WAIT for their ok,",
+            "then the phone/publish path, then IMMEDIATELY the CR submit (ops prints it when live).")
+        return
     say(f"RELAY to the owner: the 3 picks from {topics.stem}.md (main point + 5 hooks + the text",
         "sequence, one block per pick, nothing added). Wait for their pick + hook, then:",
         f'RUN:  python ops.py task "{campaign.name}" --pick N --hook "..." [owner note]')

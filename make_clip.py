@@ -770,6 +770,8 @@ def main():
     if R.state.get("hook") not in (None, hook) or R.state.get("title") != a.title:  # a new hook/title = a new plan
         for s in STEPS[STEPS.index("plan"):]:
             R.state["steps"].pop(s, None)
+        R.state["runs"] = 0   # a genuinely new plan gets its own 4-run / 2-render budget
+        R.state["builds"] = 0
     elif R.state.get("accept", []) != a.accept:  # owner accepted check groups: KEEP the plan, redo only the checks
         for s in STEPS[STEPS.index("checks"):]:
             R.state["steps"].pop(s, None)
