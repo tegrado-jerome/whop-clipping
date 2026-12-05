@@ -941,7 +941,7 @@ def main():
         sheets = re.findall(r"(\S+_strip_\d+\.png)", text)
         title, desc = p["title"], p["caption"]
         code, ctext = R.tool("campaign_check", "campaign.py", "check", campaign.name, b["upload"], "--title", title,
-                             "--description", desc)
+                             "--description", desc, "--qa")
         fails = re.findall(r"^\s+FAIL: (.+)$", ctext, re.M)
         allowed = [f for f in fails if "LIVE Content Rewards" in f or "VPN off" in f or "IP lookup" in f]
         return {"join_final": bad, "join_by_ear": by_ear, "frames": scan, "final_shots": shots, "sheets": sheets,

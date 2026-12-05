@@ -454,13 +454,15 @@ def publish(args):
             fm.say(f"  SKIP: already posted to {account}: {dup[0]}  ({dup[1]})")
             continue
         fm.say(f"  account: {account}\n  title:   {clip['title']}\n  caption: {clip['caption']}")
-        import campaign as card_tool  # the pre-upload check: card approved, title tags, length, source, safe zone, VPN
-        if not card_tool.check(campaign, clip["path"], clip["title"], clip["caption"], dest, args.vpn_on):
+        import campaign as card_tool  # the pre-upload check: channel confirmed, no unsubmitted live, card, title tags, length, source, safe zone, VPN
+        if not card_tool.check(campaign, clip["path"], clip["title"], clip["caption"], dest, args.vpn_on,
+                               channel=account, channel_confirmed=args.channel_confirmed):
             fm.say("  SKIP: the pre-upload check failed (see FAIL lines)")
             continue
+        do_submit = not args.no_submit
         if args.dry_run:
-            fm.say("  would upload now" + (" and submit to Content Rewards when live" if args.submit else ""))
-            if args.submit:
+            fm.say("  would upload now" + (" and IMMEDIATELY submit to Content Rewards when live" if do_submit else ""))
+            if do_submit:
                 import cr_submit
                 r = cr_submit.submit(campaign, "https://www.youtube.com/shorts/DRYRUN00000", dry_run=True)
                 fm.say(f"  submit check: {r['detail']}")
@@ -487,7 +489,7 @@ def publish(args):
         card_tool.log(campaign, "live" if live else "uploaded", f"{url} {name} on {account}")
         fm.say(f"  {'LIVE' if live else 'UPLOADED, NOT LIVE'}: {url} ({why})")
         results.append((url, live))
-        if args.submit:
+        if do_submit:
             if not live:
                 fm.say("  not submitted: the post is not live")
                 continue
@@ -536,7 +538,9 @@ def main():
     ap.add_argument("--instagram", nargs="+", metavar="CLIP")
     ap.add_argument("--youtube-account")
     ap.add_argument("--instagram-account")
-    ap.add_argument("--submit", action="store_true", help="submit each link to Content Rewards as soon as it is live")
+    ap.add_argument("--submit", action="store_true", help="submit each link to Content Rewards as soon as it is live (now ON by default)")
+    ap.add_argument("--no-submit", action="store_true", help="skip immediate CR submit (only if owner explicitly requested)")
+    ap.add_argument("--channel-confirmed", action="store_true", help="owner explicitly discussed and confirmed the target channel before uploading")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--vpn-on", action="store_true", help="Tier 1 campaign: the owner said the VPN is on")
     publish(ap.parse_args())
