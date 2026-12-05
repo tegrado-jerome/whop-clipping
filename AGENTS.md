@@ -8,9 +8,9 @@ Read-only audits of existing submissions or analytics do not require source link
 
 1. Paste the campaign link or name. Read the full campaign rules and use its approved source links. Start or resume with `python ops.py next "<campaign>" --by <label>`. Use the same label when switching coding agents on the same job.
 2. Run the command it prints. On WAIT or STOP, relay the relevant lines. When asked for a decision, show one moment with its hook options and speaker dialogue, the review card, or eligible channels.
-3. Wait for the owner to say edit. Use the shown hook unless they choose another. The owner approves the final and confirms the channel. Record each decision with the command shown by `ops.py next`. Use `--broll` on the pick only if requested. Campaigns that require it can set `edit_preset.require_broll`.
+3. Wait for the owner to say edit, then run the printed build command. Use the shown hook unless they choose another. At review, record the final and channel together if the owner approves both. Use `--broll` on the pick only if requested. Campaigns that require it can set `edit_preset.require_broll`.
 4. YouTube requires a verified US VPN IP. Run the IP check before opening upload or attaching the video, and again immediately before pressing Publish. Use the approved channel's own Chrome profile. After publishing, run the printed `ops.py live` command with the URL immediately. It records the upload and submits it. Keep the VPN on until one minute after Publish.
-5. Follow `ops.py next` to finish the verified task. If automatic submission fails because the agent profile isn't joined, use the signed-in browser. Verify the exact URL on `/c/submissions`, then run `python campaign.py log "<campaign>" submitted "<url>" --verified`. Stop on CAPTCHA or unusual activity.
+5. Verified submission closes the task. If automatic submission fails because the agent profile isn't joined, use the signed-in browser. Verify the exact URL on `/c/submissions`, then run `python campaign.py log "<campaign>" submitted "<url>" --verified` and `ops.py next`. Stop on CAPTCHA or unusual activity.
 
 ## Rules
 

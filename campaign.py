@@ -419,13 +419,13 @@ def live(campaign, url):
     return not bad
 
 
-def claim(campaign, by):
+def claim(campaign, by, *, quiet=False):
     from tools_lock import exclusive
     with exclusive(ROOT / ".cache" / "workflow" / "claims.lock"):
-        return claim_locked(campaign, by)
+        return claim_locked(campaign, by, quiet=quiet)
 
 
-def claim_locked(campaign, by):
+def claim_locked(campaign, by, *, quiet=False):
     from tools_lock import atomic_write
     f = campaign / ".claim"
     def existing(path):
@@ -457,6 +457,8 @@ def claim_locked(campaign, by):
         return False
     atomic_write(f, json.dumps({"by": by, "time": time.time()}))
     log(campaign, "claimed", by)
+    if quiet:
+        return True
     fm.say(f"{campaign.name} is now owned by '{by}'.")
     for ln in status_lines(campaign):
         fm.say("  " + ln)
