@@ -47,6 +47,11 @@ EVENT_TYPES = {"cutaway_video", "photo_card", "news_card", "name_tag", "counter"
                "zoom_smooth", "shake", "label", "text_popup", "fx", "transition", "emoji_popup"}
 REFRAME_KEYS = {"start", "end", "subject_x", "scale", "offset_y", "crop_bottom", "adjust",
                 "sharpen", "checked", "why", "no_push"}
+NUMERIC_CLIP = {"caption_y", "hook_y", "hook_size", "caption_size", "caption_solo_s", "trim_start",
+                "trim_end", "music_volume", "music_start_s", "music_stop_s", "music_vs_voice_db",
+                "fade_out_s"}
+NUMERIC_EVENT = {"time", "duration_s", "size", "screen_x", "screen_y", "max_s", "pop_s", "source_time",
+                 "count_s", "text_size"}
 MOJIBAKE = re.compile("\ufffd|Ã[\u0080-\u00bf]|â€|Â[\u00a0-\u00bf]")  # U+FFFD or cp1252-through-a-second-codepage pairs
 
 
@@ -66,6 +71,9 @@ def validate(plan):
         for k in c:
             if k not in CLIP_KEYS:
                 out.append(f"unknown key '{k}' in clip {i} (valid clip keys: {', '.join(sorted(CLIP_KEYS))})")
+        for k in NUMERIC_CLIP & set(c):
+            if isinstance(c[k], (str, bool)) and not isinstance(c[k], (int, float)):
+                out.append(f"'{k}' must be a number, got {c[k]!r} (a hand edit wrote a string)")
         for j, e in enumerate(c.get("events") or [], 1):
             if not isinstance(e, dict):
                 out.append(f"event {j} of clip {i} is not an object")
@@ -77,6 +85,9 @@ def validate(plan):
                 if k not in EVENT_KEYS:
                     out.append(f"unknown key '{k}' in event {j} (type {t}) of clip {i} "
                                f"(valid event keys: {', '.join(sorted(EVENT_KEYS))})")
+            for k in NUMERIC_EVENT & set(e):
+                if isinstance(e[k], (str, bool)) and not isinstance(e[k], (int, float)):
+                    out.append(f"'{k}' must be a number, got {e[k]!r} in event {j} (a hand edit wrote a string)")
         for j, r in enumerate(c.get("reframe") or [], 1):
             if isinstance(r, dict):
                 for k in r:
