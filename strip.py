@@ -1,8 +1,9 @@
 """5 fps frame strips of an edit, for my own look at captions, framing and the story before showing the owner.
 
-    python strip.py <edit.mp4> [--sound]
+    python strip.py <edit.mp4> [--sound] [--hd]
 
 Saves <edit>_strip_1.png, _2.png ... (5 fps, 30 frames = 6 s per sheet) next to the edit and prints their paths.
+Auto-shrinks sheets to max 1400 px on the longest side (all CLIs/models save image tokens; pass --hd for full size).
 --sound: under each 2 s row of frames, the waveform (loudness) and the spectrogram (pitch: whooshes, booms, music)
 of the same 2 s, lined up in time, so every sound hit sits under the frame it lands on.
 """
@@ -13,6 +14,22 @@ from pathlib import Path
 import find_moments as fm
 
 ROW_S, FPS, THUMB = 2, 5, 180  # 2 s per row, 10 frames of 180 px
+MAX_SIDE = 1400
+
+
+def shrink_sheet(path, max_side=MAX_SIDE):
+    """Downscale a sheet in-place so max(w, h) <= max_side (saves AI image tokens across all CLIs)."""
+    from PIL import Image
+    p = Path(path)
+    if not p.is_file() or "_hd" in p.stem.lower():
+        return
+    with Image.open(p) as im:
+        w, h = im.size
+        if max(w, h) <= max_side:
+            return
+        scale = max_side / max(w, h)
+        resized = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
+        resized.save(p, optimize=True)
 
 
 def ff(*args):
@@ -44,7 +61,8 @@ def sound_sheet(mp4, start, out, length):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--sound"]
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if len(args) != 1:
         sys.exit(__doc__)
     mp4 = Path(args[0])
@@ -53,10 +71,12 @@ def main():
         if k * 6 > length - 0.1:
             break
         out = mp4.with_name(f"{mp4.stem}_strip_{k + 1}.png")
-        if "--sound" in sys.argv:
+        if "--sound" in flags:
             sound_sheet(mp4, k * 6, out, length)
         else:
             ff("-ss", str(k * 6), "-t", "6", "-i", str(mp4), "-vf", "fps=5,scale=180:-1,tile=10x3", "-frames:v", "1", str(out))
+        if "--hd" not in flags:
+            shrink_sheet(out)
         print(out)
 
 
