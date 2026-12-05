@@ -165,8 +165,13 @@ def rules_check(a):
     """Short rules gate before anything goes public: platform allowed, required hashtags, draft approval, length."""
     import publish as pub
     camp = pub.fm.find_campaign(a.campaign)
+    import campaign as card_tool
     text = pub.rules_text(camp)
     problems = []
+    if a.upload and not a.channel_confirmed:
+        problems.append("get the owner's channel approval before uploading and pass --channel-confirmed")
+    if a.upload and card_tool.pending_uploads(camp.parent):
+        problems.append("verify outstanding Content Rewards submissions before uploading again")
     if not pub.platform_allowed(text, "youtube"):
         problems.append("rules don't list YouTube")
     for tag in pub.required_tags(text):
@@ -190,12 +195,18 @@ def rules_check(a):
 
 def yt(a):
     rules_check(a)
+    if a.upload:
+        import campaign as card_tool
+        if not card_tool.ip_gate(pub_campaign_name(a), "before opening YouTube", youtube=True)[0]:
+            stop("YouTube requires a verified US IP")
     push(a.mp4)
     ph.adb("shell", "monkey", "-p", YT, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(random.uniform(1.8, 2.8))
     guard()
     yt_reset()
     yt_switch(a.account)
+    if a.upload and not card_tool.ip_gate(pub_campaign_name(a), "before selecting the video file", youtube=True)[0]:
+        stop("YouTube requires a verified US IP")
     tap("Create")
     if has("Create from gallery", 4):  # newer app: gallery opens at once, tile 1 = camera, tile 2 = newest
         ph.adb("shell", "input", "tap", str(random.randint(420, 660)), str(random.randint(900, 1300)))
@@ -246,14 +257,18 @@ def yt(a):
         return
     rules_check(a)  # once more, right before it goes public
     import campaign as card_tool
-    if not card_tool.ip_gate(pub_campaign_name(a), "right before Upload Short")[0]:
+    if not card_tool.ip_gate(pub_campaign_name(a), "right before Upload Short", youtube=True)[0]:
         yt_reset()
         ph.adb("shell", "input", "keyevent", "KEYCODE_HOME")
         sys.exit("STOP: IP is not the campaign VPN country: upload waits (phone already pinged)")
     tap("Upload Short")
     time.sleep(random.uniform(2, 3.5))
     guard()
-    print("uploaded; now run: python phone_post.py live", handle, json.dumps(a.title))
+    url = live(argparse.Namespace(handle=handle, title=a.title))
+    import ops
+    campaign = ops.fm.find_campaign(a.campaign)
+    with ops.tools_lock.exclusive(ops.task_lock(campaign)):
+        ops.mutate_approval(campaign, argparse.Namespace(cmd="live", url=url))
 
 
 # ---------- live check (public only, no login) ----------
@@ -351,6 +366,7 @@ def main():
     y.add_argument("--sound")
     y.add_argument("--music", type=int, default=15)
     y.add_argument("--upload", action="store_true")
+    y.add_argument("--channel-confirmed", action="store_true")
     lv = sub.add_parser("live")
     lv.add_argument("handle")
     lv.add_argument("title")
@@ -359,7 +375,12 @@ def main():
     c.add_argument("link")
     c.add_argument("--submit", action="store_true")
     a = p.parse_args()
-    {"yt": yt, "live": live, "cr": cr}[a.cmd](a)
+    if a.cmd == "yt" and a.upload:
+        from tools_lock import exclusive
+        with exclusive(ROOT / ".cache" / "workflow" / "upload.lock"):
+            yt(a)
+    else:
+        {"yt": yt, "live": live, "cr": cr}[a.cmd](a)
 
 
 if __name__ == "__main__":

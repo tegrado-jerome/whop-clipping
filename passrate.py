@@ -9,12 +9,12 @@ campaigns get the next session (the biggest cost lever: reject traps like XSHOT 
 past min views at 12-04, are pure loss).
 """
 import argparse
-import glob
 import json
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from campaign import _norm_url, unsubmitted_live
 
 ROOT = Path(__file__).resolve().parent
 
@@ -33,12 +33,14 @@ def log_stats():
             parts = [p.strip() for p in ln.strip("|").split("|")]
             if len(parts) < 3:
                 continue
-            what, urls = parts[1].lower(), set(re.findall(r"https?://\S+", parts[2]))
-            if what in ("live", "uploaded"):
+            what, info = parts[1].lower(), parts[2]
+            urls = {_norm_url(url) for url in re.findall(r"https?://\S+", info)}
+            if what in ("live", "uploaded", "posted"):
                 live |= urls
-            elif what in ("submitted", "cr submitted"):
+            elif what in ("submitted", "cr submitted") and not re.search(
+                    r"\b(failed|blocked|unverified|not_live_yet|dry_run|not verified)\b", info, re.I):
                 submitted |= urls
-        out[d.name] = {"posted": len(live), "submitted": len(submitted)}
+        out[d.name] = {"posted": len(live), "submitted": len(submitted), "pending_uploads": len(unsubmitted_live(d))}
     return out
 
 
@@ -46,24 +48,35 @@ def cr_outcomes():
     """(campaign -> {passed, pending, rejected}) from the newest passed-* / pending-rejected-* notes."""
     folders = {re.sub(r"[^a-z0-9]", "", d.name.lower()): d.name for d in ROOT.iterdir() if d.is_dir()}
     out = defaultdict(lambda: {"passed": 0, "pending": 0, "rejected": 0})
-    files = sorted(glob.glob(str(ROOT / "passed-live-*.md")) + glob.glob(str(ROOT / "passed-pending-*.md"))
-                   + glob.glob(str(ROOT / "pending-rejected-passed-*.md")))
+    records = defaultdict(dict)
+    files = sorted((p for p in ROOT.glob("*.md")
+                    if p.name.startswith(("passed-live-", "passed-pending-", "pending-rejected-passed-"))),
+                   key=lambda p: (p.stem[-10:], p.name.startswith("pending-rejected"), p.name))
     for fp in files:
         cur = None
-        for ln in Path(fp).read_text(encoding="utf-8", errors="replace").splitlines():
-            m = re.match(r"^## (.+?) (?:—|-) ", ln)
+        for ln in fp.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = re.match(r"^## (.+)$", ln)
             if m:
-                key = re.sub(r"[^a-z0-9]", "", m.group(1).lower())
-                cur = folders.get(key)  # a heading that maps to no campaign folder = not clip data
+                keys = [re.sub(r"[^a-z0-9]", "", part.lower())
+                        for part in re.split(r"\s+(?:—|-)\s+", m.group(1))]
+                cur = next((folders[key] for key in keys if key in folders), None)
                 continue
             if not cur:
                 continue
-            if re.match(r"^- \d", ln) or re.match(r"^\d[\d,]* —", ln):
-                out[cur]["passed"] += 1
-            elif ln.startswith("PENDING"):
-                out[cur]["pending"] += 1
-            elif ln.startswith("REJECTED"):
-                out[cur]["rejected"] += 1
+            match = re.search(r"https?://\S+", ln)
+            if not match:
+                continue
+            key = _norm_url(match.group())
+            if not key.startswith(("yt:", "ig:")):
+                continue
+            if ln.startswith(("PENDING", "REJECTED")):
+                records[cur][key] = ln.split()[0].lower()
+            elif (re.match(r"^- \d", ln) or re.match(r"^\d[\d,]* —", ln)) and key not in records[cur]:
+                # A public views threshold does not supersede a known Content Rewards status.
+                records[cur][key] = "passed"
+    for campaign, clips in records.items():
+        for status in clips.values():
+            out[campaign][status] += 1
     return out
 
 
@@ -84,7 +97,7 @@ def main():
             verdict = "PRUNE CANDIDATE (reject trap: every clip is re-review money lost)"
         elif o["rejected"] >= 1:
             verdict = "watch (has rejections)"
-        elif s["submitted"] < s["posted"]:
+        elif s.get("pending_uploads"):
             verdict = "UNSUBMITTED LIVE (fix first, owner 12-05)"
         else:
             verdict = "keep"

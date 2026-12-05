@@ -536,6 +536,7 @@ def main():
     ap.add_argument("script", help="topic_scan json, a plan json, or {\"lines\": [{text, broll_idea}]}")
     ap.add_argument("--pick", type=int, default=1, help="which topic_scan script (1 = the top one)")
     ap.add_argument("--max-downloads", type=int, default=14)
+    ap.add_argument("--rounds", type=int, choices=(1, 2, 3), default=3)
     ap.add_argument("--pieces", type=int, help="b-roll moments to find (default: ~40%% of the clip at 1.6 s each, 3-6)")
     ap.add_argument("--gemini-watch", action="store_true", help="b-roll of the real featured person: ONE Gemini request per clip "
                     "watches the candidate YouTube videos and picks the sections (free key, counted in secrets/gemini_usage.json)")
@@ -565,7 +566,7 @@ def main():
     n = args.pieces or max(3, min(6, round(0.4 * length / 1.6)))
     fm.say(f"B-roll for {campaign.name}: '{name}', {len(lines)} lines, ~{length:.0f} s -> {n} b-roll moments in ONE run"
            + ("  (no logos/watermarks)" if no_logos else ""))
-    gem = fm.client()
+    gem = fm.client(enabled=True)
     have = library()
     progress.log(campaign, "broll: searches", 1, 4)
     line_text = "\n".join(f"{ln['line']}. \"{ln['text']}\"  b-roll idea: {ln['idea']}" for ln in lines)
@@ -578,7 +579,7 @@ def main():
     state = {"seen": set(), "bad": set(), "n": 0, "downloads": 0, "rejected": [], "no_logos": no_logos, "name": name, "subject": subject}
     progress.log(campaign, "broll: round 1", 2, 4)
     got, why = find(gem, slots, lines, rules, have, used, args, state, t0, campaign, "round 1")
-    for rnd in (2, 3):  # fewer pieces than wanted: new searches in this same run (failed moments again, then new ones)
+    for rnd in range(2, args.rounds + 1):
         short = n - len(got)
         if short <= 0:
             break

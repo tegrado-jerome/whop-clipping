@@ -231,6 +231,7 @@ def patch_plan(plan, a):
 
     if a.no_broll:
         n_rem, n_punch, sfx_t = apply_no_broll(c)
+        c["broll_optional"] = True
         changes.append(f"no_broll: removed {n_rem} cutaway_video, added {n_punch} zoom_punch, added {len(sfx_t)} sfx")
     elif a.drop_broll:
         brolls = [e for e in (c.get("events") or []) if e.get("type") == "cutaway_video"]
@@ -360,11 +361,20 @@ def build_parser():
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     a = build_parser().parse_args(argv)
-    plan_path = Path(a.plan)
+    plan_path = Path(a.plan).resolve()
     if not plan_path.is_file():
         print(f"ERROR: plan not found: {plan_path}", file=sys.stderr)
         sys.exit(1)
+    import tools_lock
+    if plan_path.parent.name == "clips" and plan_path.parent.parent.name == "previews":
+        campaign = plan_path.parent.parent.parent.name
+        with tools_lock.exclusive(ROOT / ".cache" / "workflow" / campaign / "edit.lock"):
+            return edit(a, plan_path)
+    return edit(a, plan_path)
 
+
+def edit(a, plan_path):
+    from tools_lock import atomic_write
     raw = plan_path.read_text(encoding="utf-8")
     plan = plan_schema.validate_or_die(json.loads(raw), plan_path, raw)
 
@@ -379,7 +389,7 @@ def main(argv=None):
         bak = plan_path.with_suffix(plan_path.suffix + ".bak")
         shutil.copy2(plan_path, bak)
         v = plan_schema.bump(plan)
-        plan_path.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+        atomic_write(plan_path, json.dumps(plan, indent=2, ensure_ascii=False))
         print(f"plan v{v} saved: {plan_path} (backup: {bak.name})")
         for ch in changes:
             print(f"  - {ch}")

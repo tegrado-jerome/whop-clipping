@@ -10,7 +10,7 @@ For any named or custom agent, confirm that it starts in this workspace, can rea
 
 ## First-session prompt
 
-> Work in this repository. Read `AGENTS.md` and the selected campaign's `card.json`, campaign rules, and `status.md` before acting. Follow the workflow and safety checks there. Use the existing Python tools rather than inventing a parallel pipeline. Tell me which required capabilities (background jobs, image/frame inspection, browser access) are unavailable in this CLI before attempting a step that depends on them. Do not post, submit, or change account settings unless my current request explicitly asks you to do so.
+> Read `AGENTS.md` and start with `python ops.py next "<campaign>" --by <label>`. Reuse the same label when resuming the same job from another coding agent. Follow the printed command and wait for the owner at approval gates.
 
 ## What is shared and what is agent-specific
 

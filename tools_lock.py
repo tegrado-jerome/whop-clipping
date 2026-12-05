@@ -12,9 +12,43 @@ import json
 import os
 import sys
 import time
+import tempfile
 from pathlib import Path
 
 LOCKS = Path(__file__).resolve().parent / ".cache" / "building"
+
+
+@contextlib.contextmanager
+def exclusive(path, *, wait=False):
+    """Non-blocking OS lock, released even if the owning process exits."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as handle:
+        handle.seek(0)
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+                msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK if wait else msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise SystemExit(f"WAIT: {path.stem} is busy. Try again after the current command finishes.")
+        yield
+
+
+def atomic_write(path, content):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        try:
+            handle.write(content)
+        except BaseException:
+            handle.close()
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def alive(pid):

@@ -753,6 +753,8 @@ def record_channel_plan(planned_slots, batch_confirmed=False, dry_run=False, pla
 # ---------- main ----------
 
 def publish(args):
+    if args.no_submit and not args.dry_run:
+        fm.fail("STOP: uploads require immediate Content Rewards submission.")
     campaign = fm.find_campaign(args.campaign)
     cfg = config()
     accounts = cfg.get("campaigns", {}).get(campaign.name.lower(), {})
@@ -872,11 +874,14 @@ def publish(args):
                 fm.say(f"  submit check: {r['detail']}")
             continue
 
+        if card_tool.pending_uploads(campaign.parent):
+            fm.fail("STOP: an upload is pending Content Rewards verification. Run ops.py next.")
         entry = {"type": "post", "campaign": campaign.name, "dest": dest, "account": account, "clip": str(clip["path"]),
                  "moment": clip["moment"], "sha1": clip["sha1"], "title": clip["title"], "caption": clip["caption"]}
-        if not card_tool.ip_gate(campaign.name, f"right before uploading {Path(clip['path']).name}")[0]:
+        if not card_tool.ip_gate(campaign.name, f"right before uploading {Path(clip['path']).name}",
+                                 youtube=dest == "youtube")[0]:
             fm.say("  SKIP: IP is not the campaign VPN country (phone pinged); upload waits")
-            continue
+            fm.fail("STOP: upload requires a matching VPN country.")
         try:
             if dest == "youtube":
                 pub_utc = sl["publish_at_utc"] if sl else None
@@ -892,6 +897,7 @@ def publish(args):
                     fm.say("  watchdog.py will auto-submit to Content Rewards when it flips live (unless draft-approval / proof-needed).")
                     results.append((url, False))
                     continue
+                card_tool.log(campaign, "uploaded", f"{url} {name} on {account}")
                 live, why = yt_wait_live(account, vid)
             else:
                 vid = ""
@@ -916,15 +922,16 @@ def publish(args):
         if do_submit:
             if not live:
                 fm.say("  not submitted: the post is not live")
-                continue
+                fm.fail("STOP: the uploaded URL must go live and be submitted before another upload.")
             import cr_submit
             r = cr_submit.submit(campaign, url)
             log_submission(campaign.name, url, r)
-            card_tool.log(campaign, "submitted", f"{url} {r['status']}")
+            if r["verified"]:
+                card_tool.log(campaign, "submitted", f"{url} (verified)")
             fm.say(f"  Content Rewards: {r['status']} - {r['detail']}"
                    + (" (seen in your submissions)" if r["verified"] else " (NOT seen in your submissions yet)"))
-            if r["status"] == "blocked":
-                fm.fail("Stopped on a browser check. Nothing else was submitted.")
+            if not r["verified"]:
+                fm.fail("STOP: Content Rewards verification is outstanding. No further upload will start.")
 
 
 def show_log(campaign=None):
@@ -976,11 +983,17 @@ def main():
     ap.add_argument("--mock-history", help="dry-run only: JSON file mapping account -> list of mock live YouTube history items")
     ap.add_argument("--no-ocr", action="store_true", help="skip OCR safe-zone check in campaign.py check (e.g. for synthetic scratch tests)")
     ap.add_argument("--submit", action="store_true", help="submit each link to Content Rewards as soon as it is live (now ON by default)")
-    ap.add_argument("--no-submit", action="store_true", help="skip immediate CR submit (only if owner explicitly requested)")
+    ap.add_argument("--no-submit", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--channel-confirmed", action="store_true", help="owner explicitly discussed and confirmed the target channel before uploading")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--vpn-on", action="store_true", help="Tier 1 campaign: the owner said the VPN is on")
-    publish(ap.parse_args())
+    args = ap.parse_args()
+    if args.dry_run:
+        publish(args)
+    else:
+        from tools_lock import exclusive
+        with exclusive(ROOT / ".cache" / "workflow" / "upload.lock"):
+            publish(args)
 
 
 if __name__ == "__main__":
