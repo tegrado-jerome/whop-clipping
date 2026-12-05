@@ -895,6 +895,8 @@ def build_clip():
         return [list(map(float, p)) for ln in (script.get("lines") or []) for p in (ln.get("cut_pieces") or [])]
 
     def align():
+        if a.clip:
+            return {"done": True}
         if (script.get("cut") or {}).get("pieces") and a.redo != "align":
             return {"skipped": "the pick already has its exact word cut"}
         code, text = R.tool("align", "topic_scan.py", campaign.name, "--align", topics, "--pick", a.pick)

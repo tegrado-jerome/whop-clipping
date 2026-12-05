@@ -451,7 +451,14 @@ def music_check(plan, layout=None):
     if not pick:
         return ["no music picked: set music_file to one that fits the clip's mood (or \"none\" on purpose): "
                 + "; ".join(good)]
-    if pick not in cards or not cards[pick].get("use"):
+    if pick not in cards:
+        path = Path(pick)
+        if not path.is_absolute():
+            path = ROOT / path
+        if not path.is_file():
+            return [f"music file not found: {pick}"]
+        return []
+    if not cards[pick].get("use"):
         return [f"music {pick} is not a 'use' track: pick one of " + "; ".join(good)]
     plan.setdefault("music_start_s", cards[pick].get("beat_start_s", 0))
     return []
@@ -676,9 +683,13 @@ def song_preview(mp4, cfg):
     gain = ed_.rms_db(voice[np.abs(voice) > 0.01]) + cfg.get("vs_voice_db", -10.0) - ed_.rms_db(song)
     dur = len(voice) / 16000
     if cfg.get("vs_voice_lufs") is not None:  # perceived level: the song's LUFS this far under the edit's (a benchmark's stems)
-        lufs = lambda *inp: float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(
-            ["ffmpeg", "-v", "info", *inp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, errors="replace").stderr)[-1])
-        gain = lufs("-i", str(mp4)) + float(cfg["vs_voice_lufs"]) - lufs("-ss", f"{cfg.get('start_s', 0):.2f}", "-t", f"{dur:.2f}", "-i", str(cfg["file"]))
+        def lufs(*inp):
+            m = re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(
+                ["ffmpeg", "-v", "info", *inp, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, errors="replace").stderr)
+            return float(m[-1]) if m else None
+        lv, ls = lufs("-i", str(mp4)), lufs("-ss", f"{cfg.get('start_s', 0):.2f}", "-t", f"{dur:.2f}", "-i", str(cfg["file"]))
+        if lv is not None and ls is not None:
+            gain = lv + float(cfg["vs_voice_lufs"]) - ls
     fade = "" if cfg.get("loop") else f",afade=t=out:st={max(0, dur - 1):.2f}:d=1"  # a loop never fades out
     if cfg.get("hush"):  # the music dips just before the last line (hush = {at, len, db})
         h = cfg["hush"]
