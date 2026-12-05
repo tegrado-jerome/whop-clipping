@@ -137,7 +137,14 @@ with tempfile.TemporaryDirectory() as td:
     resource.mkdir()
     url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     (resource / "videos.txt").write_text(url, encoding="utf-8")
-    (campaign / ".claim").write_text(json.dumps({"by": "clip-job", "time": time.time()}), encoding="utf-8")
+    check("start stops when the rules are missing", "save and read the full campaign rules" in
+          capture(ops.cmd_next, campaign, "clip-job"))
+    rules = campaign / "campaign-rules"
+    rules.mkdir()
+    (rules / "rules.md").write_text("YouTube Shorts. Episode footage only.", encoding="utf-8")
+    first_action = capture(ops.cmd_next, campaign, "clip-job")
+    check("start records the claim and drafts the card before showing one scan command",
+          "ops.py scan" in first_action and ops.read_claim(campaign)["by"] == "clip-job" and camp_mod.load_card(campaign))
     card = {"approved_by_owner": True, "live_checked_at": time.time()}
     card_file = campaign / "card.json"
     card_file.write_text(json.dumps(card), encoding="utf-8")
@@ -151,7 +158,12 @@ with tempfile.TemporaryDirectory() as td:
           all(x in presented for x in ('--scan "01.json"', "Moment 1 of 1", "Hooks:", "Dialogue:")))
     a = SimpleNamespace(by="clip-job", scan=first.name, pick=1, hook='A "literal" hook', title=None,
                         accept=[], rest=[], broll=None)
-    ops.cmd_task(campaign, a)
+    with patch.object(ops.fm, "find_campaign", return_value=campaign), patch.object(ops, "run_tool") as run:
+        with patch.object(sys, "argv", ["ops.py", "task", campaign.name, "--by", a.by, "--scan", a.scan,
+                                       "--pick", str(a.pick), "--hook", a.hook, "--build"]):
+            ops.main()
+        check("one approved edit action records the exact pick and starts the build",
+              run.call_args.args[2] == first and a.hook in run.call_args.args)
     t = ops.load_task(campaign)
     (topics / "02.json").write_text(json.dumps({"scripts": [dict(pick, name="Wrong pick")]}), encoding="utf-8")
     with patch.object(ops, "run_tool") as run:
@@ -173,9 +185,9 @@ with tempfile.TemporaryDirectory() as td:
     (clips / f'clip_{t["job"]}_state.json').write_text(json.dumps(
         {"steps": steps, "plan_digest": ops.fingerprint(plan)}), encoding="utf-8")
     check("completed build waits for final approval", "show the owner" in capture(ops.cmd_next, campaign, "clip-job"))
-    ops.mutate_approval(campaign, SimpleNamespace(cmd="final", file=str(export)))
+    ops.mutate_approval(campaign, SimpleNamespace(cmd="final", file=None))
     check("approved final moves directly to channel choice", "ops.py channels" in capture(ops.cmd_next, campaign, "clip-job"))
-    ops.mutate_approval(campaign, SimpleNamespace(cmd="channel", channel="Fade Room Daily"))
+    ops.mutate_approval(campaign, SimpleNamespace(cmd="final", file=None, channel="Fade Room Daily"))
     check("approved channel moves to upload check", "jeromeclipping03" in capture(ops.cmd_next, campaign, "clip-job"))
 
     with patch.object(camp_mod, "live"), patch.object(ops, "run_tool") as mock_submit:
@@ -188,18 +200,30 @@ with tempfile.TemporaryDirectory() as td:
     check("failed submission stays pending after newer rows", camp_mod.unsubmitted_live(campaign) == [url])
     other = Path(td) / "other-campaign"
     other.mkdir()
+    (other / "campaign-rules").mkdir()
+    (other / "campaign-rules" / "rules.md").write_text("YouTube Shorts.", encoding="utf-8")
     check("same campaign immediately recovers its pending submission",
           "cr_submit.py" in capture(ops.cmd_next, campaign, "clip-job"))
+    capture(ops.cmd_next, other, "different-agent")
     check("pending upload blocks upload gates without blocking another campaign's claim",
           camp_mod.pending_uploads(other.parent) == [(campaign.name, url)]
-          and "campaign.py claim" in capture(ops.cmd_next, other, "different-agent"))
+          and ops.read_claim(other)["by"] == "different-agent")
     check("completion is blocked while verification is pending",
           "CANNOT finish" in capture(ops.cmd_done, campaign, "clip-job"))
     camp_mod.log(campaign, "submitted", "https://youtu.be/dQw4w9WgXcQ (verified)")
     check("a verified alternate URL clears the same upload", not camp_mod.unsubmitted_live(campaign))
     check("verified task archives the approved job and releases its claim",
-          "Scope card cleared" in capture(ops.cmd_done, campaign, "clip-job")
+          "Scope card cleared" in capture(ops.cmd_next, campaign, "clip-job")
           and (clips / f'{t["job"]}_completed.json').is_file() and not (campaign / ".claim").exists())
+
+    second = dict(t, job="second")
+    ops.save_task(campaign, second)
+    def verify_upload(*args):
+        camp_mod.log(campaign, "submitted", f"{args[-1]} (verified)")
+    with patch.object(camp_mod, "live"), patch.object(ops, "run_tool", side_effect=verify_upload):
+        ops.mutate_approval(campaign, SimpleNamespace(cmd="live", url="https://youtu.be/01234567890", by="clip-job"))
+    check("verified immediate submission closes its task in the same command",
+          not ops.task_file(campaign).exists() and (clips / "second_completed.json").is_file())
 
     lock = Path(td) / "edit.lock"
     with tools_lock.exclusive(lock):
