@@ -249,7 +249,7 @@
   "hook_stays": true,
   "punch_scale": 1.0,
   "style": "S8",
-  "captions": false,
+  "captions": true,
   "cut_pauses_over_s": null,
   "sfx_vs_voice_db": -12.0,
   "recipe": "A film scene already cut to 9:16 (owner 2026-12-02, Blade Runner): the scene plays whole in its own picture (no upscale, no grade, light sharpen), a thin black top bar covers the picture's top for the 2-line hook + a small film label; no captions of ours (the film's burned-in subtitles), no b-roll/cards, pauses kept, hard cuts only on the film's own shots, a slow push on the close-ups, the song mixed under the film audio.",

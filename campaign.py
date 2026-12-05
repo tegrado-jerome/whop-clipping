@@ -3,8 +3,8 @@
   python campaign.py card "<campaign>"              draft the card from the rules (or show it)
   python campaign.py approve "<campaign>"           only after the owner said ok to the card
   python campaign.py live-checked "<campaign>" [changes...]   after reading the LIVE CR page and updating the card
-  python campaign.py check "<campaign>" <mp4> --title "..." --description "..." [--dest youtube]
-                                                    (the IP is checked by itself, every campaign: the card's vpn_country (default US) = go, else ping + FAIL)
+  python campaign.py check "<campaign>" <mp4> --title "..." --description "..." --channel "<name>" --channel-confirmed [--dest youtube]
+                                                    (enforces owner channel confirmation, no unsubmitted live uploads, and IP check: the card's vpn_country (default US) = go, else ping + FAIL)
   python campaign.py ip "<campaign>"                IP check right before the Publish/Upload click: card's country = exit 0, else ping + exit 1
   python campaign.py vpn "<campaign>" <CC> [<CC>...]  set the card's VPN country (2 letters, e.g. US, AE SA); default US
                                                     pre-upload check: PASS or FAIL (never upload on FAIL)
@@ -97,6 +97,49 @@ def status_lines(campaign, n=15):
     return [ln for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith("| 1")][-n:] if f.is_file() else []
 
 
+def _norm_url(u):
+    u = u.strip().rstrip(".,);]")
+    m = re.search(r"(?:youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", u)
+    if m:
+        return f"yt:{m.group(1)}"
+    m = re.search(r"instagram\.com/(?:reel|p)/([A-Za-z0-9_-]+)", u)
+    if m:
+        return f"ig:{m.group(1)}"
+    return u.split("?")[0].rstrip("/").lower()
+
+
+def unsubmitted_live(campaign, recent_lines=30):
+    """Return recent live/uploaded URLs in status.md that have no matching 'submitted' log entry."""
+    f = campaign / STATUS
+    if not f.is_file():
+        return []
+    rows = [ln for ln in f.read_text(encoding="utf-8", errors="replace").splitlines() if ln.startswith("| ")]
+    submitted = set()
+    for ln in rows:
+        parts = [p.strip() for p in ln.strip("|").split("|")]
+        if len(parts) < 3:
+            continue
+        what, detail = parts[1].lower(), parts[2]
+        if what in ("submitted", "cr submitted", "skip-submit", "deleted"):
+            for u in re.findall(r"https?://\S+", detail):
+                submitted.add(_norm_url(u))
+    pending = []
+    seen = set()
+    for ln in rows[-recent_lines:]:
+        parts = [p.strip() for p in ln.strip("|").split("|")]
+        if len(parts) < 3:
+            continue
+        what, detail = parts[1].lower(), parts[2]
+        if what in ("live", "uploaded", "posted"):
+            for u in re.findall(r"https?://\S+", detail):
+                u_clean = u.strip().rstrip(".,);]")
+                key = _norm_url(u_clean)
+                if key not in submitted and key not in seen:
+                    seen.add(key)
+                    pending.append(u_clean)
+    return pending
+
+
 def summary(card):
     s = card.get("style") or {}
     sfx = f", {s['sfx_per_20s'][0]}-{s['sfx_per_20s'][1]} sfx/20 s" if s.get("sfx_per_20s") else ""
@@ -167,10 +210,20 @@ def same_text(a, b):
     return bool(a and b) and difflib.SequenceMatcher(None, a, b).ratio() > 0.7
 
 
-def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True):
+def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
+          channel=None, channel_confirmed=False, qa=False, ignore_unsubmitted=False):
     card, fails, notes = load_card(campaign), [], []
     if not card:
         fm.fail(f'No card for {campaign.name}. Run: python campaign.py card "{campaign.name}", check it, get the owner\'s ok.')
+    if not qa:
+        if not channel or not channel_confirmed:
+            fails.append('channel not confirmed with owner (HARD 2026-12-05): ALWAYS discuss and confirm the target channel '
+                         'with the owner BEFORE uploading, then rerun with --channel "<channel>" --channel-confirmed')
+        if not ignore_unsubmitted:
+            pending = unsubmitted_live(campaign)
+            if pending:
+                fails.append(f'unsubmitted live upload(s) in status.md: {", ".join(pending)} — submit to Content Rewards '
+                             f'IMMEDIATELY and log: python campaign.py log "{campaign.name}" submitted <url>')
     if not card["approved_by_owner"]:
         fails.append("the card is not approved by the owner yet")
     age = (time.time() - card.get("live_checked_at", 0)) / 3600
@@ -258,9 +311,14 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True):
     for f in fails:
         fm.say(f"  FAIL: {f}")
     fm.say("PRECHECK FAIL: do not upload. Fix the lines above." if fails else "PRECHECK PASS: ok to upload.")
+    if not fails and not qa:
+        fm.say(f"  Confirmed channel: {channel}")
+        fm.say("  MANDATORY AFTER UPLOAD (HARD 2026-12-05): Once live, IMMEDIATELY submit on Content Rewards (same profile, "
+               f"verify /c/submissions), then run: python campaign.py log \"{campaign.name}\" submitted <url>")
     vpn = f"VPN {'on' if vpn_on else 'off'}, IP {country or '?'}"
     fm.say(f"  {vpn}")
-    log(campaign, "precheck " + ("FAIL" if fails else "PASS"), f"{mp4.name} ({len(fails)} problem(s)) {vpn}")
+    ch_note = f" ch={channel}" if channel else ""
+    log(campaign, "precheck " + ("FAIL" if fails else "PASS"), f"{mp4.name} ({len(fails)} problem(s)) {vpn}{ch_note}")
     return not fails
 
 
@@ -321,8 +379,9 @@ def live(campaign, url):
         else:
             fm.say(f"  {tag}: clickable")
     log(campaign, "live", f"{url} tags {'OK' if not bad else 'NOT clickable: ' + ' '.join(bad)}")
-    fm.say("Next, now (max 20 min after going live): submit on Content Rewards from the same profile, then "
-           f"python campaign.py log \"{campaign.name}\" submitted {url}")
+    fm.say("MANDATORY NEXT STEP (HARD 2026-12-05, DO NOT STOP AT UPLOADED): Submit this link on Content Rewards IMMEDIATELY "
+           "from the same profile (max 20 min, before doing anything else), confirm it on /c/submissions, then run:")
+    fm.say(f"  python campaign.py log \"{campaign.name}\" submitted {url}")
     if card.get("proof_needed"):
         fm.say(f"Proof later: {card['proof_needed']}")
     return not bad
@@ -353,6 +412,9 @@ def claim(campaign, by):
     fm.say(f"{campaign.name} is now owned by '{by}'.")
     for ln in status_lines(campaign):
         fm.say("  " + ln)
+    pending = unsubmitted_live(campaign)
+    if pending:
+        fm.say(f"  WARNING (HARD): UNSUBMITTED live upload(s) in status.md: {', '.join(pending)} — submit to Content Rewards IMMEDIATELY!")
     return True
 
 
@@ -366,6 +428,10 @@ def main():
     ap.add_argument("--title")
     ap.add_argument("--description")
     ap.add_argument("--dest", default="youtube")
+    ap.add_argument("--channel", help="target channel name, discussed and confirmed with the owner BEFORE uploading")
+    ap.add_argument("--channel-confirmed", action="store_true", help="owner explicitly confirmed the target channel")
+    ap.add_argument("--qa", action="store_true", help="build-time QA check only (skips upload-time channel confirmation)")
+    ap.add_argument("--ignore-unsubmitted", action="store_true", help="override unsubmitted-live block (only if owner said so)")
     ap.add_argument("--vpn-on", action="store_true", help=argparse.SUPPRESS)  # old commands: the IP is checked by itself
     ap.add_argument("--no-ocr", action="store_true")
     ap.add_argument("--by", default="session")
@@ -398,7 +464,9 @@ def main():
     elif a.cmd == "check":
         if not a.rest or a.title is None:
             fm.fail("Give the MP4 and --title (and --description).")
-        sys.exit(0 if check(campaign, a.rest[0], a.title, a.description, a.dest, a.vpn_on, not a.no_ocr) else 1)
+        sys.exit(0 if check(campaign, a.rest[0], a.title, a.description, a.dest, a.vpn_on, not a.no_ocr,
+                            channel=a.channel, channel_confirmed=a.channel_confirmed, qa=a.qa,
+                            ignore_unsubmitted=a.ignore_unsubmitted) else 1)
     elif a.cmd == "ip":
         ok, country = ip_gate(campaign.name, " ".join(a.rest) or "right before Publish")
         log(campaign, "ip check " + ("PASS" if ok else "FAIL"), country or "?")
@@ -428,6 +496,9 @@ def main():
         fm.say(summary(card) if card else "No card yet.")
         for ln in status_lines(campaign):
             fm.say("  " + ln)
+        pending = unsubmitted_live(campaign)
+        if pending:
+            fm.say(f"  WARNING (HARD): UNSUBMITTED live upload(s) in status.md: {', '.join(pending)} — submit to Content Rewards IMMEDIATELY!")
 
 
 if __name__ == "__main__":
