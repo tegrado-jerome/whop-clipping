@@ -19,7 +19,11 @@ page is the whole job.
 - Never hand-edit a plan JSON or write `tmp_*.py` scripts. Use `python plan_edit.py <plan.json> ...`
   (UTF-8, schema-validated, versioned) or `--accept` / `--autofix`. `make_clip` refuses a 3rd render and a 5th run by itself.
 - Never pick a channel, upload, post, submit or join anything without the owner's explicit ok.
-- Never end a turn while a live upload is unsubmitted (ops makes CR submit the next command).
+- **NEVER FAIL THIS — UPLOAD = IMMEDIATE CONTENT REWARDS SUBMIT:** The instant any upload goes live,
+  run `campaign.py live`, submit immediately on Content Rewards (`cr_submit.py` or Browser MCP), verify
+  on `/c/submissions`, and log `campaign.py log "<campaign>" submitted <url>`. Never wait to be asked,
+  never end a turn, and never start another upload while a live clip is unsubmitted (`ops.py next` and
+  `ops.py done` both hard-block until submitted).
 - Never poll/sleep-wait: start the long job, come back when it reports (one `python progress.py` check).
 - Never listen to audio by "ear" as a decision: quote Whisper's transcript lines, nothing else.
 - Never invent facts: a claim is only what the transcript says, what OCR/ffprobe measured,

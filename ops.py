@@ -105,7 +105,11 @@ def cmd_channels(campaign):
         f'  1. python campaign.py ip "{campaign.name}"',
         f'  2. python campaign.py check "{campaign.name}" "<FINAL_MP4>" --title "<TITLE>" --description "<DESC>" --channel "<CHANNEL>" --channel-confirmed',
         f'  3. Upload via Studio in that channel\'s Chrome profile (or: python publish.py "{campaign.name}" --youtube "<FINAL_MP4>" --channel-confirmed)',
-        f'  4. IMMEDIATELY once live: python cr_submit.py "{campaign.name}" "<LIVE_URL>" && python campaign.py log "{campaign.name}" submitted "<LIVE_URL>"')
+        f'  4. MANDATORY IMMEDIATELY ONCE LIVE (NEVER FAIL THIS, NEVER END TURN BEFORE THIS):',
+        f'     python campaign.py live "{campaign.name}" "<LIVE_URL>"',
+        f'     python cr_submit.py "{campaign.name}" "<LIVE_URL>"',
+        f'     python campaign.py log "{campaign.name}" submitted "<LIVE_URL>"',
+        '     Then verify on /c/submissions BEFORE ending your turn or starting another upload.')
 
 
 def say(*lines):
@@ -164,9 +168,18 @@ def cmd_task(campaign, a):
         "Now run:  python ops.py next \"" + campaign.name + "\"")
 
 
-def cmd_done(campaign):
-    if claimed_by_other(campaign, "task-writer"):
+def cmd_done(campaign, by="task-writer"):
+    if claimed_by_other(campaign, by):
         say(f"STOP: {campaign.name} is claimed by another session - ask the owner before clearing its scope card.")
+        return
+    un = card_tool.unsubmitted_live(campaign)
+    if un:
+        say(f"STOP: CANNOT finish {campaign.name} — {len(un)} LIVE upload(s) NOT submitted to Content Rewards yet!",
+            "HARD RULE (NEVER FAIL THIS): submit to Content Rewards IMMEDIATELY after every upload:")
+        for url in un:
+            say(f'  RUN:  python cr_submit.py "{campaign.name}" {url}',
+                f'  THEN: python campaign.py log "{campaign.name}" submitted {url}',
+                "  THEN: verify on /c/submissions, then rerun ops.py done.")
         return
     if task_file(campaign).is_file():
         task_file(campaign).unlink()
@@ -300,7 +313,7 @@ def main():
     {"next": lambda: cmd_next(campaign, a.by),
      "task": lambda: cmd_task(campaign, a),
      "channels": lambda: cmd_channels(campaign),
-     "done": lambda: cmd_done(campaign)}[a.cmd]()
+     "done": lambda: cmd_done(campaign, a.by if a.by != "session" else "task-writer")}[a.cmd]()
 
 
 if __name__ == "__main__":
