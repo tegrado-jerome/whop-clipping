@@ -66,8 +66,15 @@ def draft_card(campaign):
         "proof_needed": "",
         "banned": [],
         "extra_rules": [],
-        "style": {"template": "T1", "text_style": "S1", "edit_density": "simple", "sfx_per_20s": [5, 9],
-                  "music": "quiet beat -16 dB", "notes": ""},
+        "style": {"template": "T15", "text_style": "S8", "edit_density": "T15", "sfx_per_20s": [14, 22],
+                  "music": "Memory Reboot (Slowed)", "notes": ""},
+        "edit_preset": {
+            "no_broll": bool(re.search(r"episode footage only|no b-?roll|no outside footage", low)),
+            "no_photo_card": False,
+            "default_music": "",
+            "music_start_s": 0.0,
+            "no_music": False,
+        },
         "approved_plan": "",
         "checked_against": ["campaign-rules/", "live CR page (check minimums + new rules there)"],
         "_draft_note": "Drafted by code from the rules files: the active agent checks every field against the rules, then the owner approves.",
@@ -154,6 +161,8 @@ def summary(card):
         *[f"  extra rule: {r}" for r in card["extra_rules"]],
         f"  style: {s.get('template') or '-'} {s.get('text_style') or '-'} {s.get('edit_density') or '-'}{sfx}, "
         f"music {s.get('music') or '-'}" + (f", {s['notes']}" if s.get("notes") else ""),
+        *([f"  edit preset: " + ", ".join(f"{k}={v}" for k, v in (card.get("edit_preset") or {}).items() if v)]
+          if any((card.get("edit_preset") or {}).values()) else []),
         f"  approved plan (copy its style): {card['approved_plan'] or 'none yet (clip 1 sets it)'}",
         f"  live CR page checked: " + (time.strftime('%m-%d %H:%M', time.localtime(card['live_checked_at']))
                                        if card.get("live_checked_at") else "NEVER"),

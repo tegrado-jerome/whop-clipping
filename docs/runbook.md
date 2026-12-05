@@ -16,8 +16,8 @@ page is the whole job.
 
 ## Never (hard, all sessions)
 
-- Never hand-edit a plan JSON. Tools validate keys and fail unknown ones; mutation happens through
-  `--accept`, `--autofix` or the owner. `make_clip` refuses a 3rd render and a 5th run by itself.
+- Never hand-edit a plan JSON or write `tmp_*.py` scripts. Use `python plan_edit.py <plan.json> ...`
+  (UTF-8, schema-validated, versioned) or `--accept` / `--autofix`. `make_clip` refuses a 3rd render and a 5th run by itself.
 - Never pick a channel, upload, post, submit or join anything without the owner's explicit ok.
 - Never end a turn while a live upload is unsubmitted (ops makes CR submit the next command).
 - Never poll/sleep-wait: start the long job, come back when it reports (one `python progress.py` check).
@@ -33,6 +33,8 @@ page is the whole job.
 |---|---|
 | What to do next | `python ops.py next "<campaign>" --by <label>` |
 | Record the owner's pick/hook/accept | `python ops.py task "<campaign>" --pick N --hook "..." [--accept CHECK] [note]` |
+| Tweak a plan safely (no JSON hand-edits) | `python plan_edit.py "<plan.json>" --show` / `--drop-broll` / `--no-broll` / `--word-fix` / `--music` / `--reframe` / `--autofix` |
+| Propose channels & get upload cmds | `python ops.py channels "<campaign>"` |
 | Task finished (clip final) | `python ops.py done "<campaign>"` |
 | Status right now | `python progress.py` |
 | One clip end to end | `python make_clip.py "<campaign>" <topics json> --pick N` (background; self-capping) |
