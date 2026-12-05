@@ -41,6 +41,7 @@ from pathlib import Path
 
 import edit_from_reference as ed
 import find_moments as fm
+import plan_schema
 
 ROOT = Path(__file__).resolve().parent
 FRAME = 1 / ed.FPS
@@ -1267,8 +1268,25 @@ def cli():
     card = card_tool.load_card(campaign)
     clip_path = Path(a.clip) if Path(a.clip).is_absolute() else (campaign / a.clip if (campaign / a.clip).is_file() else Path.cwd() / a.clip)
     plan_path = Path(a.plan)
-    saved = json.loads(plan_path.read_text(encoding="utf-8"))
+    plan_text = plan_path.read_text(encoding="utf-8")
+    saved = plan_schema.validate_or_die(json.loads(plan_text), plan_path, plan_text)  # unknown key = a clear FAIL here, never a silent no-op
     plan = saved["clips"][0]
+    loop_f = ROOT / ".cache" / "prebuild-runs.json"  # owner 2026-12-05: rerunning an UNCHANGED plan cannot change the result
+    h = hashlib.md5(plan_text.encode("utf-8", "replace")).hexdigest()
+    try:
+        runs = json.loads(loop_f.read_text(encoding="utf-8"))
+    except Exception:
+        runs = {}
+    entry = runs.get(str(plan_path.resolve()), {})
+    n = entry.get("n", 0) + 1 if entry.get("h") == h else 1
+    runs[str(plan_path.resolve())] = {"h": h, "n": n, "t": time.strftime("%m-%d %H:%M")}
+    loop_f.parent.mkdir(parents=True, exist_ok=True)
+    loop_f.write_text(json.dumps(runs, indent=1), encoding="utf-8")
+    if n >= 6:
+        fm.say(f"LOOP WARNING: prebuild has run {n}x on this unchanged plan (cap 12)")
+    if n > 12:
+        fm.fail("LOOP CAP: prebuild ran 12 times on this UNCHANGED plan. Rerunning it cannot change the result - "
+                "either the plan needs a real edit, or the finding needs the owner. STOP and report.")
     words = raw = ra.transcribe(clip_path, wc.load_hints(campaign))
     for r in plan.get("word_replace", []):
         words = sorted([w for w in words if not r["start"] <= w["s"] < r["end"]] + [dict(w, p=1.0) for w in r["words"]],
@@ -1290,8 +1308,9 @@ def cli():
         if changes:
             bak = plan_path.with_suffix(".bak.json")
             bak.write_text(original, encoding="utf-8")
+            v = plan_schema.bump(saved)
             plan_path.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
-            fm.say(f"AUTOFIX ({len(changes)} changes, plan rewritten, old one kept as {bak.name}):")
+            fm.say(f"AUTOFIX ({len(changes)} changes, plan v{v} rewritten, old one kept as {bak.name}):")
             for c in changes:
                 fm.say(f"  {c}")
         else:

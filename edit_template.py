@@ -22,6 +22,7 @@ from pathlib import Path
 import edit_from_reference as ed
 import lowcpu
 import find_moments as fm
+import plan_schema
 import reference_analysis as ra
 import story as st
 import prep_clips
@@ -891,7 +892,9 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     if args.plan:
-        saved = json.loads(Path(args.plan).read_text(encoding="utf-8"))
+        plan_text = Path(args.plan).read_text(encoding="utf-8")
+        saved = plan_schema.validate_or_die(json.loads(plan_text), args.plan, plan_text)  # hallucinated key = FAIL, not a silent no-op
+        fm.say(f"Plan: {Path(args.plan).name} (v{plan_schema.version(saved)})")
         plans = saved["clips"]
         for plan in plans:  # the real words first, so the retention beats land on them
             if 1 <= plan["clip_number"] <= len(clips):
