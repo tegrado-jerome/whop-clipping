@@ -93,10 +93,15 @@ Items marked (Gemini-era) still exist but their Gemini/OpenAI part is switched o
 | `prebuild.py reference` | re-measure the locked T15 reference into layouts.json (density targets) |
 Check groups printed: SAFE ZONE, TITLE, HOOK EMOJI, FRAME GAP, LENGTH, B-ROLL, TIMING, SOUND CLASH, DENSITY, JOIN LISTEN, SHOT, FRAMING, QUALITY, LOOK, ACCEPT SMALLER FACE.
 
-## strip.py  `<mp4> [--sound]`
+## strip.py  `<mp4> [--sound] [--hd]`
 | option | meaning |
 |---|---|
-| `--sound` | add the waveform sheet under the frames. No `-h` (a `-h` argument gives "STOP: Can't read -h"); works only on a finished clip, not on source ranges |
+| `--sound` | add the waveform + spectrogram under the frames. Auto-shrinks to max 1400 px on all CLIs (pass `--hd` for full size). No `-h`; works only on a finished clip, not on source ranges |
+
+## publish.py (scheduled batch) & watchdog.py (+3 min auto-submit)
+- `python publish.py "<campaign>" --youtube <clip>... --schedule "14:00" --schedule-batch [--unverified <acct>...] [--stagger 5] [--channel-confirmed] [--dry-run]` — lane-aware scheduler (2 h gap/channel, 5 min cross-channel stagger, max 3/day verified, max 2/day unverified, live channel counts, stops on YT daily cap, records `schedule-plans/YYYY-MM-DD.json` once per batch).
+- `python watchdog.py add "<campaign>" <shorts-url> --at "14:00" [--channel "<name>"] [--title "..."] [--delay 3]` — queues a Studio-scheduled Short (no YT API token needed) for `+3 min` public-URL check -> `cr_submit.py` -> `campaign.py log submitted` -> `/c/submissions` verify -> ntfy (`Live + submitted` or urgent on any stop/CAPTCHA/hold >15 m). Draft-approval & proof-needed campaigns are auto-excluded and flagged manual.
+- `python watchdog.py [--window 08:00-23:00] [--interval 300] [--once] [--status] [--dry-run]` — runs the poll loop for both Studio-queued and API-scheduled clips.
 
 ## topic_scan.py  `<campaign> [sources...]`
 | option | meaning |
