@@ -33,6 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import find_moments as fm
+import plan_schema
 import progress
 
 ROOT = Path(__file__).resolve().parent
@@ -498,6 +499,26 @@ def broll_sheet(plan, out):
     return out
 
 
+ROUND_FALLBACKS = ["\U0001F525", "\U0001F92F", "\U0001F633", "\U0001F92B", "\U0001F4B0"]  # 🔥 🤯 😳 🤫 💰
+
+
+def emoji_fix(hook):
+    """A hook emoji that does not render or draws narrow (reads as a small box) is swapped for the first
+    round fallback that passes the same glyph test - a mechanical fix, not a judgement. Returns (hook, note)."""
+    emo = re.sub(r"[\w\s'?!.,:;&$%/-]", "", hook)
+    if not emo:
+        return hook, ""
+    problems = emoji_check(hook)
+    if not problems:
+        return hook, ""
+    for e in ROUND_FALLBACKS:
+        if not emoji_check(hook.replace(emo, e, 1)):
+            note = (f"HOOK EMOJI auto-swapped {emo} -> {e} ({problems[0].split(':')[0]}: the glyph draws narrow or empty "
+                    f"in the hook font). Tell the owner with the pick; they can pick another.")
+            return hook.replace(emo, e, 1), note
+    return hook, f"HOOK: {problems[0]}"
+
+
 def emoji_check(hook):
     """The hook's emoji as the build draws it (emoji_align): an empty glyph or a narrow one (📱 reads as a small box)."""
     import emoji_align
@@ -738,6 +759,7 @@ def main():
     if short and "TOO SHORT" not in {x.upper() for x in a.accept}:
         fm.fail(f"pick #{a.pick} is not offered as-is: {short[0]} (or --accept \"TOO SHORT\" after the owner decides)")
     hook = (a.hook or script["hook"]).strip()
+    hook, emoji_note = emoji_fix(hook)
     name = f"{re.sub(r'[^a-z0-9]+', '_', script['name'].lower()).strip('_')[:20] or 'clip'}_r{script['rank']}"  # = topic_scan's
     out_dir = campaign / "previews" / "clips"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -745,22 +767,35 @@ def main():
     if a.redo:
         for s in STEPS[STEPS.index(a.redo):]:
             R.state["steps"].pop(s, None)
-    if R.state.get("hook") not in (None, hook) or R.state.get("title") != a.title or R.state.get("accept", []) != a.accept:  # a new hook/title = a new plan
+    if R.state.get("hook") not in (None, hook) or R.state.get("title") != a.title:  # a new hook/title = a new plan
         for s in STEPS[STEPS.index("plan"):]:
+            R.state["steps"].pop(s, None)
+    elif R.state.get("accept", []) != a.accept:  # owner accepted check groups: KEEP the plan, redo only the checks
+        for s in STEPS[STEPS.index("checks"):]:
             R.state["steps"].pop(s, None)
     if a.dry:
         for s in STEPS[STEPS.index("build"):]:
             R.state["steps"].pop(s, None)
     R.state.update(hook=hook, title=a.title, accept=a.accept, topics=str(topics), pick=a.pick, started=R.state.get("started") or time.strftime("%m-%d %H:%M"))
+    R.state["runs"] = R.state.get("runs", 0) + 1
+    if R.state["runs"] > 4:  # owner 2026-11-29: fix everything in ONE plan edit, max 2 renders, then the owner
+        fm.fail("LOOP CAP: this pick already needed 4 make_clip runs. STOP iterating - hand the report to the "
+                "owner and say what is left. More runs only burn usage (measured 12-05: x13 runs, v22 builds).")
     R.save()
     fm.say(f"make_clip {campaign.name}: pick #{a.pick} {script['name']} -> {name}\n  hook: {hook}")
     import campaign as card_tool
     card = card_tool.load_card(campaign) or fm.fail("no campaign card")
     src_title = next((d.get("title", "") for d in data.get("sources", []) if script.get("source_url", "")[-11:] in d.get("url", "")), "")
-    human = []
+    human = [emoji_note] if emoji_note else []
+
+    def line_cut_pieces():
+        """The pieces the LINES say (the truth after a hand line edit); [] when the lines carry none."""
+        return [list(map(float, p)) for ln in (script.get("lines") or []) for p in (ln.get("cut_pieces") or [])]
 
     def align():
-        if (script.get("cut") or {}).get("pieces"):
+        lp = line_cut_pieces()
+        if (script.get("cut") or {}).get("pieces") and \
+                (not lp or lp == [list(map(float, p)) for p in script["cut"]["pieces"]]):
             return {"skipped": "the pick already has its exact word cut"}
         code, text = R.tool("align", "topic_scan.py", campaign.name, "--align", topics, "--pick", a.pick)
         data.update(json.loads(topics.read_text(encoding="utf-8")))
@@ -776,8 +811,8 @@ def main():
 
     def do_cut():
         side = clip.with_suffix(".json")
-        same = side.is_file() and [list(map(float, p)) for p in json.loads(side.read_text(encoding="utf-8"))["scenes"]] == \
-            [list(map(float, p)) for p in cut["pieces"]]
+        expected = line_cut_pieces() or [list(map(float, p)) for p in cut["pieces"]]
+        same = side.is_file() and [list(map(float, p)) for p in json.loads(side.read_text(encoding="utf-8"))["scenes"]] == expected
         import context_clip
         if clip.is_file() and same and not context_clip.frame_gaps(clip):
             return {"clip": str(clip), "skipped": "clip exists with the same pieces"}
@@ -830,8 +865,8 @@ def main():
         draft = json.loads(Path(R.state["steps"]["brief"]["draft"]).read_text(encoding="utf-8"))
         broll = json.loads(Path(R.state["steps"]["broll"]["broll"]).read_text(encoding="utf-8"))
         plan = make_plan(campaign, card, script, cut, broll, draft["clips"][0], c, hook, a.title, src_title)
-        plan_file.write_text(json.dumps({"template": "T15", "style": "S8", "look": False, "clips": [plan]}, indent=2, ensure_ascii=False),
-                             encoding="utf-8")
+        plan_file.write_text(json.dumps({"template": "T15", "style": "S8", "look": False, "version": 1,
+                                         "clips": [plan]}, indent=2, ensure_ascii=False), encoding="utf-8")
         return {"plan": str(plan_file), "notes": plan["make_clip_notes"], "emoji": emoji_check(hook)}
 
     R.step("plan", do_plan)
@@ -839,10 +874,13 @@ def main():
     human += [n for n in R.state["steps"]["plan"].get("notes", []) if n.startswith(("HUMAN", "LOOK"))]
 
     def load_plan():
-        return json.loads(plan_file.read_text(encoding="utf-8"))
+        text = plan_file.read_text(encoding="utf-8")
+        return plan_schema.validate_or_die(json.loads(text), plan_file, text)  # a hand edit is checked HERE
 
     def save_plan(saved):
+        v = plan_schema.bump(saved)
         plan_file.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
+        fm.say(f"plan v{v} saved: {plan_file.name}")  # readback: every save is visible, a dropped edit too
 
     def do_checks():
         log = []
@@ -909,6 +947,9 @@ def main():
         return
 
     def do_build():
+        if R.state.get("builds", 0) >= 2:  # owner 2026-11-29 HARD: max 2 renders per clip, then the owner
+            fm.fail("MAX RENDERS (2) reached for this clip: the owner takes it from here. Do NOT rebuild or "
+                    "hand-edit the plan again - collect what is wrong and tell the owner.")
         R.state["builds"] = R.state.get("builds", 0) + 1
         skip = ["--skip-prebuild"] if R.state.get("checks_last", {}).get("skip_prebuild") else []  # only accepted groups failed
         code, text = R.tool(f"build{R.state['builds']}", "edit_template.py", campaign.name, "T15", clip, "--plan", plan_file,
