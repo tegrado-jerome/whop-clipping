@@ -1159,8 +1159,15 @@ def run(plan, clip, layout, gem=None, t0=0.0, listen=True, card=None, caption_si
                 res["SHOT CHECK"] = [f"shots not measured ({str(e)[:100]})"]
         if not t15 or song:
             return res, {"length_s": round(length, 2), **density(events, beats, length)}
-        rng = tuple(layout["broll_check"].get("piece", [1.2, 1.9]))
-        res["B-ROLL CHECK"] = broll_check(events, length, kept, layout["broll_check"], spans)
+        preset = (card or {}).get("edit_preset") or {}
+        required = preset.get("require_broll", (card or {}).get("require_broll"))
+        optional = full.get("broll_optional") is True and not required
+        rules = layout["broll_check"]
+        rng = tuple(rules.get("piece", [1.2, 1.9]))
+        if optional:
+            rules = dict(rules, share=[0, rules.get("share", [0, 0.5])[1]])
+        res["B-ROLL CHECK"] = [line for line in broll_check(events, length, kept, rules, spans)
+                               if not (optional and line.startswith("no b-roll"))]
         res["B-ROLL CHECK"] += piece_scan(events, rng, spans, fixes)
         for e in events:  # pieces outside 1.2-1.9 s: the exact duration that also ends on a word start
             hi = min(rng[1], float(e.get("max_dur_s") or rng[1]))
@@ -1179,7 +1186,7 @@ def run(plan, clip, layout, gem=None, t0=0.0, listen=True, card=None, caption_si
             fixes.append(("event", cuts[-1]["_i"], "duration_s", round(last + J_CUT_S - cuts[-1]["t"], 2)))
         res["TIMING CHECK"] = timing_check(full, events, beats, kept, length, spans, rng, fixes)
         res["SOUND CLASH"] = clash_check(full, events, beats, length, spans, fixes, clip["words"])
-        if layout.get("density_per_10s"):
+        if layout.get("density_per_10s") and not optional:
             res["DENSITY CHECK"] = density_check(events, beats, length, layout["density_per_10s"], layout.get("sfx_per_10s"))
         if clip.get("raw_words") is not None:  # a hand-set word Whisper never heard: often the other voice ('Mhm' set as 'And')
             res["JOIN LISTEN"] = [

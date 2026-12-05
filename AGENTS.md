@@ -1,40 +1,22 @@
-# Whop Clipping — Operator Card (Low-Model-Safe Default)
+# Whop Clipping Operator Card
 
-> **CRITICAL — NEVER FAIL THIS: AFTER EVERY UPLOAD, SUBMIT TO CONTENT REWARDS IMMEDIATELY.**
-> An upload is **NEVER** done until you: (1) run `python campaign.py live "<campaign>" <url>`, (2) submit `<url>` to Content Rewards immediately (`python cr_submit.py "<campaign>" <url>` or Browser MCP in the same profile), (3) verify it appears on `/c/submissions`, and (4) run `python campaign.py log "<campaign>" submitted <url>`. **NEVER wait to be asked, NEVER end your turn, and NEVER start another upload while a live clip is unsubmitted.**
+For read-only audits of existing submissions or analytics, the 5-Step Loop below does not apply: it is for producing and uploading clips. Audit work does not require source-video links, a claim, or `ops.py next`. Upload and campaign safety rules still apply to any posting work.
 
-You are the terminal operator of a scripted pipeline. **Code enforces the rules; Gemini + the owner handle taste; you run the printed commands and relay output verbatim.**
-- Full rules reference (code edits / new campaign onboarding only): `docs/rules-reference.md`
-- Runbook: `docs/runbook.md` | Tool options & plan keys (never grep `.py` files): `docs/tools-cheatsheet.md`
+**Every upload must be submitted immediately and verified on Content Rewards before another upload starts.**
 
-## The 5-Step Loop (Every Session)
-1. **Ask the state machine:** `python ops.py next "<campaign>" --by <label>`
-2. **Run ONLY the command it prints.** If it prints `STOP` or `WAIT`, relay it verbatim and stop.
-3. **Relay output cleanly:** Show the owner ONLY the requested block (`topic_scan` picks, or `make_clip` Review Card / `HUMAN:` items). Never invent facts.
-4. **Record the owner's decision:**
-   - Pick/hook/accept: `python ops.py task "<campaign>" --pick N --hook "..." [--accept CHECK] [note]`
-   - Owner tweak to a plan: `python plan_edit.py "<plan.json>" <flags> --autofix "<campaign>" "<clip.mp4>"` then rerun `make_clip.py`.
-   - Final approved: `python campaign.py log "<campaign>" final "<mp4>"` then `python ops.py channels "<campaign>"`
-5. **Repeat `ops.py next`** until the clip is live **AND immediately submitted + verified on Content Rewards** (`campaign.py log "<campaign>" submitted <url>`), then `python ops.py done "<campaign>"` (blocked in code if any live upload is unsubmitted).
+1. Paste the campaign link or name. Read all of its rules and use its approved source links. Start or resume with `python ops.py next "<campaign>" --by <label>`. Use the same label when switching coding agents on the same job.
+2. Run the command it prints. On WAIT or STOP, relay the relevant lines. When asked for a decision, show one moment with its hook options and speaker dialogue, the review card, or eligible channels.
+3. Wait for the owner to say edit. Use the shown hook unless they choose another. The owner approves the final and confirms the channel. Record each decision with the command shown by `ops.py next`. Use `--broll` on the pick only if requested. Campaigns that require it can set `edit_preset.require_broll`.
+4. YouTube requires a verified US VPN IP. Run the IP check before opening upload or attaching the video, and again immediately before pressing Publish. Use the approved channel's own Chrome profile. After publishing, run the printed `ops.py live` command with the URL immediately. It records the upload and submits it. Keep the VPN on until one minute after Publish.
+5. Follow `ops.py next` to finish the verified task. If automatic submission fails because the agent profile isn't joined, use the signed-in browser. Verify the exact URL on `/c/submissions`, then run `python campaign.py log "<campaign>" submitted "<url>" --verified`. Stop on CAPTCHA or unusual activity.
 
-## Hard STOP Rules (Never Break)
-1. **Campaign rules win:** `<campaign>/card.json` + live Content Rewards page > this file. Never edit/delete `campaign-rules/` or `resource-materials/`.
-2. **NEVER hand-edit plan JSON or write `tmp_*.py` scripts:** Always use `python plan_edit.py <plan.json> ...` (UTF-8, schema-validated, versioned). Max 2 renders per clip (enforced in code).
-3. **NEVER pop out a non-final video:** Always pass `--no-open`. Open ONLY a checked final for owner review.
-4. **NEVER pick a channel or upload on your own:** Always run `python ops.py channels "<campaign>"`, propose 1–2 niche channels, and WAIT for the owner's explicit channel OK. Drive each channel ONLY in its own Chrome profile (`jeromeclipping01`, `02`, `03`; NEVER `Jerome Main`).
-5. **IP check FIRST + VPN window:** Run `python campaign.py ip "<campaign>"` BEFORE opening Studio/upload AND right before clicking Publish. Wrong country or lookup error = STOP and tell the owner. Keep VPN on until 1 min after Publish.
-6. **UPLOAD = IMMEDIATE CR SUBMIT:** See banner above — `ops.py next` and `ops.py done` both hard-block until `campaign.py log "<campaign>" submitted <url>` is logged.
-7. **Moments come from Gemini only:** Run `gemini_watch.py` + `topic_scan.py` (free key in `secrets/gemini_key.txt`; never print secrets). Never invent moments from scratch or bypass CAPTCHAs/anti-bot checks.
-8. **Code/tool edits:** Only when `python tools_lock.py check` = OK, and MUST pass `python tests/test_plan.py` + `python tests/test_edit.py`.
+## Rules
 
-## Command Surface
-| Job | Command |
-|---|---|
-| Next step | `python ops.py next "<campaign>" --by <label>` |
-| Record pick/hook/accept | `python ops.py task "<campaign>" --pick N --hook "..." [--accept CHECK]` |
-| Tweak a plan safely | `python plan_edit.py "<plan.json>" --show` / `--hook` / `--word-fix` / `--drop-broll` / `--no-broll` / `--music` / `--reframe` / `--autofix` |
-| Build one clip end-to-end | `python make_clip.py "<campaign>" <topics.json> --pick N [--hook "..."]` (background) |
-| List channels & upload cmds | `python ops.py channels "<campaign>"` |
-| Pre-upload gate | `python campaign.py check "<campaign>" <mp4> --title "..." --description "..." --channel "<ch>" --channel-confirmed` |
-| Live check + CR submit | `python cr_submit.py "<campaign>" <url>` then `python campaign.py log "<campaign>" submitted <url>` |
-| Status / Economics / Retro | `python progress.py` / `python passrate.py` / `python retro.py "<campaign>"` |
+- The approved campaign card and live Content Rewards rules take priority. Never edit or delete `campaign-rules/` or `resource-materials/`.
+- Run `plan_edit.py` for owner-requested plan changes. Never hand-edit plans or write `tmp_*.py`. Return to `ops.py next` after a tweak. Maximum two renders per clip.
+- Use `--no-open` for non-final videos. Only open a checked final for owner review.
+- Never choose a channel or publish without explicit owner approval. Use `jeromeclipping01`, `02` or `03` as listed by the tool, never Jerome Main. Wrong country or IP lookup error means STOP.
+- The scan uses Gemini video moments and Whisper matches. Never invent moments, print credentials or bypass anti-bot checks.
+- Before editing tools, run `python tools_lock.py check`. Tool changes require `python tests/test_plan.py` and `python tests/test_edit.py` to pass.
+
+[Runbook](docs/runbook.md) ? [Command options](docs/tools-cheatsheet.md) ? [Full rules for code edits and campaign onboarding](docs/rules-reference.md)

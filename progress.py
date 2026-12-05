@@ -14,7 +14,6 @@ import time
 from pathlib import Path
 
 FILE = Path(os.environ.get("EDITS_DIR", Path.home() / "Videos" / "whop-clipping")) / "progress.txt"
-KEEP = 400  # lines kept (the file never grows past this)
 
 
 def log(campaign, step, n=None, m=None):
@@ -22,9 +21,8 @@ def log(campaign, step, n=None, m=None):
     count = f" {n}/{m}" if n is not None and m is not None else ""
     try:
         FILE.parent.mkdir(parents=True, exist_ok=True)
-        lines = FILE.read_text(encoding="utf-8").splitlines()[-KEEP:] if FILE.is_file() else []
-        lines.append(f"{time.strftime('%m-%d %H:%M:%S')} {name} {step}{count}")
-        FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        with FILE.open("a", encoding="utf-8") as handle:
+            handle.write(f"{time.strftime('%m-%d %H:%M:%S')} {name} {step}{count}\n")
     except OSError:  # a busy file must never stop a build
         pass
 

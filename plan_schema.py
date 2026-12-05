@@ -32,7 +32,7 @@ CLIP_KEYS = {
     # layouts.json plan_defaults (merged into the plan at build)
     "captions", "cut_pauses_over_s", "punch_scale", "hook_stays", "density_per_10s",
     # seen in real plans / written by make_clip.py
-    "level_note", "fade_out_s", "make_clip_notes",
+    "level_note", "fade_out_s", "make_clip_notes", "broll_optional",
 }
 EVENT_KEYS = {
     "type", "time", "duration_s", "sync_word", "why", "copies", "file", "source_time", "subject_x",
@@ -71,6 +71,8 @@ def validate(plan):
         for k in c:
             if k not in CLIP_KEYS:
                 out.append(f"unknown key '{k}' in clip {i} (valid clip keys: {', '.join(sorted(CLIP_KEYS))})")
+        if "broll_optional" in c and not isinstance(c["broll_optional"], bool):
+            out.append("'broll_optional' must be true or false")
         for k in NUMERIC_CLIP & set(c):
             if isinstance(c[k], (str, bool)) and not isinstance(c[k], (int, float)):
                 out.append(f"'{k}' must be a number, got {c[k]!r} (a hand edit wrote a string)")

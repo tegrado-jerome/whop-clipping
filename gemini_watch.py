@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KEY = os.path.join(ROOT, "secrets", "gemini_key.txt")
 USAGE = os.path.join(ROOT, "secrets", "gemini_usage.json")
-MODEL = "gemini-3.5-flash-lite"
+MODEL = os.environ.get("GEMINI_WATCH_MODEL", "gemini-3.5-flash-lite")
 DAILY_STOP = 450
 PROMPT = (
     "You watch and listen to this video chunk (a piece of a longer video). "
@@ -37,17 +37,19 @@ def pacific_day():
 
 
 def bump_usage(n=1):
-    try:
-        u = json.load(open(USAGE))
-    except Exception:
-        u = {}
-    if u.get("day") != pacific_day():
-        u = {"day": pacific_day(), "n": 0}
-    if u["n"] + n > DAILY_STOP:
-        sys.exit(f"STOP: {u['n']} Gemini requests used today (limit 500, stop at {DAILY_STOP}). Try tomorrow.")
-    u["n"] += n
-    json.dump(u, open(USAGE, "w"))
-    return u["n"]
+    from pathlib import Path
+    from tools_lock import atomic_write, exclusive
+    path = Path(USAGE)
+    with exclusive(Path(ROOT) / ".cache" / "gemini-usage.lock", wait=True):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        u = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        if u.get("day") != pacific_day():
+            u = {"day": pacific_day(), "n": 0}
+        if u["n"] + n > DAILY_STOP:
+            sys.exit(f"STOP: {u['n']} Gemini requests used today (limit 500, stop at {DAILY_STOP}). Try tomorrow.")
+        u["n"] += n
+        atomic_write(path, json.dumps(u))
+        return u["n"]
 
 
 def duration(path):
@@ -64,7 +66,10 @@ def cut(path, start, length, out):
 
 def call(parts):
     """ONE Gemini request (callers count it with bump_usage()); returns the parsed JSON or {"error": ...}."""
-    key = open(KEY).read().strip()
+    from pathlib import Path
+    key = (Path(KEY).read_text(encoding="utf-8").strip() if Path(KEY).is_file() else "") or os.getenv("GEMINI_API_KEY", "")
+    if not key:
+        sys.exit("STOP: configure Gemini before scanning.")
     body = {
         "contents": [{"parts": parts}],
         "generationConfig": {"responseMimeType": "application/json", "mediaResolution": "MEDIA_RESOLUTION_LOW"},
@@ -137,7 +142,13 @@ def verify(moments, words, off):
         qs = " ".join(q)
         best, bi = 0.0, 0
         n = len(q)
+        claimed_start = mmss(m.get("start"))
+        claimed_end = mmss(m.get("end"))
         for i in range(0, len(texts) - n + 1):
+            if claimed_start is not None and words[i][1] < claimed_start - 20:
+                continue
+            if claimed_end is not None and words[i + n - 1][2] > claimed_end + 20:
+                break
             r = difflib.SequenceMatcher(None, qs, " ".join(texts[i:i + n])).ratio()
             if r > best:
                 best, bi = r, i
@@ -158,25 +169,39 @@ def main():
     a.add_argument("--end", type=float, default=0)
     a.add_argument("--chunk", type=float, default=2100)
     a.add_argument("--ask", default="")
+    a.add_argument("--out", help="save verified moments and source metadata for topic_scan")
+    a.add_argument("--source-url", help="source link for the downloaded video")
     a = a.parse_args()
     end = a.end or duration(a.video)
     t = a.start
-    tmp = tempfile.mkdtemp()
-    while t < end:
-        length = min(a.chunk, end - t)
-        out = os.path.join(tmp, "c.mp4")
-        cut(a.video, t, length, out)
-        while os.path.getsize(out) > 14_000_000 and length > 120:  # inline limit ~20 MB after base64
-            length /= 2
+    moments, requests = [], 0
+    with tempfile.TemporaryDirectory() as tmp:
+        while t < end:
+            length = min(a.chunk, end - t)
+            out = os.path.join(tmp, "c.mp4")
             cut(a.video, t, length, out)
-        n = bump_usage()
-        res = ask(out, t, a.ask)
-        if isinstance(res, list):
+            while os.path.getsize(out) > 14_000_000 and length > 120:
+                length /= 2
+                cut(a.video, t, length, out)
+            n = bump_usage()
+            requests += 1
+            res = ask(out, t, a.ask)
+            if not isinstance(res, list):
+                sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
             res = verify(res, transcript(out), t)
-        print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
-        t += length
-        if t < end:
-            time.sleep(5 + (n % 4))  # stay under 15 requests/min, uneven gap
+            moments.extend(m for m in res if m["verified"])
+            print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
+            t += length
+            if t < end:
+                time.sleep(5 + (n % 4))
+    if a.out:
+        from pathlib import Path
+        from tools_lock import atomic_write
+        source = Path(a.video).resolve()
+        stat = source.stat()
+        atomic_write(Path(a.out), json.dumps({"source": str(source), "url": a.source_url,
+                     "size": stat.st_size, "mtime_ns": stat.st_mtime_ns,
+                     "moments": moments, "requests": requests}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

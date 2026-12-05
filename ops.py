@@ -16,6 +16,8 @@ submitted to Content Rewards BEFORE anything else; max 2 renders per clip (make_
 never hand-edit plan JSON (plan_schema fails on any bad key); never poll - check once when useful.
 """
 import argparse
+import hashlib
+import subprocess
 import json
 import re
 import sys
@@ -25,6 +27,10 @@ from pathlib import Path
 import campaign as card_tool
 import find_moments as fm
 import tools_lock
+
+
+def task_lock(campaign):
+    return ROOT / '.cache' / 'workflow' / campaign.name / 'task.lock'
 
 ROOT = Path(__file__).resolve().parent
 
@@ -99,17 +105,8 @@ def cmd_channels(campaign):
             flag = " [FULL]" if n >= 3 else (" [CHECK CAP]" if n == 2 else "")
             mark = " *default*" if default_yt and default_yt.lower() == ch.lower() else ""
             say(f"  {ch}{mark} | {prof} | {n}{flag}")
-    say("",
-        "RELAY to the owner: propose the best 1-2 niche channels from above and WAIT for their explicit OK.",
-        "AFTER owner confirms <CHANNEL> (and BEFORE opening Studio or uploading):",
-        f'  1. python campaign.py ip "{campaign.name}"',
-        f'  2. python campaign.py check "{campaign.name}" "<FINAL_MP4>" --title "<TITLE>" --description "<DESC>" --channel "<CHANNEL>" --channel-confirmed',
-        f'  3. Upload via Studio in that channel\'s Chrome profile (or: python publish.py "{campaign.name}" --youtube "<FINAL_MP4>" --channel-confirmed)',
-        f'  4. MANDATORY IMMEDIATELY ONCE LIVE (NEVER FAIL THIS, NEVER END TURN BEFORE THIS):',
-        f'     python campaign.py live "{campaign.name}" "<LIVE_URL>"',
-        f'     python cr_submit.py "{campaign.name}" "<LIVE_URL>"',
-        f'     python campaign.py log "{campaign.name}" submitted "<LIVE_URL>"',
-        '     Then verify on /c/submissions BEFORE ending your turn or starting another upload.')
+    say("Propose 1?2 eligible channels and wait for owner approval.",
+        f'After approval: python ops.py channel "{campaign.name}" --by <label> --channel "<channel>"')
 
 
 def say(*lines):
@@ -142,8 +139,10 @@ def read_claim(campaign):
     if not f.is_file():
         return None
     try:
-        return json.loads(f.read_text(encoding="utf-8"))
-    except ValueError:
+        claim = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(claim.get("by"), str) and isinstance(claim.get("time"), (float, int)):
+            return claim
+    except (ValueError, AttributeError):
         return None  # corrupt = treat as unclaimed
 
 
@@ -157,150 +156,315 @@ def newest_topics(campaign):
     return files[-1] if files else None
 
 
+def save_task(campaign, task):
+    tools_lock.atomic_write(task_file(campaign), json.dumps(task, indent=2, ensure_ascii=False))
+
+
+def scan_path(campaign, path):
+    directory = (campaign / "previews" / "topics").resolve()
+    candidate = (directory / path).resolve()
+    if candidate.parent != directory or candidate.suffix != ".json" or not candidate.is_file():
+        fm.fail("STOP: choose a saved topics JSON filename from this campaign.")
+    return candidate
+
+
+def fingerprint(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest() if hasattr(hashlib, "file_digest") else hashlib.sha256(handle.read()).hexdigest()
+
+
+def script_id(script):
+    # Alignment can add timing data to the same scan. Pin the source and editorial choice.
+    fields = [script.get(k) for k in ("source_url", "name", "rank", "hook")]
+    fields += [[line.get(k) for k in ("text", "source_start_s", "source_end_s")]
+               for line in script.get("lines", [])]
+    return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def cmd_task(campaign, a):
-    if claimed_by_other(campaign, "task-writer"):
-        say(f"STOP: {campaign.name} is claimed by another session - ask the owner before scoping work on it.")
-        return
-    t = {"time": time.strftime("%m-%d %H:%M"), "pick": a.pick, "hook": a.hook, "title": a.title,
-         "accept": a.accept, "note": " ".join(a.rest).strip()}
-    task_file(campaign).write_text(json.dumps(t, indent=2, ensure_ascii=False), encoding="utf-8")
-    say(f"Scope card saved for {campaign.name}: " + json.dumps(t, ensure_ascii=False),
-        "Now run:  python ops.py next \"" + campaign.name + "\"")
+    if claimed_by_other(campaign, a.by):
+        fm.fail(f"STOP: {campaign.name} is claimed by another session.")
+    previous = load_task(campaign) or {}
+    if previous.get("url"):
+        fm.fail("STOP: finish the recorded upload before changing the task.")
+    if previous.get("job") and a.scan and a.scan != previous["scan"]:
+        fm.fail("STOP: this task already has an approved scan. Finish it before starting another.")
+    topics = scan_path(campaign, previous.get("scan", a.scan or "")) if previous.get("scan") or a.scan else None
+    if topics is None:
+        fm.fail("STOP: record the exact scan filename shown with the owner's pick using --scan.")
+    pick = a.pick if a.pick is not None else previous.get("pick")
+    script = next((s for s in json.loads(topics.read_text(encoding="utf-8"))["scripts"] if s["rank"] == pick), None)
+    if script is None:
+        fm.fail("STOP: that pick is missing from the approved scan.")
+    if previous.get("job") and (pick != previous["pick"] or script_id(script) != previous["script_id"]):
+        fm.fail("STOP: this task already has a different approved pick.")
+    job = hashlib.sha256(f"{topics.name}:{script_id(script)}".encode()).hexdigest()[:16]
+    t = {**previous, "scan": topics.name, "script_id": script_id(script), "job": job, "pick": pick,
+         "hook": a.hook if a.hook is not None else previous.get("hook"),
+         "title": a.title if a.title is not None else previous.get("title"),
+         "accept": list(dict.fromkeys([*previous.get("accept", []), *a.accept])),
+         "broll": a.broll if a.broll is not None else previous.get("broll", False),
+         "note": " ".join(a.rest).strip() or previous.get("note", "")}
+    if any(t[k] != previous.get(k) for k in ("hook", "title", "accept", "broll")):
+        for key in ("final", "final_digest", "channel"):
+            t.pop(key, None)
+    save_task(campaign, t)
+    say(f"Saved pick #{pick} from {topics.name} (job {job}).")
 
 
-def cmd_done(campaign, by="task-writer"):
-    if claimed_by_other(campaign, by):
-        say(f"STOP: {campaign.name} is claimed by another session - ask the owner before clearing its scope card.")
-        return
+def cmd_done(campaign, by="session"):
     un = card_tool.unsubmitted_live(campaign)
     if un:
-        say(f"STOP: CANNOT finish {campaign.name} — {len(un)} LIVE upload(s) NOT submitted to Content Rewards yet!",
-            "HARD RULE (NEVER FAIL THIS): submit to Content Rewards IMMEDIATELY after every upload:")
-        for url in un:
-            say(f'  RUN:  python cr_submit.py "{campaign.name}" {url}',
-                f'  THEN: python campaign.py log "{campaign.name}" submitted {url}',
-                "  THEN: verify on /c/submissions, then rerun ops.py done.")
+        say(f"STOP: CANNOT finish {campaign.name} while Content Rewards verification is outstanding.",
+            f'RUN: python cr_submit.py "{campaign.name}" "{un[0]}"')
         return
-    if task_file(campaign).is_file():
+    if claimed_by_other(campaign, by):
+        say(f"STOP: {campaign.name} is claimed by another session.")
+        return
+    t = load_task(campaign)
+    if t and not t.get("url"):
+        say("STOP: this task has no recorded upload. Use ops.py live after publishing.")
+        return
+    if t:
+        directory = campaign / "previews" / "clips"
+        directory.mkdir(parents=True, exist_ok=True)
+        tools_lock.atomic_write(directory / f'{t["job"]}_completed.json',
+                                json.dumps(t, indent=2, ensure_ascii=False))
         task_file(campaign).unlink()
         say(f"Scope card cleared for {campaign.name}.")
     else:
         say(f"No scope card on {campaign.name}.")
-    say(f"Next:  python ops.py next \"{campaign.name}\"")
+    claim = read_claim(campaign)
+    if claim and claim.get("by") == by:
+        (campaign / ".claim").unlink(missing_ok=True)
 
 
-def cmd_next(campaign, by):
-    # 1. the claim: no session works an owned campaign
-    c = read_claim(campaign)
-    if c and c.get("by") != by and time.time() - c.get("time", 0) < card_tool.CLAIM_HOURS * 3600:
-        say(f"STOP: {campaign.name} is claimed by '{c['by']}' since "
-            f"{time.strftime('%H:%M', time.localtime(c['time']))} - ask the owner; do not work on it.")
-        return
-    if not c:
-        say(f'RUN:  python campaign.py claim "{campaign.name}" --by {by}',
-            "       (it prints status.md; a claim WARNING means stop and ask the owner)",
-            f'THEN:  python ops.py next "{campaign.name}" --by {by}')
-        return
-    # 2. the card: drafted, approved, fresh against the live page
-    card = card_tool.load_card(campaign)
-    if not card:
-        say(f'RUN:  python campaign.py card "{campaign.name}"',
-            "       then show the owner the card summary; approve ONLY after their ok, then:")
-        return
-    if not card.get("approved_by_owner"):
-        say("STOP: the card is not approved by the owner yet. Show them the card summary;",
-            '      after their ok run:  python campaign.py approve "' + campaign.name + '"')
-        return
-    age_h = (time.time() - card.get("live_checked_at", 0)) / 3600
-    if age_h > card_tool.LIVE_HOURS:
-        say("RUN (the ONE browser step, read-only): read the LIVE Content Rewards campaign page",
-            "     (Browser MCP, the session's profile) + any new agency message; update the card if a rule changed;",
-            '     a changed POSTING rule = tell the owner first, they approve again, then:',
-            f'     python campaign.py live-checked "{campaign.name}" <what changed>')
-        return
-    # 3. a live upload is submitted to Content Rewards BEFORE anything else (owner 12-05, HARD)
+def cmd_next(campaign, by, pick=None):
     un = card_tool.unsubmitted_live(campaign)
     if un:
-        for url in un:
-            say(f"RUN:  python cr_submit.py \"{campaign.name}\" {url}",
-                f'      then:  python campaign.py log "{campaign.name}" submitted {url}',
-                "      then verify on /c/submissions. NEVER start another upload or step first (owner 12-05).")
+        say(f'RUN: python cr_submit.py "{campaign.name}" "{un[0]}"')
         return
-    # 4. a tool run in progress: wait, never poll
-    busy = tools_lock.busy()
-    mine = [d for d in busy if str(campaign) in d.get("campaign", "")]
+    c = read_claim(campaign)
+    if not c or time.time() - c.get("time", 0) >= card_tool.CLAIM_HOURS * 3600:
+        say(f'RUN: python campaign.py claim "{campaign.name}" --by "{by}"')
+        return
+    if c.get("by") != by:
+        say(f"STOP: {campaign.name} is claimed under label '{c['by']}'. Use that label only when taking over the same session.")
+        return
+    card = card_tool.load_card(campaign)
+    if not card:
+        say(f'RUN: python campaign.py card "{campaign.name}"')
+        return
+    mine = [d for d in tools_lock.busy() if str(d.get("campaign", "")).lower() in
+            (str(campaign).lower(), campaign.name.lower())]
     if mine:
-        say(f"WAIT: {mine[0]['what']} is running (pid {mine[0]['pid']}, since "
-            f"{time.strftime('%H:%M', time.localtime(mine[0]['since']))}).",
-            "      Collect its result when it finishes (one progress.py check when useful); do not poll,",
-            "      do not start a second build of the same campaign.")
+        say(f"WAIT: {mine[0]['what']} is running (pid {mine[0]['pid']}).")
         return
-    # 5. the owner's scope card = the exact clip to build
     t = load_task(campaign)
-    topics = newest_topics(campaign)
-    if t and t.get("pick") and topics:
-        parts = [f'python make_clip.py "{campaign.name}" "{topics.relative_to(campaign).as_posix()}" --pick {t["pick"]}']
-        if t.get("hook"):
-            parts.append(f'--hook "{t["hook"]}"')
-        if t.get("title"):
-            parts.append(f'--title "{t["title"]}"')
-        for acc in t.get("accept") or []:
-            parts.append(f'--accept "{acc}"')
-        say("RUN:  " + " ".join(parts) + "     (background; it caps itself: 4 runs, 2 renders, then it stops)",
-            f"SCOPE: {t['note'] or 'the owner picked #' + str(t['pick'])}",
-            "TWEAKS: if the owner asks for a plan fix, NEVER edit JSON by hand — run:",
-            f'        python plan_edit.py "{campaign.name}/previews/clips/plan_<clip>.json" --show   (then apply flags + rerun make_clip)',
-            "RELAY: its report's HUMAN items to the owner, one block, nothing added.",
-            "NEVER: hand-edit the plan JSON (ops rails fail unknown keys), rerun checks without a change,",
-            "       or pick a channel yourself.")
+    cmd = f'python ops.py {{}} "{campaign.name}" --by "{by}"'
+    if t and not t.get("job"):
+        say("STOP: legacy task has no pinned scan. Confirm the original pick and resave with --scan.")
         return
-    if t and not t.get("pick"):
-        say("SCOPE (owner): " + (t.get("note") or ""), "The pick number is missing:",
-            f'RUN:  python ops.py task "{campaign.name}" --pick N [note]')
+    if t and t.get("url"):
+        say("RUN: " + cmd.format("done"))
         return
-    # 6. no scan yet: the exact starter commands
-    if not topics:
-        vids = campaign / "resource-materials" / "videos.txt"
-        first = vids.read_text(encoding="utf-8").strip().splitlines()[0] if vids.is_file() and \
-            vids.read_text(encoding="utf-8").strip() else ""
-        if t and t.get("pick"):
-            say(f"SCOPE CARD WAITING (pick {t['pick']}) but there is no topics scan to build from yet.")
-        if first:
-            out_tpl = f"{campaign.name}/resource-materials/%(title).80s [%(id)s].%(ext)s"
-            say(f'RUN:  yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o "{out_tpl}" "{first}"',
-                '      then:  python gemini_watch.py "<downloaded episode>"   (background; free key, no VPN)',
-                f'      then:  python topic_scan.py "{campaign.name}"        (code gate + Whisper picks the top 3)')
+    if t and t.get("final"):
+        if not final_current(campaign, t):
+            say("RUN: " + cmd.format("build"))
+        elif not t.get("channel"):
+            say("RUN: " + cmd.format("channels"))
         else:
-            say(f"STOP: add the episode link(s) to {campaign.name}/resource-materials/videos.txt first, then rerun ops.py next.")
+            outstanding = card_tool.pending_uploads(campaign.parent)
+            if outstanding:
+                other, url = outstanding[0]
+                say(f'UPLOAD WAIT: verify the outstanding Content Rewards submission first.',
+                    f'RUN: python cr_submit.py "{other}" "{url}"')
+                return
+            if time.time() - card.get("live_checked_at", 0) >= card_tool.LIVE_HOURS * 3600:
+                say("RUN: check all live campaign rules before uploading.",
+                    f'After checking them, run python campaign.py live-checked "{campaign.name}" <what changed>.')
+                return
+            channel = t["channel"]
+            profile = next(p for p, names in PROFILE_CHANNELS.items() if channel in names)
+            state = task_state(campaign, t)
+            plan = json.loads(Path(state["steps"]["plan"]["plan"]).read_text(encoding="utf-8"))["clips"][0]
+            say(f'NEXT: run the IP and campaign upload check for "{channel}" in {profile}.',
+                'RUN: ' + cmd.format("upload-check"),
+                f'After the checks pass and the owner-approved clip is live, run {cmd.format("live")} --url "<url>".',
+                f'Approved file: {t["final"]}', f'Title: {plan["title"]}', f'Description: {plan["caption"]}')
         return
-    # 7. picks ready: relay them and wait for the owner's pick (unless every pick is already built)
-    try:
-        scripts = json.loads(topics.read_text(encoding="utf-8")).get("scripts") or []
-    except ValueError:
-        scripts = []
-    slug = lambda s: re.sub(r"[^a-z0-9]+", "_", s.get("name", "").lower()).strip("_")[:20] or "clip"
-    built = [s for s in scripts if (campaign / "previews" / "clips"
-                                    / f"{slug(s)}_r{s.get('rank')}_state.json").is_file()]
-    if scripts and len(built) >= len(scripts):
-        say(f"Every pick of {topics.stem} is built: show the owner the finals' Owner Review Cards (HUMAN items only).",
-            "If the owner approves a final, run:",
-            f'  python campaign.py log "{campaign.name}" final "<FINAL_MP4>"',
-            f'  python ops.py channels "{campaign.name}"   (propose niche channel & WAIT for owner OK)')
+    if t:
+        state = task_state(campaign, t)
+        if state.get("steps", {}).get("report", {}).get("done") and plan_current(state):
+            say(f'WAIT: show the owner {state["steps"]["report"]["report"]}.',
+                f'After final approval run {cmd.format("final")} --file "<approved upload MP4>".')
+            return
+        if state.get("checks_last", {}).get("ok") is False and plan_current(state) and state.get("accept") == t.get("accept"):
+            say(f'WAIT: show the unresolved checks in {state["report_path"]}. Apply owner tweaks or record an accepted check.')
+            return
+        say("RUN: " + cmd.format("build"))
         return
-    say(f"RELAY to the owner: the 3 picks from {topics.stem}.md (main point + 5 hooks + the text",
-        "sequence, one block per pick, nothing added). Wait for their pick + hook, then:",
-        f'RUN:  python ops.py task "{campaign.name}" --pick N --hook "..." [owner note]')
-    # 8. finals waiting for upload = the owner confirms the channel first (owner 12-05, HARD)
-    finals = [ln for ln in card_tool.status_lines(campaign, 40) if "| final |" in ln]
-    if finals:
-        say("A final is approved and not uploaded. Run this to propose the channel and WAIT for owner OK:",
-            f'RUN:  python ops.py channels "{campaign.name}"')
+    topics = newest_topics(campaign)
+    if topics:
+        present_pick(campaign, topics, cmd, pick)
+    else:
+        vids = campaign / "resource-materials" / "videos.txt"
+        if vids.is_file() and vids.read_text(encoding="utf-8").strip():
+            say("RUN: " + cmd.format("scan"))
+        else:
+            say(f"STOP: no source links are listed in {vids}.")
+
+
+def present_pick(campaign, topics, cmd, pick):
+    scripts = json.loads(topics.read_text(encoding="utf-8"))["scripts"]
+    completed = {p.stem.removesuffix("_completed")
+                 for p in (campaign / "previews" / "clips").glob("*_completed.json")}
+    available = [s for s in scripts
+                 if hashlib.sha256(f"{topics.name}:{script_id(s)}".encode()).hexdigest()[:16] not in completed]
+    if pick:
+        available = [s for s in available if s["rank"] == pick]
+    if not available:
+        say("WAIT: no remaining pick at that rank. Use an approved new source or request another available rank.")
+        return
+    script = available[0]
+    rank = script["rank"]
+    say(f'Moment {rank} of {len(scripts)} — {script["name"]} | {script.get("angle", "")}',
+        f'Source: {script.get("source_url", "")}', "Hooks:",
+        *[f"- {hook}" for hook in dict.fromkeys([script["hook"], *script.get("hook_options", [])])],
+        "Dialogue:",
+        *[f'- {line["source_start_s"]:.1f}s | {line.get("speaker") or "Unknown speaker"} (inferred): {line["text"]}'
+          for line in script.get("lines", [])])
+    say("WAIT: show this moment only. Edit when the owner says edit.",
+        f'RUN after edit approval: {cmd.format("task")} --scan "{topics.name}" --pick {rank} [--hook "<selected hook>"] [--broll].')
+    following = next((s["rank"] for s in scripts if s["rank"] > rank), None)
+    if following:
+        say(f'If the owner asks for the next moment: {cmd.format("next")} --pick {following}')
+
+
+def task_state(campaign, t):
+    files = list((campaign / "previews" / "clips").glob(f'*_{t["job"]}_state.json'))
+    return json.loads(files[0].read_text(encoding="utf-8")) if files else {}
+
+
+def plan_current(state):
+    path = Path(state.get("steps", {}).get("plan", {}).get("plan", ""))
+    return path.is_file() and state.get("plan_digest") == fingerprint(path)
+
+
+def final_current(campaign, t):
+    file = Path(t["final"])
+    return file.is_file() and fingerprint(file) == t.get("final_digest") and plan_current(task_state(campaign, t))
+
+
+def mutate_approval(campaign, a):
+    t = load_task(campaign) or {}
+    if a.cmd == "live":
+        if not a.url or not card_tool._norm_url(a.url).startswith("yt:"):
+            fm.fail("STOP: provide the live YouTube URL with --url.")
+        if t.get("url") and card_tool._norm_url(t["url"]) != card_tool._norm_url(a.url):
+            fm.fail("STOP: this task already has a different live URL.")
+        card_tool.log(campaign, "live", a.url)
+        if t.get("job"):
+            t["url"] = a.url
+            save_task(campaign, t)
+        try:
+            card_tool.live(campaign, a.url)
+        finally:
+            run_tool("cr_submit.py", campaign.name, a.url)
+        return
+    if not t.get("job") or t.get("url"):
+        fm.fail("STOP: this action needs an active task without a recorded upload.")
+    state = task_state(campaign, t)
+    if a.cmd == "final":
+        upload = state.get("steps", {}).get("build", {}).get("upload")
+        file = Path(a.file or "").resolve()
+        if not upload or Path(upload).resolve() != file or not file.is_file() or not plan_current(state) or not state.get("steps", {}).get("report", {}).get("done"):
+            fm.fail("STOP: approve the current upload MP4 named in the completed review card.")
+        t.update(final=str(file), final_digest=fingerprint(file))
+        t.pop("channel", None)
+        save_task(campaign, t)
+        card_tool.log(campaign, "final", file)
+        return
+    if not t.get("final") or not final_current(campaign, t):
+        fm.fail("STOP: the current export needs final approval.")
+    if a.cmd == "channel":
+        if a.channel not in {ch for names in PROFILE_CHANNELS.values() for ch in names}:
+            fm.fail("STOP: choose an owner-approved channel from ops.py channels.")
+        t["channel"] = a.channel
+        save_task(campaign, t)
+        return
+    if not t.get("channel"):
+        fm.fail("STOP: record the owner's channel approval first.")
+    if a.cmd == "upload-check":
+        plan = json.loads(Path(state["steps"]["plan"]["plan"]).read_text(encoding="utf-8"))["clips"][0]
+        if not card_tool.check(campaign, t["final"], plan["title"], plan["caption"], "youtube",
+                               channel=t["channel"], channel_confirmed=True, approved_job=True):
+            raise SystemExit(1)
+        say(f'Run python campaign.py ip "{campaign.name}" immediately before opening upload or attaching the file, '
+            "and again immediately before pressing Publish. Continue only on a verified US IP.")
+        return
+
+
+def run_tool(*args):
+    result = subprocess.run([sys.executable, "-X", "utf8", *map(str, args)], cwd=ROOT)
+    if result.returncode:
+        raise SystemExit(result.returncode)
+
+
+def cmd_scan(campaign):
+    import topic_scan
+
+    source_list = campaign / "resource-materials" / "videos.txt"
+    urls = list(dict.fromkeys(line.strip() for line in source_list.read_text(encoding="utf-8").splitlines()
+                             if line.strip().startswith(("http://", "https://"))))
+    if not urls or any(not topic_scan.source_id(url) for url in urls):
+        fm.fail("STOP: list the approved YouTube source links in videos.txt.")
+    directory = campaign / "previews" / "sources"
+    directory.mkdir(parents=True, exist_ok=True)
+    manifests = []
+    with tools_lock.exclusive(task_lock(campaign).with_name("scan.lock")):
+        for url in urls:
+            video_id = topic_scan.source_id(url)
+            video = directory / f"{video_id}.mp4"
+            manifest = directory / f"{video_id}.moments.json"
+            if not video.is_file():
+                subprocess.run(["yt-dlp", "--no-playlist", "-f", "bv*+ba/b", "--merge-output-format", "mp4",
+                                "--remux-video", "mp4", "-o", str(directory / f"{video_id}.%(ext)s"), url], check=True)
+            stat = video.stat()
+            cached = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
+            if (cached.get("size"), cached.get("mtime_ns"), cached.get("url")) != (stat.st_size, stat.st_mtime_ns, url):
+                run_tool("gemini_watch.py", video, "--source-url", url, "--out", manifest)
+            manifests.extend(["--moments", manifest])
+        run_tool("topic_scan.py", campaign.name, *urls, *manifests)
+
+
+def cmd_build(campaign):
+    t = load_task(campaign) or {}
+    if not t.get("job") or t.get("url") or (t.get("final") and final_current(campaign, t)):
+        fm.fail("STOP: use ops.py next to find the current action.")
+    if t.get("final"):
+        for key in ("final", "final_digest", "channel"):
+            t.pop(key, None)
+        save_task(campaign, t)
+    scan = scan_path(campaign, t["scan"])
+    script = next((s for s in json.loads(scan.read_text(encoding="utf-8"))["scripts"] if s["rank"] == t["pick"]), None)
+    if not script or script_id(script) != t["script_id"]:
+        fm.fail("STOP: the approved scan changed. Review the original source and pick.")
+    args = ["make_clip.py", campaign.name, scan, "--pick", t["pick"], "--job", t["job"]]
+    for key in ("hook", "title"):
+        if t.get(key):
+            args.extend([f"--{key}", t[key]])
+    for check in t.get("accept", []):
+        args.extend(["--accept", check])
+    if t.get("broll"):
+        args.append("--broll")
+    run_tool(*args)
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="The next-command dispatcher for any coding agent")
-    ap.add_argument("cmd", choices=["next", "task", "channels", "done"])
+    ap.add_argument("cmd", choices=["next", "task", "channels", "done", "scan", "build", "final", "channel", "upload-check", "live"])
     ap.add_argument("campaign")
     ap.add_argument("--by", default="session", help="the session label for the claim")
     ap.add_argument("--pick", type=int)
@@ -308,12 +472,47 @@ def main():
     ap.add_argument("--title")
     ap.add_argument("--accept", action="append", default=[])
     ap.add_argument("rest", nargs="*", help="task note (the owner's words)")
-    a = ap.parse_args()
-    campaign = fm.find_campaign(a.campaign)
-    {"next": lambda: cmd_next(campaign, a.by),
-     "task": lambda: cmd_task(campaign, a),
-     "channels": lambda: cmd_channels(campaign),
-     "done": lambda: cmd_done(campaign, a.by if a.by != "session" else "task-writer")}[a.cmd]()
+    ap.add_argument("--scan")
+    ap.add_argument("--broll", action=argparse.BooleanOptionalAction, default=None)
+    ap.add_argument("--file")
+    ap.add_argument("--channel")
+    ap.add_argument("--url")
+    a = ap.parse_intermixed_args()
+    if a.campaign.startswith(("http://", "https://")):
+        from cr_submit import campaign_url
+        url = a.campaign.split("?", 1)[0].rstrip("/")
+        campaign = next((folder for folder in ROOT.iterdir()
+                         if (folder / "campaign-rules").is_dir() and campaign_url(folder) == url), None)
+        if campaign is None:
+            fm.fail("STOP: set up this campaign folder from templates/campaign, save its full rules and source links, then run ops.py next.")
+    else:
+        campaign = fm.find_campaign(a.campaign)
+    if a.cmd == "next":
+        cmd_next(campaign, a.by, a.pick)
+    elif a.cmd == "channels":
+        cmd_channels(campaign)
+    elif a.cmd in ("scan", "build"):
+        with tools_lock.exclusive(task_lock(campaign)):
+            claim = read_claim(campaign)
+            if not claim or claim["by"] != a.by or time.time() - claim["time"] >= card_tool.CLAIM_HOURS * 3600:
+                fm.fail("STOP: acquire or renew the campaign claim with ops.py next.")
+            card = card_tool.load_card(campaign) or {}
+            if not card or not any(p.suffix.lower() in fm.TEXT_EXT for p in fm.files_in(campaign / "campaign-rules")):
+                fm.fail("STOP: save and read all campaign rules first.")
+            if a.cmd == "build":
+                cmd_build(campaign)
+            else:
+                cmd_scan(campaign)
+    else:
+        with tools_lock.exclusive(task_lock(campaign)):
+            if claimed_by_other(campaign, a.by):
+                fm.fail("STOP: another session owns this campaign.")
+            if a.cmd == "task":
+                cmd_task(campaign, a)
+            elif a.cmd == "done":
+                cmd_done(campaign, a.by)
+            else:
+                mutate_approval(campaign, a)
 
 
 if __name__ == "__main__":

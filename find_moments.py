@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
 PAD_SECONDS = 3
 MAX_VIDEOS_PER_REQUEST = 10
 # Static processing at low resolution costs about 100 tokens per second of video.
@@ -164,9 +164,17 @@ def find_campaign(name):
 
 # ---------- gemini helpers ----------
 
-def client():
-    """Return no hosted model client; the active agent handles candidate review when needed."""
-    return None
+def client(*, enabled=False):
+    """Use hosted Gemini only at an explicit call site or in an opted-in process."""
+    if not enabled and os.environ.get("WHOP_GEMINI_EDIT") != "1":
+        return None
+    key_file = Path(__file__).resolve().parent / "secrets" / "gemini_key.txt"
+    key = key_file.read_text(encoding="utf-8").strip() if key_file.exists() else ""
+    key = key or os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return None
+    from google import genai
+    return genai.Client(api_key=key)
 
 
 def upload(gem, path, mime):
@@ -250,6 +258,9 @@ def ask(gem, parts, schema, label, t0):
         fail(f"No hosted model client is configured for '{label}'. Use your active agent to review the saved materials and enter the result manually.")
     for attempt in range(4):  # "server disconnected" on the start call lost whole builds: retry it too
         try:
+            from gemini_watch import bump_usage
+            request = bump_usage()
+            say(f"Hosted Gemini request {request} today: {label}")
             it = gem.interactions.create(
                 model=MODEL,
                 input=parts,
@@ -764,7 +775,7 @@ def main():
         return
 
     old = load_shortlist(campaign) if args.more else {}
-    gem, uploaded = client(), []
+    gem, uploaded = client(enabled=True), []
     try:
         rules = old.get("rules") or read_rules(gem, campaign, t0, uploaded)
         picks = scan_footage(gem, campaign, rules, t0, uploaded,

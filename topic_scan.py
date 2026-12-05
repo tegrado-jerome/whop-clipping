@@ -355,7 +355,7 @@ def stream_url(url, cache):
     import subprocess
     if url not in cache:
         r = subprocess.run(["yt-dlp", "--no-playlist", "-g", "-f", "ba/b", url], capture_output=True, text=True)
-        cache[url] = r.stdout.split()[0] if r.stdout.split() else fm.fail("yt-dlp: no audio for " + url)
+        cache[url] = r.stdout.split()[0] if r.stdout.split() else None
     return cache[url]
 
 
@@ -369,7 +369,10 @@ def offset_of(local, url, t, cache):
     key = f"{Path(local).name}|{vid.group(1) if vid else url}"
     if key in saved:
         return saved[key]
-    y = pcm(stream_url(url, cache), t - 2, 20, 8000)
+    s = stream_url(url, cache)
+    if not s:
+        return None
+    y = pcm(s, t - 2, 20, 8000)
     a = max(0.0, t - 60)
     x = pcm(local, a, 85, 8000)
     if len(y) < 8000 * 5 or len(x) <= len(y):
@@ -460,9 +463,10 @@ def align_script(campaign, s, docs, hints, cache):
     vid = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", s.get("source_url", ""))
     doc = next((d for d in docs if vid and vid.group(1) in d[2]), None)
     url = doc[2] if doc else s.get("source_url", "")
-    src = source_for(campaign, url, doc[1] if doc else s.get("name", ""))
+    src = s.get("verified_source") or source_for(campaign, url, doc[1] if doc else s.get("name", ""))
     local = not str(src).startswith("http")
-    off = (offset_of(src, url, s["lines"][0]["source_start_s"], cache) if url.startswith("http") else None) if local else 0.0
+    off = (offset_of(src, url, s["lines"][0]["source_start_s"], cache)
+           if url.startswith("http") and not s.get("verified_source") else 0.0) if local else 0.0
     notes, pieces, said = [], [], []
     for k, ln in enumerate(s["lines"], 1):
         a, b = (ln["source_start_s"] - 45, ln["source_end_s"] + 15) if off is None else \
@@ -678,6 +682,32 @@ def transcript_text(docs):
                        for f, title, url, rows in docs)
 
 
+def verified_windows(path, docs):
+    watch = json.loads(Path(path).read_text(encoding="utf-8"))
+    source = Path(watch["source"])
+    stat = source.stat()
+    if (stat.st_size, stat.st_mtime_ns) != (watch["size"], watch["mtime_ns"]):
+        fm.fail("STOP: the scanned source changed. Run the video scan again.")
+    moments = [m for m in watch["moments"] if m.get("verified") is True]
+    ranges = [(max(0, m["real_start_s"] - 14), m["real_end_s"] + 14) for m in moments]
+    docs = [(f, title, url, [row for row in rows if any(a <= row[0] <= b for a, b in ranges)])
+            for f, title, url, rows in docs if url == watch["url"]
+            or (source_id(url) and source_id(url) == source_id(watch["url"]))]
+    return watch, docs, moments, ranges
+
+
+def source_id(url):
+    match = re.search(r"(?:youtu\.be/|v=|/shorts/)([\w-]{11})", url or "")
+    return match.group(1) if match else None
+
+
+def inside_moment(script, url, ranges):
+    source = script.get("source_url")
+    lines = script.get("lines", [])
+    return (source == url or (source_id(source) and source_id(source) == source_id(url))) and bool(lines) and any(
+        all(a <= line["source_start_s"] <= line["source_end_s"] <= b for line in lines) for a, b in ranges)
+
+
 def rows_of(docs, s):
     """The transcript rows of the script's own video (all rows when its link matches none)."""
     m = re.search(r"(?:youtu\.be/|v=)([\w-]{11})", s.get("source_url", ""))
@@ -735,6 +765,7 @@ def main():
     ap.add_argument("--avoid", action="append", default=[], help="a topic/moment others already clipped (repeat)")
     ap.add_argument("--align", metavar="TOPIC_JSON", help="only redo the exact word cut of a saved scan (after a line edit)")
     ap.add_argument("--pick", type=int, help="with --align: only this script")
+    ap.add_argument("--moments", action="append", help="verified video scan JSON from gemini_watch.py")
     args = ap.parse_args()
     t0 = time.time()
     campaign = fm.find_campaign(args.campaign)
@@ -751,13 +782,13 @@ def main():
         todo = [s for s in res["scripts"] if not args.pick or s["rank"] == args.pick]
         for s in todo:
             fit_hooks(s, card)
-        shorten_hooks(todo, card, None, t0)
         for s in todo:  # the gate again (title fit); already-made was checked by the scan (this pick may be built now)
             s["gate"] = gate(s, rows_of(docs, s), card, [], no_clip(campaign, rules))
         align_all(campaign, todo, docs, t0)
         for s in todo:
             show(s, card)
-        f.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        from tools_lock import atomic_write
+        atomic_write(f, json.dumps(res, indent=2, ensure_ascii=False))
         write_md(f.with_suffix(".md"), res, docs, res.get("notes", []), res.get("stamp", ""), card)
         progress.log(campaign, f"topic align done ({fm.elapsed(t0)})")
         fm.say(f"Saved {f} (+ .md). Done in {fm.elapsed(t0)}")
@@ -769,13 +800,22 @@ def main():
     if not card:
         notes.append("no card.json: banned items and sources come only from campaign-rules/ (Gemini read them)")
     rules = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in fm.files_in(campaign / "campaign-rules")
-                      if p.suffix.lower() in fm.TEXT_EXT)[:8000]
+                      if p.suffix.lower() in fm.TEXT_EXT)
     creator = (campaign / "creator.md").read_text(encoding="utf-8") if (campaign / "creator.md").is_file() else "host + guest"
     made = already_made(campaign) + args.avoid
     method = METHOD.read_text(encoding="utf-8")
+    if args.moments:
+        watched = [verified_windows(path, docs) for path in args.moments]
+        docs = [doc for _, limited, _, _ in watched for doc in limited if doc[3]]
+        if not docs:
+            fm.fail("STOP: no verified video moments overlap the source captions.")
+        evidence = [{"source_url": watch["url"], "moments": moments} for watch, _, moments, _ in watched if moments]
+        method += ("\nDevelop scripts ONLY around these verified video moments. Keep each script together in one "
+                   "provided caption window and preserve its exact source URL. Moments: "
+                   + json.dumps(evidence, ensure_ascii=False))
     text = transcript_text(docs)
     fm.say(f"Topic scan {campaign.name}: {len(docs)} transcript(s), {sum(len(d[3]) for d in docs)} lines")
-    gem = fm.client()
+    gem = fm.client(enabled=True)
     progress.log(campaign, "topic scan: Gemini reads the episode", 2, 3)
     res = fm.ask(gem, [{"type": "text", "text": PROMPT.format(
         method=method, rules=rules or "none", made="\n".join(made) or "nothing yet", creator=creator.strip()[:600],
@@ -787,14 +827,23 @@ def main():
         notes.append("do-not-clip ranges read from the rules: " + "; ".join(
             f"{v}: " + ", ".join(f"{mmss(a)}-{'end' if b > 1e8 else mmss(b)}" for a, b in r) for v, r in ranges.items()))
     rows_for = lambda s: rows_of(docs, s)
+    if args.moments:
+        verified = []
+        for script in res["scripts"]:
+            match = next((watch for watch, _, _, windows in watched
+                          if inside_moment(script, watch["url"], windows)), None)
+            if match:
+                verified.append(dict(script, verified_source=match["source"]))
+        res["scripts"] = verified
     res["scripts"] = res["scripts"][:args.top]
     for s in res["scripts"]:
         fit_hooks(s, card)
-    shorten_hooks(res["scripts"], card, gem, t0)
+    if not args.moments:
+        shorten_hooks(res["scripts"], card, gem, t0)
     for s in res["scripts"]:
         s["gate"] = gate(s, rows_for(s), card, made, ranges)
     bad = [s for s in res["scripts"] if any(not g.startswith("check banned") for g in s["gate"])]
-    if bad:  # one rewrite for the scripts the code gate failed
+    if bad and not args.moments:  # the legacy transcript-only mode can ask for a rewrite
         progress.log(campaign, "topic scan: Gemini fixes gate fails", 3, 3)
         fixed = fm.ask(gem, [{"type": "text", "text": FIX_PROMPT.format(
             method=method, n=len(bad), transcripts=text, hook_max=hook_max(card), tags=title_of("", card).strip(),
@@ -809,6 +858,11 @@ def main():
         for s in res["scripts"]:
             s["gate"] = gate(s, rows_for(s), card, made, ranges)
     progress.log(campaign, "topic scan: exact word cuts (local Whisper)", 3, 3)
+    if args.moments:
+        res["scripts"] = [s for s in res["scripts"] if not any(not g.startswith("check banned") for g in s["gate"])]
+        if not res["scripts"]:
+            fm.fail("STOP: none of the verified moments passed the script gates. Review the saved video scan.")
+        res["model_requests"] = {"video_scan": sum(watch.get("requests", 0) for watch, _, _, _ in watched), "topic_scan": 1}
     align_all(campaign, res["scripts"], docs, t0)
     out = campaign / "previews" / "topics"
     out.mkdir(parents=True, exist_ok=True)

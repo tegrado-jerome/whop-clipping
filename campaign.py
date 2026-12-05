@@ -26,9 +26,11 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 
 import find_moments as fm
 
+ROOT = Path(__file__).resolve().parent
 CARD = "card.json"
 STATUS = "status.md"
 CLAIM_HOURS = 4
@@ -106,17 +108,26 @@ def status_lines(campaign, n=15):
 
 def _norm_url(u):
     u = u.strip().rstrip(".,);]")
-    m = re.search(r"(?:youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{11})", u)
-    if m:
-        return f"yt:{m.group(1)}"
-    m = re.search(r"instagram\.com/(?:reel|p)/([A-Za-z0-9_-]+)", u)
-    if m:
-        return f"ig:{m.group(1)}"
+    try:
+        url = urlsplit(u)
+        host = url.hostname
+    except ValueError:
+        return u
+    path = url.path.strip("/").split("/")
+    if url.scheme in ("https", "http"):
+        if host in ("youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"):
+            video = path[0] if host == "youtu.be" else (
+                path[1] if len(path) == 2 and path[0] == "shorts" else parse_qs(url.query).get("v", [""])[0]
+                if path == ["watch"] else "")
+            if re.fullmatch(r"[A-Za-z0-9_-]{11}", video):
+                return f"yt:{video}"
+        if host in ("instagram.com", "www.instagram.com") and len(path) == 2 and path[0] in ("reel", "p"):
+            return f"ig:{path[1]}"
     return u.split("?")[0].rstrip("/").lower()
 
 
-def unsubmitted_live(campaign, recent_lines=30):
-    """Return recent live/uploaded URLs in status.md that have no matching 'submitted' log entry."""
+def unsubmitted_live(campaign):
+    """Return outstanding uploads from the entire campaign log."""
     f = campaign / STATUS
     if not f.is_file():
         return []
@@ -127,12 +138,14 @@ def unsubmitted_live(campaign, recent_lines=30):
         if len(parts) < 3:
             continue
         what, detail = parts[1].lower(), parts[2]
-        if what in ("submitted", "cr submitted", "skip-submit", "deleted"):
+        # Older manual entries are attestations. Older automated failures are not.
+        failed = re.search(r"\b(failed|blocked|unverified|not_live_yet|dry_run|not verified)\b", detail, re.I)
+        if what == "deleted" or (what in ("submitted", "cr submitted") and not failed):
             for u in re.findall(r"https?://\S+", detail):
                 submitted.add(_norm_url(u))
     pending = []
     seen = set()
-    for ln in rows[-recent_lines:]:
+    for ln in rows:
         parts = [p.strip() for p in ln.strip("|").split("|")]
         if len(parts) < 3:
             continue
@@ -145,6 +158,11 @@ def unsubmitted_live(campaign, recent_lines=30):
                     seen.add(key)
                     pending.append(u_clean)
     return pending
+
+
+def pending_uploads(root):
+    return [(folder.name, url) for folder in sorted(root.iterdir()) if folder.is_dir()
+            for url in unsubmitted_live(folder)]
 
 
 def summary(card):
@@ -220,7 +238,7 @@ def same_text(a, b):
 
 
 def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
-          channel=None, channel_confirmed=False, qa=False, ignore_unsubmitted=False):
+          channel=None, channel_confirmed=False, qa=False, ignore_unsubmitted=False, approved_job=False):
     card, fails, notes = load_card(campaign), [], []
     if not card:
         fm.fail(f'No card for {campaign.name}. Run: python campaign.py card "{campaign.name}", check it, get the owner\'s ok.')
@@ -228,12 +246,11 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
         if not channel or not channel_confirmed:
             fails.append('channel not confirmed with owner (HARD 2026-12-05): ALWAYS discuss and confirm the target channel '
                          'with the owner BEFORE uploading, then rerun with --channel "<channel>" --channel-confirmed')
-        if not ignore_unsubmitted:
-            pending = unsubmitted_live(campaign)
-            if pending:
-                fails.append(f'unsubmitted live upload(s) in status.md: {", ".join(pending)} — submit to Content Rewards '
-                             f'IMMEDIATELY and log: python campaign.py log "{campaign.name}" submitted <url>')
-    if not card["approved_by_owner"]:
+        pending = pending_uploads(campaign.parent)
+        if pending:
+            fails.append("Submit and verify outstanding uploads immediately: "
+                         + ", ".join(f"{name}: {url}" for name, url in pending))
+    if not card["approved_by_owner"] and not (qa or approved_job):
         fails.append("the card is not approved by the owner yet")
     age = (time.time() - card.get("live_checked_at", 0)) / 3600
     if age > LIVE_HOURS:
@@ -288,11 +305,12 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
     else:
         notes.append("no edit .json next to the MP4: source/duplicate not checked (check CR submissions by hand)")
     # VPN = IP check, EVERY campaign (owner 2026-11-30): the card's country = go by itself; else phone ping, no upload
-    vpn_on, country = ip_gate(campaign.name, "pre-upload check")
-    if not vpn_on:
-        want = "/".join(vpn_countries(card))
-        fails.append(f"IP is {country or 'unknown (lookup failed)'}, not {want}: phone pinged, do NOT upload; "
-                     f"wait for a {want} IP, then rerun the check")
+    if not qa:
+        vpn_on, country = ip_gate(campaign.name, "before opening upload or attaching a file", youtube=dest == "youtube")
+        if not vpn_on:
+            want = "/".join(vpn_countries(card))
+            fails.append(f"IP is {country or 'unknown (lookup failed)'}, not {want}: phone pinged, do NOT upload; "
+                         f"wait for a {want} IP, then rerun the check")
     if card["draft_approval"]:
         import publish
         if str(mp4.resolve()) not in {e["clip"] for e in publish.read_log() if e.get("type") == "draft_approved"}:
@@ -350,15 +368,18 @@ def vpn_countries(card):
     return [c.upper() for c in ([want] if isinstance(want, str) else want)]
 
 
-def ip_gate(campaign_name, step):
-    """True when the IP is in the card's vpn_country (default US) = VPN on, go without asking. Otherwise an urgent
-    phone ping and False: no upload. Run before EVERY upload and again right before the Publish/Upload click
-    (owner 2026-11-30, hard)."""
+def ip_gate(campaign_name, step, *, youtube=False):
+    """Check the public IP country before any upload. YouTube requires US."""
     try:
         want = vpn_countries(load_card(fm.find_campaign(campaign_name)))
     except SystemExit:  # no such folder: the safe default
         want = ["US"]
-    country = ip_country() or ip_country()  # one retry: a single failed lookup is not a verdict
+    if youtube and "US" not in want:
+        fm.say(f"STOP: the campaign requires {'/'.join(want)}, which conflicts with the US-only YouTube upload rule.")
+        return False, ""
+    if youtube:
+        want = ["US"]
+    country = ip_country()
     if country in want:
         fm.say(f"  IP check ({step}): {country}, VPN on, ok to upload")
         return True, country
@@ -370,14 +391,16 @@ def ip_gate(campaign_name, step):
 
 
 def live(campaign, url):
+    if _norm_url(url) not in {_norm_url(pending) for pending in unsubmitted_live(campaign)}:
+        log(campaign, "live", url)
     card = load_card(campaign) or {"mention_channels": {}, "proof_needed": ""}
-    page = subprocess.run(["curl", "-sL", "-A", "Mozilla/5.0", url], capture_output=True, text=True, encoding="utf-8",
+    page = subprocess.run(["curl", "-sL", "-m", "12", "-A", "Mozilla/5.0", url], capture_output=True, text=True, encoding="utf-8",
                           errors="replace").stdout  # -L: youtube.com/shorts/... answers with a redirect to www
     title = re.search(r'<meta name="title" content="([^"]*)"', page)
     desc = re.search(r'"shortDescription":"((?:[^"\\]|\\.)*)"', page)
     posted = html.unescape(title.group(1)).lower() + " " + (desc.group(1).lower() if desc else "") if title else ""
     bad = []
-    for tag, uc in card["mention_channels"].items():
+    for tag, uc in (card.get("mention_channels") or {}).items():
         if posted and not re.search(re.escape(tag.lower()) + r"(?![\w.])", posted):
             fm.say(f"  {tag}: not in this clip's title/description, not needed")
         elif not uc:
@@ -387,20 +410,36 @@ def live(campaign, url):
             fm.say(f"  {tag}: NOT clickable (neither channel {uc} nor /{tag} linked on the page): fix it in Studio")
         else:
             fm.say(f"  {tag}: clickable")
-    log(campaign, "live", f"{url} tags {'OK' if not bad else 'NOT clickable: ' + ' '.join(bad)}")
+    log(campaign, "live check", f"{url} tags {'OK' if not bad else 'NOT clickable: ' + ' '.join(bad)}")
     fm.say("MANDATORY NEXT STEP (HARD 2026-12-05, DO NOT STOP AT UPLOADED): Submit this link on Content Rewards IMMEDIATELY "
            "from the same profile (max 20 min, before doing anything else), confirm it on /c/submissions, then run:")
-    fm.say(f"  python campaign.py log \"{campaign.name}\" submitted {url}")
+    fm.say(f'  python cr_submit.py "{campaign.name}" "{url}"')
     if card.get("proof_needed"):
         fm.say(f"Proof later: {card['proof_needed']}")
     return not bad
 
 
 def claim(campaign, by):
+    from tools_lock import exclusive
+    with exclusive(ROOT / ".cache" / "workflow" / "claims.lock"):
+        return claim_locked(campaign, by)
+
+
+def claim_locked(campaign, by):
+    from tools_lock import atomic_write
     f = campaign / ".claim"
+    def existing(path):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(data.get("by"), str) and isinstance(data.get("time"), (int, float)):
+                return data
+        except (AttributeError, ValueError, OSError):
+            pass
+        return None
+
     if f.is_file():
-        old = json.loads(f.read_text(encoding="utf-8"))
-        if old["by"] != by and time.time() - old["time"] < CLAIM_HOURS * 3600:
+        old = existing(f)
+        if old and old["by"] != by and time.time() - old["time"] < CLAIM_HOURS * 3600:
             fm.say(f"WARNING: {campaign.name} is owned by '{old['by']}' since {time.strftime('%H:%M', time.localtime(old['time']))}. "
                    "Do not work on it in this session; ask the owner.")
             return False
@@ -409,14 +448,14 @@ def claim(campaign, by):
     for other in campaign.parent.glob(f"*/.claim"):
         if other.parent == campaign:
             continue
-        o = json.loads(other.read_text(encoding="utf-8"))
-        if time.time() - o["time"] < CLAIM_HOURS * 3600:
+        o = existing(other)
+        if o and time.time() - o["time"] < CLAIM_HOURS * 3600:
             busy.append(f"{other.parent.name} ('{o['by']}', since {time.strftime('%H:%M', time.localtime(o['time']))})")
     if len(busy) >= MAX_SESSIONS:
         fm.say(f"STOP: {len(busy)} campaigns are already being clipped: {'; '.join(busy)}. Max {MAX_SESSIONS} at once. "
                f"Ask the owner which one to finish; a finished one frees its slot with: python campaign.py release \"<campaign>\"")
         return False
-    f.write_text(json.dumps({"by": by, "time": time.time()}), encoding="utf-8")
+    atomic_write(f, json.dumps({"by": by, "time": time.time()}))
     log(campaign, "claimed", by)
     fm.say(f"{campaign.name} is now owned by '{by}'.")
     for ln in status_lines(campaign):
@@ -440,10 +479,11 @@ def main():
     ap.add_argument("--channel", help="target channel name, discussed and confirmed with the owner BEFORE uploading")
     ap.add_argument("--channel-confirmed", action="store_true", help="owner explicitly confirmed the target channel")
     ap.add_argument("--qa", action="store_true", help="build-time QA check only (skips upload-time channel confirmation)")
-    ap.add_argument("--ignore-unsubmitted", action="store_true", help="override unsubmitted-live block (only if owner said so)")
+    ap.add_argument("--ignore-unsubmitted", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--vpn-on", action="store_true", help=argparse.SUPPRESS)  # old commands: the IP is checked by itself
     ap.add_argument("--no-ocr", action="store_true")
     ap.add_argument("--by", default="session")
+    ap.add_argument("--verified", action="store_true", help="attest that the exact URL was verified on /c/submissions")
     a = ap.parse_args()
     campaign = fm.find_campaign(a.campaign)
     if a.cmd == "card":
@@ -477,7 +517,7 @@ def main():
                             channel=a.channel, channel_confirmed=a.channel_confirmed, qa=a.qa,
                             ignore_unsubmitted=a.ignore_unsubmitted) else 1)
     elif a.cmd == "ip":
-        ok, country = ip_gate(campaign.name, " ".join(a.rest) or "right before Publish")
+        ok, country = ip_gate(campaign.name, " ".join(a.rest) or "before attaching or publishing", youtube=True)
         log(campaign, "ip check " + ("PASS" if ok else "FAIL"), country or "?")
         sys.exit(0 if ok else 1)
     elif a.cmd == "vpn":
@@ -499,6 +539,9 @@ def main():
         (campaign / ".claim").unlink(missing_ok=True)
         log(campaign, "released", "")
     elif a.cmd == "log":
+        if a.rest[0].lower() in ("submitted", "cr submitted") and (
+                not a.verified or len(a.rest) != 2 or not re.fullmatch(r"https?://\S+", a.rest[1])):
+            fm.fail("Verify the exact URL on /c/submissions, then log submitted <url> --verified.")
         log(campaign, a.rest[0], " ".join(a.rest[1:]))
     elif a.cmd == "status":
         card = load_card(campaign)

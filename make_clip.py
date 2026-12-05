@@ -21,6 +21,7 @@ Steps (each logged start/done in progress.txt, each skipped when it is already d
 --dry = plan and checks only (nothing built). Never uploads, posts or opens a video.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -35,10 +36,11 @@ from pathlib import Path
 import find_moments as fm
 import plan_schema
 import progress
+import tools_lock
 
 ROOT = Path(__file__).resolve().parent
 PY = [sys.executable, "-X", "utf8"]
-ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
 STEPS = ["align", "cut", "brief", "broll", "plan", "checks", "build", "qa", "report"]
 STOP = set("a an the to of and or but so i you he she it we they me my your is are was be am been that this these those "
            "in on at for with as do did does not just like um uh yeah oh okay ok its it's im i'm that's thats you're "
@@ -79,7 +81,7 @@ class Run:
             self._write()
 
     def _write(self):
-        self.file.write_text(json.dumps(self.state, indent=1, ensure_ascii=False), encoding="utf-8")
+        tools_lock.atomic_write(self.file, json.dumps(self.state, indent=1, ensure_ascii=False))
 
     def done(self, step):
         return self.state["steps"].get(step, {}).get("done", False)
@@ -104,12 +106,13 @@ class Run:
         fm.say(f"[{step}] {'done' if self.state['steps'][step]['done'] else 'STOPPED'} in {took:.0f} s")
         return self.state["steps"][step]
 
-    def tool(self, label, *args):
+    def tool(self, label, *args, timeout=None):
         """A project tool as a child process; its whole output saved in <name>_logs/<label>.log. (code, text)."""
-        r = subprocess.run([*PY, *map(str, args)], capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           env=ENV, cwd=ROOT)
-        text = r.stdout + ("\n" + r.stderr if r.stderr.strip() else "")
-        (self.logs / f"{label}.log").write_text(text, encoding="utf-8")
+        log = self.logs / f"{label}.log"
+        with log.open("wb") as output:
+            r = subprocess.run([*PY, *map(str, args)], stdout=output, stderr=subprocess.STDOUT,
+                               env=ENV, cwd=ROOT, timeout=timeout)
+        text = log.read_text(encoding="utf-8", errors="replace")
         return r.returncode, text
 
 
@@ -294,6 +297,7 @@ def card_preset(card):
     ep = dict((card or {}).get("edit_preset") or {})
     return {
         "no_broll": bool(ep.get("no_broll", (card or {}).get("no_broll", False))),
+        "require_broll": bool(ep.get("require_broll", (card or {}).get("require_broll", False))),
         "no_photo_card": bool(ep.get("no_photo_card", (card or {}).get("no_photo_card", False))),
         "default_music": str(ep.get("default_music", (card or {}).get("default_music", "")) or "").strip(),
         "music_start_s": float(ep.get("music_start_s", (card or {}).get("music_start_s", 0.0)) or 0.0),
@@ -305,6 +309,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
     """The T15 plan, all choices by fixed rules (notes say every one)."""
     plan = json.loads(json.dumps(draft))
     preset = card_preset(card)
+    plan["broll_optional"] = not preset["require_broll"]
     words, notes = c["words"], []
     rng = line_ranges(script, cut)
     plan["hook_text"] = split_hook(hook)
@@ -339,7 +344,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
     fits = lambda w: w is not None and edit_t(w["s"]) is not None and w["s"] >= card_end         and edit_t(w["s"]) + 1.2 <= last_clause + prebuild.J_CUT_S and all(abs(w["s"] - t) >= 1.25 for t in taken)
     broll_events = [] if preset["no_broll"] else sorted((broll or {}).get("events", []), key=lambda e: e.get("line", 1))
     if preset["no_broll"]:
-        notes.append("no b-roll cutaways (card.json edit_preset.no_broll: using zoom punches + rhythm sfx)")
+        notes.append("Using the source footage for the full clip.")
     for e in broll_events:
         if photo and Path(e["file"]).as_posix() == Path(photo["file"]).as_posix():
             notes.append(f"b-roll {Path(e['file']).name} left out: it is the photo card")
@@ -382,10 +387,8 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                     "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
     keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
     plan["events"], plan["sfx"] = events, sfx
-    if preset["no_broll"]:
-        import plan_edit
-        plan_edit.apply_fill_sfx(plan)
-    tune_density(plan, c, keys, notes)
+    if not plan["broll_optional"]:
+        tune_density(plan, c, keys, notes)
     logo = campaign / "resource-materials" / "brand-assets" / "logo.png"
     if any("logo" in x.lower() for x in card.get("on_screen_must_have", [])):
         if logo.is_file():
@@ -770,12 +773,33 @@ def sequence_table(plan, c):
 # ---------- main ----------
 
 def main():
+    campaign = fm.find_campaign(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
+    if campaign is None:
+        return build_clip()
+    with tools_lock.exclusive(ROOT / ".cache" / "workflow" / campaign.name / "edit.lock"):
+        tools_lock.held(campaign, "make_clip", build_clip)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def cut_input(script):
+    cut = script.get("cut") or {}
+    source = cut.get("source") or script.get("verified_source") or script.get("source_url")
+    path = Path(source or "")
+    stat = path.stat() if path.is_file() else None
+    return [source, stat.st_size if stat else None, stat.st_mtime_ns if stat else None, cut.get("pieces")]
+
+
+def build_clip():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("campaign")
-    ap.add_argument("topics", help="previews/topics/<stamp>.json")
-    ap.add_argument("--pick", type=int, required=True, help="the script's rank")
+    ap.add_argument("topics", nargs="?", help="previews/topics/<stamp>.json")
+    ap.add_argument("--pick", type=int, help="the script's rank")
+    ap.add_argument("--clip", help="raw clip mp4 to edit directly (skips align/cut/brief)")
     ap.add_argument("--hook", help="the owner's hook (default: the pick's own)")
     ap.add_argument("--title", help="the exact YouTube title (default: hook + the card's title tags)")
     ap.add_argument("--dry", action="store_true", help="plan + checks only, nothing built")
@@ -783,47 +807,86 @@ def main():
     ap.add_argument("--quick-brief", action="store_true", help="brief without the word check (no CHECK WORD lines)")
     ap.add_argument("--accept", action="append", default=[], metavar="CHECK",
                     help="a check group the owner accepts (e.g. 'LENGTH CHECK'): listed in the report, not a stop")
+    ap.add_argument("--broll", action="store_true", help="opt into external footage and photo cards")
+    ap.add_argument("--job", help=argparse.SUPPRESS)
     a = ap.parse_args()
+    if a.job and not re.fullmatch(r"[a-f0-9]{16}", a.job):
+        ap.error("invalid job ID")
     T0 = time.time()
     campaign = fm.find_campaign(a.campaign)
-    topics = Path(a.topics) if Path(a.topics).is_absolute() else (campaign / a.topics if (campaign / a.topics).is_file()
-                                                                    else ROOT / a.topics)
-    data = json.loads(topics.read_text(encoding="utf-8"))
-    idx = next((i for i, s in enumerate(data["scripts"]) if s.get("rank") == a.pick), None)
-    idx is not None or fm.fail(f"no script with rank {a.pick} in {topics.name}")
-    script = data["scripts"][idx]
-    short = [g for g in script.get("gate", []) if g.startswith("TOO SHORT")]
-    if short and "TOO SHORT" not in {x.upper() for x in a.accept}:
-        fm.fail(f"pick #{a.pick} is not offered as-is: {short[0]} (or --accept \"TOO SHORT\" after the owner decides)")
-    hook = (a.hook or script["hook"]).strip()
-    hook, emoji_note = emoji_fix(hook)
-    name = f"{re.sub(r'[^a-z0-9]+', '_', script['name'].lower()).strip('_')[:20] or 'clip'}_r{script['rank']}"  # = topic_scan's
+    if a.clip:
+        clip_path = Path(a.clip) if Path(a.clip).is_absolute() else (campaign / a.clip if (campaign / a.clip).is_file() else ROOT / a.clip)
+        clip_path.is_file() or fm.fail(f"clip not found: {a.clip}")
+        topics = clip_path
+        data = {}
+        script = {"name": clip_path.stem, "rank": 1, "hook": a.hook or clip_path.stem, "lines": [], "gate": [], "cut": {"clip": str(clip_path), "pieces": [], "source": str(clip_path)}}
+        hook = (a.hook or script["hook"]).strip()
+        hook, emoji_note = emoji_fix(hook)
+        name = re.sub(r'[^a-z0-9]+', '_', clip_path.stem.lower()).strip('_')[:24] or 'clip'
+    else:
+        a.topics or fm.fail("topics is required unless --clip is given")
+        a.pick is not None or fm.fail("--pick is required unless --clip is given")
+        topics = Path(a.topics) if Path(a.topics).is_absolute() else (campaign / a.topics if (campaign / a.topics).is_file()
+                                                                        else ROOT / a.topics)
+        data = json.loads(topics.read_text(encoding="utf-8"))
+        idx = next((i for i, s in enumerate(data["scripts"]) if s.get("rank") == a.pick), None)
+        idx is not None or fm.fail(f"no script with rank {a.pick} in {topics.name}")
+        script = data["scripts"][idx]
+        short = [g for g in script.get("gate", []) if g.startswith("TOO SHORT")]
+        if short and "TOO SHORT" not in {x.upper() for x in a.accept}:
+            fm.fail(f"pick #{a.pick} is not offered as-is: {short[0]} (or --accept \"TOO SHORT\" after the owner decides)")
+        hook = (a.hook or script["hook"]).strip()
+        hook, emoji_note = emoji_fix(hook)
+        name = f"{re.sub(r'[^a-z0-9]+', '_', script['name'].lower()).strip('_')[:20] or 'clip'}_r{script['rank']}"  # = topic_scan's
+    if a.job:
+        name += f"_{a.job}"
     out_dir = campaign / "previews" / "clips"
     out_dir.mkdir(parents=True, exist_ok=True)
     R = Run(campaign, name, out_dir / f"{name}_state.json")
-    if a.redo:
-        for s in STEPS[STEPS.index(a.redo):]:
-            R.state["steps"].pop(s, None)
-    if R.state.get("hook") not in (None, hook) or R.state.get("title") != a.title:  # a new hook/title = a new plan
-        for s in STEPS[STEPS.index("plan"):]:
-            R.state["steps"].pop(s, None)
-        R.state["runs"] = 0   # a genuinely new plan gets its own 4-run / 2-render budget
-        R.state["builds"] = 0
-    elif R.state.get("accept", []) != a.accept:  # owner accepted check groups: KEEP the plan, redo only the checks
-        for s in STEPS[STEPS.index("checks"):]:
-            R.state["steps"].pop(s, None)
+    if a.clip:
+        R.state["steps"].setdefault("align", {"done": True})
+        R.state["steps"].setdefault("cut", {"raw": str(clip_path), "cut_input": str(clip_path)})
+    import campaign as card_tool
+    card = card_tool.load_card(campaign) or fm.fail("no campaign card")
+    preset = card_preset(card)
+    if preset["no_broll"] and preset["require_broll"]:
+        fm.fail("STOP: the approved campaign card both requires and prohibits B-roll. Check the rule.")
+    wants_broll = not preset["no_broll"] and (a.broll or preset["require_broll"])
+    job_card = dict(card, edit_preset={**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
+                                     "no_photo_card": preset["no_photo_card"] or not wants_broll})
+    plan_file = out_dir / f"plan_{name}.json"
+    stage = a.redo
+    card_digest = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()
+    if R.state.get("topics") not in (None, str(topics)) or (
+            R.done("cut") and R.state.get("cut_input") != cut_input(script)):
+        stage = "align"
+    elif R.state.get("broll_enabled") != wants_broll and R.state["steps"]:
+        stage = "broll"
+    elif R.state.get("hook") not in (None, hook) or R.state.get("title") != a.title or R.state.get("card_digest") not in (None, card_digest):
+        stage = stage or "plan"
+    elif R.state.get("accept", []) != a.accept or (plan_file.is_file() and R.state.get("plan_digest") != digest(plan_file)):
+        stage = stage or "checks"
+    if stage:
+        for step in STEPS[STEPS.index(stage):]:
+            R.state["steps"].pop(step, None)
+    elif R.done("report") and not a.dry:
+        upload = Path(R.state["steps"]["build"]["upload"])
+        if upload.is_file():
+            fm.say(f'Review card already built: {R.state["steps"]["report"]["report"]}')
+            return
+        for step in ("build", "qa", "report"):
+            R.state["steps"].pop(step, None)
     if a.dry:
         for s in STEPS[STEPS.index("build"):]:
             R.state["steps"].pop(s, None)
-    R.state.update(hook=hook, title=a.title, accept=a.accept, topics=str(topics), pick=a.pick, started=R.state.get("started") or time.strftime("%m-%d %H:%M"))
+    R.state.update(hook=hook, title=a.title, accept=a.accept, topics=str(topics), pick=a.pick, started=R.state.get("started") or time.strftime("%m-%d %H:%M"),
+                   broll_enabled=wants_broll, card_digest=card_digest)
     R.state["runs"] = R.state.get("runs", 0) + 1
     if R.state["runs"] > 4:  # owner 2026-11-29: fix everything in ONE plan edit, max 2 renders, then the owner
         fm.fail("LOOP CAP: this pick already needed 4 make_clip runs. STOP iterating - hand the report to the "
                 "owner and say what is left. More runs only burn usage (measured 12-05: x13 runs, v22 builds).")
     R.save()
     fm.say(f"make_clip {campaign.name}: pick #{a.pick} {script['name']} -> {name}\n  hook: {hook}")
-    import campaign as card_tool
-    card = card_tool.load_card(campaign) or fm.fail("no campaign card")
     src_title = next((d.get("title", "") for d in data.get("sources", []) if script.get("source_url", "")[-11:] in d.get("url", "")), "")
     human = [emoji_note] if emoji_note else []
 
@@ -832,9 +895,7 @@ def main():
         return [list(map(float, p)) for ln in (script.get("lines") or []) for p in (ln.get("cut_pieces") or [])]
 
     def align():
-        lp = line_cut_pieces()
-        if (script.get("cut") or {}).get("pieces") and \
-                (not lp or lp == [list(map(float, p)) for p in script["cut"]["pieces"]]):
+        if (script.get("cut") or {}).get("pieces") and a.redo != "align":
             return {"skipped": "the pick already has its exact word cut"}
         code, text = R.tool("align", "topic_scan.py", campaign.name, "--align", topics, "--pick", a.pick)
         data.update(json.loads(topics.read_text(encoding="utf-8")))
@@ -846,23 +907,30 @@ def main():
 
     R.step("align", align)
     cut = script["cut"]
-    clip = campaign / cut["clip"]
+    R.state["cut_input"] = cut_input(script)
+    context_name = name if a.job else Path(cut["clip"]).stem.removeprefix("ctx_")
+    clip = campaign / "previews" / f"ctx_{context_name}.mp4"
 
     def do_cut():
+        if a.clip:
+            return {"raw": str(clip_path), "clip": str(clip_path)}
         side = clip.with_suffix(".json")
-        expected = line_cut_pieces() or [list(map(float, p)) for p in cut["pieces"]]
-        same = side.is_file() and [list(map(float, p)) for p in json.loads(side.read_text(encoding="utf-8"))["scenes"]] == expected
+        expected = (line_cut_pieces() if a.redo == "cut" else []) or [list(map(float, p)) for p in cut["pieces"]]
+        info = json.loads(side.read_text(encoding="utf-8")) if side.is_file() else {}
+        same = stage != "align" and info.get("source") == cut["source"] and [list(map(float, p)) for p in info.get("scenes", [])] == expected
         import context_clip
         if clip.is_file() and same and not context_clip.frame_gaps(clip):
             return {"clip": str(clip), "skipped": "clip exists with the same pieces"}
-        args = re.findall(r'"[^"]*"|\S+', cut["command"])[2:]
-        code, text = R.tool("cut", "context_clip.py", *[x.strip('"') for x in args])
+        code, text = R.tool("cut", "context_clip.py", campaign.name, cut["source"], context_name,
+                            *[f"{a}-{b}" for a, b in expected], "--no-snap")
         if code or not clip.is_file():
             fm.fail(f"context_clip failed: {text[-400:]}")
         return {"clip": str(clip), "sheet": grab(r"Scenes sheet[^:]*: (.+)$", text)}
 
     def do_brief():
-        args = ["edit_template.py", campaign.name, "brief", clip] + (["--quick"] if a.quick_brief else [])
+        args = ["edit_template.py", campaign.name, "brief", clip, "--brief-template", "T15"]
+        if a.quick_brief or os.environ.get("WHOP_GEMINI_EDIT") != "1":
+            args.append("--quick")
         code, text = R.tool("brief", *args)
         plan = grab(r"Draft plan \(fill in, then build with --plan\): (.+\.json)", text)
         if code or not plan:
@@ -874,23 +942,15 @@ def main():
     pieces_wanted = max(4, round(0.3 * (cut.get("length_s") or 15))) + 1  # one may become the card  # T15 cut density (~5.5 edges per 10 s)
 
     def do_broll():
-        if card_preset(card)["no_broll"]:
-            return {"broll": None, "skipped": "no_broll preset in card.json"}
-        import prebuild
-        for f in sorted((campaign / "previews" / "broll").glob("*.json"), reverse=True):  # this pick's earlier run
-            try:
-                d = json.loads(f.read_text(encoding="utf-8"))
-            except ValueError:
-                continue
-            if Path(d.get("script", "")).name == topics.name and d.get("pick") == idx + 1 and d.get("name") == script["name"] \
-                    and all(Path(p["file"]).is_file() for p in d.get("pieces", [])) \
-                    and len(d.get("pieces", [])) >= pieces_wanted and not any(t < 1.25 for p in d["pieces"] for t in prebuild.piece_flaws(p["file"])):
-                return {"broll": str(f), "skipped": "reused this pick's earlier b-roll run"}
-        code, text = R.tool("broll", "broll_finder.py", campaign.name, topics, "--pick", idx + 1, "--pieces", pieces_wanted)
-        f = grab(r"^Saved (.+\.json) \(", text)
-        if code or not f:
-            fm.fail(f"broll_finder failed: {text[-400:]}")
-        return {"broll": f}
+        if not wants_broll:
+            return {"broll": None, "skipped": "B-roll was not requested"}
+        try:
+            code, text = R.tool("broll", "broll_finder.py", campaign.name, topics, "--pick", idx + 1,
+                                "--pieces", min(pieces_wanted, 3), "--rounds", 1, "--max-downloads", 5, timeout=120)
+        except subprocess.TimeoutExpired:
+            return {"broll": None, "skipped": "B-roll search reached its 120-second budget"}
+        file = grab(r"^Saved (.+\.json) \(", text)
+        return {"broll": file if not code else None, "skipped": None if file and not code else "B-roll search returned no usable footage"}
 
     with ThreadPoolExecutor(1) as pool:  # b-roll (Gemini + downloads) runs while the clip is cut and briefed
         job = pool.submit(R.step, "broll", do_broll)
@@ -899,16 +959,20 @@ def main():
         job.result()
     human += R.state["steps"]["brief"].get("check_words", [])
     human += [f"CUT NOTE (topic_scan): {n}" for n in cut.get("notes", [])]
-    plan_file = out_dir / f"plan_{name}.json"
+    broll_step = R.state["steps"]["broll"]
+    if wants_broll and broll_step.get("skipped"):
+        human.append(broll_step["skipped"])
+    if preset["require_broll"] and not broll_step.get("broll"):
+        fm.fail("STOP: this campaign requires B-roll. Supply approved footage before building.")
     c = clip_words(campaign, clip)
 
     def do_plan():
         draft = json.loads(Path(R.state["steps"]["brief"]["draft"]).read_text(encoding="utf-8"))
         broll_path = R.state["steps"]["broll"].get("broll")
         broll = json.loads(Path(broll_path).read_text(encoding="utf-8")) if broll_path else {"events": [], "pieces": []}
-        plan = make_plan(campaign, card, script, cut, broll, draft["clips"][0], c, hook, a.title, src_title)
-        plan_file.write_text(json.dumps({"template": "T15", "style": "S8", "look": False, "version": 1,
-                                         "clips": [plan]}, indent=2, ensure_ascii=False), encoding="utf-8")
+        plan = make_plan(campaign, job_card, script, cut, broll, draft["clips"][0], c, hook, a.title, src_title)
+        tools_lock.atomic_write(plan_file, json.dumps({"template": "T15", "style": "S8", "look": False, "version": 1,
+                                         "clips": [plan]}, indent=2, ensure_ascii=False))
         return {"plan": str(plan_file), "notes": plan["make_clip_notes"], "emoji": emoji_check(hook)}
 
     R.step("plan", do_plan)
@@ -921,49 +985,43 @@ def main():
 
     def save_plan(saved):
         v = plan_schema.bump(saved)
-        plan_file.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
+        tools_lock.atomic_write(plan_file, json.dumps(saved, indent=2, ensure_ascii=False))
         fm.say(f"plan v{v} saved: {plan_file.name}")  # readback: every save is visible, a dropped edit too
 
     def do_checks():
         log = []
         for f in R.logs.glob("check_only*.log"):  # this run's checks only
             f.unlink()
-        R.tool("autofix1", "prebuild.py", campaign.name, clip, "--plan", plan_file, "--autofix", "--skip-join-listen")
         saved = load_plan()
         p0 = saved["clips"][0]
         cw = clip_words(campaign, clip, p0)
-        log.append(place_card(p0, cw) or "no photo card")
-        import prebuild  # two sounds on one beat (a return whoosh on the next piece's whoosh): the return one goes
-        fixes = []
-        prebuild.run(p0, cw, layout(), None, listen=False, card=card, fixes=fixes)
-        log += prebuild.apply_fixes(p0, [f for f in fixes if f[2] in ("sfx_out", "_drop")])
-        tune_density(p0, cw, sorted(content(cw["words"]), key=lambda w: -len(key(w["w"]))), log)  # again, after the drops
-        save_plan(saved)
-        for rnd in range(3):
-            R.tool(f"autofix{rnd + 2}", "prebuild.py", campaign.name, clip, "--plan", plan_file, "--autofix")
-            code, text = R.tool(f"check_only{rnd + 1}", "edit_template.py", campaign.name, "T15", clip, "--plan", plan_file,
-                                "--check-only")
-            groups = parse_checks(text)
-            ok = "ALL CHECKS OK" in text
-            rejects = [ln for ln in groups.get("B-ROLL CHECK", []) if "REJECT this piece" in ln]
-            if ok or not rejects:
-                break
-            saved = load_plan()  # a b-roll piece with a cut/flash in its first 1.2 s: dropped (the rest stays)
-            p = saved["clips"][0]
-            bad = [float(x) for ln in rejects for x in re.findall(r"= ([\d.]+) s clip", ln)[:1]]
-            gone = [e for e in p["events"] if e["type"] == "cutaway_video" and any(abs(e["time"] - t) < 0.05 for t in bad)]
-            p["events"] = [e for e in p["events"] if e not in gone]
-            log += [f"b-roll on '{e['sync_word']}' dropped (its picture cuts or flashes inside the first 1.2 s): {e['file']}"
-                    for e in gone]
-            if not gone:
-                break
+        if any(e["type"] == "photo_card" for e in p0["events"]):
+            log.append(place_card(p0, cw) or "no photo card")
+        before = json.loads(plan_file.read_text(encoding="utf-8"))
+        if before != saved:
             save_plan(saved)
-        fails = {g: v for g, v in groups.items() if v and g not in NOT_FAILS and g not in accepted}
-        info = {g: v for g, v in groups.items() if v and (g in NOT_FAILS or g in accepted)}
-        all_ok = "ALL CHECKS OK" in text
-        ok = all_ok or not fails  # only accepted groups left: build (their lines stay human items in the report)
+        fix_code, fix_text = R.tool("autofix", "prebuild.py", campaign.name, clip, "--plan", plan_file,
+                                    "--autofix", "--skip-join-listen")
+        if fix_code not in (0, 1) or "Pre-build " not in fix_text:
+            fm.fail(f"Mechanical check failed: {fix_text[-500:]}")
+        code, text = R.tool("check_only", "edit_template.py", campaign.name, "T15", clip, "--plan", plan_file,
+                            "--check-only")
+        if code or "Check only:" not in text:
+            fm.fail(f"Pre-build check failed: {text[-500:]}")
+        groups = parse_checks(text)
+        if "ALL CHECKS OK" not in text and not any(groups.values()):
+            fm.fail(f"Pre-build check returned an unrecognized failure: {text[-500:]}")
+        if preset["require_broll"] and not any(e["type"] == "cutaway_video" for e in load_plan()["clips"][0]["events"]):
+            groups["REQUIRED FOOTAGE"] = ["Campaign requires usable B-roll in the final cut."]
+        advisory = set(NOT_FAILS) | accepted
+        if load_plan()["clips"][0].get("broll_optional"):
+            advisory |= {"FRAMING CHECK", "LOOK CHECK"}
+        advisory.discard("REQUIRED FOOTAGE")
+        fails = {g: v for g, v in groups.items() if v and g not in advisory}
+        info = {g: v for g, v in groups.items() if v and g in advisory}
+        ok = not fails  # only accepted groups left: build (their lines stay human items in the report)
         sheet = broll_sheet(load_plan()["clips"][0], out_dir / f"{name}_broll_sheet.png")
-        return {"done": ok, "ok": ok, "fails": fails, "info": info, "log": log, "skip_prebuild": not all_ok,
+        return {"done": ok, "ok": ok, "fails": fails, "info": info, "log": log,
                 "broll_sheet": str(sheet) if sheet else None,
                 "pieces": [f"{e.get('sync_word')}: {e.get('copies', '')[:120]} ({e['file']})" for e in load_plan()["clips"][0]["events"]
                            if e["type"] in ("cutaway_video", "photo_card") and e.get("file")]}
@@ -971,6 +1029,7 @@ def main():
     accepted = {x.upper() for x in a.accept}
     chk = R.step("checks", do_checks)
     R.state["checks_last"] = chk
+    R.state["plan_digest"] = digest(plan_file)
     R.save()
     if chk.get("broll_sheet"):
         human.append(f"LOOK at every picture the edit cuts to (does each show what its word says?): {chk['broll_sheet']}")
@@ -981,7 +1040,8 @@ def main():
             human += [human_note(g, x) for x in v]
         R.state["steps"].pop("checks", None)  # re-checked on the next run (after the human fix in the plan)
         R.save()
-        write_report(R, campaign, name, script, hook, clip, plan_file, human, stopped=True)
+        R.state["report_path"] = str(write_report(R, campaign, name, script, hook, clip, plan_file, human, stopped=True))
+        R.save()
         fm.fail("checks need a human: fix the plan (or the hook/title), then run the same command again")
     if a.dry:
         write_report(R, campaign, name, script, hook, clip, plan_file, human, stopped=False)
@@ -993,12 +1053,17 @@ def main():
             fm.fail("MAX RENDERS (2) reached for this clip: the owner takes it from here. Do NOT rebuild or "
                     "hand-edit the plan again - collect what is wrong and tell the owner.")
         R.state["builds"] = R.state.get("builds", 0) + 1
-        skip = ["--skip-prebuild"] if R.state.get("checks_last", {}).get("skip_prebuild") else []  # only accepted groups failed
+        # The same renderer's check-only pass already validated this exact plan.
+        if R.state["plan_digest"] != digest(plan_file):
+            fm.fail("STOP: the plan changed after verification. Re-run the checks.")
+        R.save()
         code, text = R.tool(f"build{R.state['builds']}", "edit_template.py", campaign.name, "T15", clip, "--plan", plan_file,
-                            "--no-open", "--no-listen", *skip)
+                            "--no-open", "--no-listen", "--skip-prebuild")
         mp4 = grab(r"^Clip 1: (.+\.mp4)$", text)
         if code or not mp4:
             fm.fail(f"build failed: {text[-800:]}")
+        # The renderer saves the plan it used. Resume from that saved version.
+        R.state["plan_digest"] = digest(plan_file)
         auto = re.findall(r"^\s{4}(.+)$", text.split("AUTO CHECK problems")[1], re.M)[:20] if "AUTO CHECK problems" in text else []
         return {"mp4": mp4, "upload": grab(r"post this one: (.+\.mp4)", text) or mp4,
                 "preview": grab(r"Review copy with the in-app song \(NOT for upload\): (.+\.mp4)", text),
@@ -1058,6 +1123,14 @@ def write_report(R, campaign, name, script, hook, clip, plan_file, human, stoppe
     st = R.state["steps"]
     out = R.file.parent / f"{name}_report.md"
     lines = [f"# {name}: {script['name']} (pick #{script['rank']})", "", f"Hook: {hook}", f"Clip: {clip}", f"Plan: {plan_file}"]
+    lines += ["", f"Source: {script.get('source_url', '')}", "## Source evidence"]
+    for line in script.get("lines", []):
+        start = line.get("source_start_s", 0)
+        heard = line.get("heard")
+        quote = f'Whisper match: ?{heard}?' if heard else "Word match unavailable"
+        speaker = line.get("speaker") or "unknown"
+        lines.append(f"- {start:.1f}s | ?{line['text']}? | {quote} | speaker suggestion: {speaker} (unverified)")
+    lines.append("")
     b = st.get("build") or {}
     if b:
         lines += [f"Upload file (no music, CTA): {b.get('upload')}", f"Owner preview (in-app song mixed): {b.get('preview')}",
@@ -1104,13 +1177,15 @@ def write_report(R, campaign, name, script, hook, clip, plan_file, human, stoppe
     lines += ["## Time per step", "| step | took | when |", "|---|---|---|",
               *[f"| {k} | {v.get('took_s', 0):.0f} s | {v.get('at', '')} |" for k, v in st.items()],
               f"| total | {sum(v.get('took_s', 0) for v in st.values()):.0f} s | |", ""]
+    count = sum(len(re.findall(r"^Hosted Gemini request ", path.read_text(encoding="utf-8", errors="replace"), re.M))
+                for path in R.logs.glob("*.log"))
+    lines += [f"Edit Gemini calls in saved tool logs: {count}", f"Build attempts: {R.state.get('runs', 0)}", ""]
     code, text = R.tool("retro", "retro.py", campaign.name, "--no-save", "--since", R.state.get("started", time.strftime("%m-%d %H:%M")))
     lines += ["## Retro (retro.py --no-save)", "```", text.strip(), "```"]
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tools_lock.atomic_write(out, "\n".join(lines) + "\n")
     fm.say(f"Report: {out}")
     return out
 
 
 if __name__ == "__main__":
-    import tools_lock  # tool code is not changed while a clip is made
-    tools_lock.held(sys.argv[1] if len(sys.argv) > 1 else "?", "make_clip", main)
+    main()

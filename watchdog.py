@@ -164,7 +164,7 @@ def pending_scheduled_clips(log_file=None, queue_file=None, state=None):
     entries = _read_jsonl(log_file or pub.LOG)
     submitted_urls = set()
     for e in entries:
-        if e.get("type") == "submission" and e.get("status") in ("submitted", "already_submitted") and e.get("url"):
+        if e.get("type") == "submission" and e.get("verified") and e.get("url"):
             submitted_urls.add(camp_tool._norm_url(e["url"]))
 
     handled = (state or {}).get("handled", {})
@@ -376,12 +376,11 @@ def poll_once(window_spec, log_file=None, queue_file=None, state_file=None, dry_
             return {"action": "stopped", "processed": processed, "stopped_reason": msg}
 
         if status in ("submitted", "already_submitted"):
-            if not dry_run:
-                camp_tool.log(camp_dir, "submitted", f"{url} {status}" + (" (verified)" if verified else " (UNVERIFIED)"))
-            else:
-                fm.say(f"  [DRY-RUN campaign.py log] \"{camp_name}\" submitted {url} {status}")
-
             if verified:
+                if not dry_run:
+                    camp_tool.log(camp_dir, "submitted", f"{url} (verified)")
+                else:
+                    fm.say(f'  [DRY-RUN campaign.py log] "{camp_name}" submitted {url} --verified')
                 state["handled"][vid] = {"status": status, "at": now_dt.isoformat(), "verified": True}
                 save_state(state, state_file, dry_run=dry_run)
                 _ping(f"Live + submitted: {title} {url} ({camp_name})", urgent=False, click=url, dry_run=dry_run)

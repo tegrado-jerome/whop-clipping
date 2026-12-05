@@ -141,12 +141,21 @@ def verify(page, link):
     page.goto(SUBMISSIONS_URL, wait_until="domcontentloaded")
     pause(2, 4)
     check_page(page)
-    key = re.sub(r"[?#].*", "", link).rstrip("/").rsplit("/", 1)[-1]
-    return key in page.content()
+    from campaign import _norm_url
+    key = _norm_url(link)
+    urls = page.locator("a[href]").evaluate_all("(links) => links.map(link => link.href)")
+    urls.extend(re.findall(r"https?://[^\s<>\"]+", page.inner_text("body")))
+    return any(_norm_url(url) == key for url in urls)
 
 
 def submit(campaign, link, dry_run=False):
     """Returns {"status", "detail", "verified"}; status is submitted, already_submitted, failed, blocked or dry_run."""
+    from tools_lock import exclusive
+    with exclusive(fm.ROOT / ".cache" / "workflow" / "cr-browser.lock"):
+        return submit_locked(campaign, link, dry_run)
+
+
+def submit_locked(campaign, link, dry_run):
     url = campaign_url(campaign)
     if not url:
         return {"status": "failed", "detail": "no contentrewards.com campaign link in campaign-rules/", "verified": False}
@@ -199,7 +208,10 @@ def main():
     if not args.dry_run:
         import publish
         publish.log_submission(campaign.name, args.link, r)
-    sys.exit(0 if r["status"] in ("submitted", "already_submitted", "dry_run") else 1)
+        if r["verified"]:
+            import campaign as card_tool
+            card_tool.log(campaign, "submitted", f"{args.link} (verified)")
+    sys.exit(0 if r["verified"] or r["status"] == "dry_run" else 1)
 
 
 if __name__ == "__main__":

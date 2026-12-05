@@ -9,8 +9,8 @@ Written 2026-12-03 from the real `add_argument` / plan keys. Never grep the .py 
 - A narrow/empty-glyph hook emoji is auto-swapped to a tested round one (owner informed in the report).
 
 ## The dispatcher (any model, any CLI)
-- `python ops.py next "<campaign>" --by <label>` = THE next command from repo state (claim -> card -> live rules read -> unsubmitted CR submit first -> exact `yt-dlp` / `make_clip` / `ops.py channels` line). `ops.py task ... --pick N --hook "..."` records the owner's pick as the scope card; `ops.py channels "<campaign>"` lists eligible channels, Chrome profiles, today's upload counts, and exact post-confirmation commands; `ops.py done` clears the task card. `docs/runbook.md` is the whole session job.
 - `python plan_edit.py <plan.json> [options]` = deterministic, UTF-8-safe, schema-validated CLI plan patcher (replaces hand-editing JSON or `tmp_*.py` scripts). Options: `--show`, `--hook`, `--title`, `--word-fix "START:heard=said"`, `--drop-broll N|word`, `--no-broll`, `--drop-card`, `--card-y`, `--card-size`, `--music FILE`, `--music-start S`, `--baked-music`, `--no-music`, `--hook-y`, `--caption-y`, `--hook-size`, `--caption-size`, `--trim-start`, `--trim-end`, `--keep-pause A-B`, `--cut-out A-B[:why]`, `--reframe IDX:k=v,...`, `--fill-sfx`, `--autofix CAMPAIGN CLIP`.
+- Start or resume with `python ops.py next ... --by <label>`. Use the generated approval and build commands. See [the runbook](runbook.md).
 - `card.json` `edit_preset` = declarative per-campaign defaults read by `make_clip.py`: `{"no_broll": bool, "no_photo_card": bool, "default_music": "path", "music_start_s": 0.0, "no_music": bool}` (top-level shorthands also supported).
 - `python passrate.py` = campaign economics table (posted/submitted/pass/pending/rejected + PRUNE CANDIDATE verdicts).
 - `python retention.py` = retention due list; `retention.py log <url> <pct>` records it.
@@ -18,15 +18,13 @@ Written 2026-12-03 from the real `add_argument` / plan keys. Never grep the .py 
 
 ## Rules that save renders (from the usage analysis 12-03)
 - Real plan keys: `caption_y`, `reframe[].offset_y / subject_x / scale / crop_bottom`, card `size / screen_y`. These do NOT exist: `caption_pos`, `crop_left`, `no_sfx`, `skip_density`.
-- No Gemini/OpenAI keys exist, so DON'T pass `--no-listen`, `--no-fit`, `--skip-join-listen` out of habit. `--skip-prebuild` only when the owner says so.
 - Montage / non-speech edits: the speech checks don't apply; don't copy the last clip's plan.py / mk.py (AGENTS.md rule 8): add the option to edit_template.py.
-- Plan JSON edits: ONE python script that writes UTF-8 (`open(p,"w",encoding="utf-8")`, `ensure_ascii=False`); a Git Bash heredoc through cp1252 garbled an emoji twice.
 - Before any render: `--check-only` all OK, then LOOK at 4-6 frames (face, caption position, card) once, fix everything in ONE plan edit, then render. HDR phone video (.mov, arib-std-b67/bt2020) fails "open encoder failed": run `python hdr_fix.py <file>` once and use the `_sdr.mp4` it writes.
 - Brand/logo photo card: `python card_logo.py "<brand>" [--library-name x]` fetches the logo ONCE (Wikimedia) and writes the white square `broll-library/<name>/card_logo/photo_card.png`; look at it once, then reuse.
-- Join listen = local Whisper now (no keys): its notes are CHECK BY EAR, never a stop; do not pass --no-listen / --skip-join-listen.
+- Join listen uses local Whisper by default: its notes are CHECK BY EAR, never a stop; do not pass --no-listen / --skip-join-listen.
 - `strip.py <mp4> --sound` for sheets (no `-h`); sheets are auto-shrunk to 1400 px.
 
-Items marked (Gemini-era) still exist but their Gemini/OpenAI part is switched off now; agents still pass them out of habit.
+Hosted edit checks are off by default. The production scan and explicitly requested B-roll can use Gemini.
 
 ## make_clip.py  (one command: align, cut, brief, broll, plan, checks, build, qa, report)
 | option | meaning |

@@ -474,8 +474,9 @@ def sound_precheck(plan, catalog, layout=None):
     times = sorted(t for t in [c["time"] for c in plan.get("sfx", [])] + [e["time"] for e in plan.get("events", [])
                                                                        if e.get("sfx_file")] if a <= t <= b)
     edges = [a] + times + [b]
-    out += [f"no sound {x:.1f}-{y:.1f}s (over {MAX_SOUND_GAP_S:.0f} s)" for x, y in zip(edges, edges[1:])
-            if kept(y) - kept(x) > MAX_SOUND_GAP_S]
+    if not plan.get("broll_optional"):
+        out += [f"no sound {x:.1f}-{y:.1f}s (over {MAX_SOUND_GAP_S:.0f} s)" for x, y in zip(edges, edges[1:])
+                if kept(y) - kept(x) > MAX_SOUND_GAP_S]
     for c in plan.get("sfx", []):
         if not c.get("why", "").strip():
             out.append(f"{c['file']} at {c['time']:.1f}s has no 'why' (what is on screen + why this sound fits)")
