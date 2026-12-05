@@ -144,6 +144,26 @@ with tempfile.TemporaryDirectory() as td:
           "yt-dlp -f" in nxt_out and "gemini_watch.py" in nxt_out and "topic_scan.py" in nxt_out,
           nxt_out[:200])
 
+    # Test ops.cmd_done HARD-BLOCKS when a live upload is unsubmitted on Content Rewards
+    (fake_camp / ".task").write_text(json.dumps({"pick": 1}), encoding="utf-8")
+    camp_mod.log(fake_camp, "live", "https://www.youtube.com/shorts/dQw4w9WgXcQ")
+    buf3 = io.StringIO()
+    with contextlib.redirect_stdout(buf3):
+        ops.cmd_done(fake_camp, by="test")
+    done_blocked = buf3.getvalue()
+    check("ops.cmd_done BLOCKS clearing task when a live upload is unsubmitted on CR",
+          "STOP: CANNOT finish" in done_blocked and "cr_submit.py" in done_blocked and (fake_camp / ".task").is_file(),
+          done_blocked[:200])
+
+    # Once submitted is logged, ops.cmd_done clears the task cleanly
+    camp_mod.log(fake_camp, "submitted", "https://www.youtube.com/shorts/dQw4w9WgXcQ")
+    buf4 = io.StringIO()
+    with contextlib.redirect_stdout(buf4):
+        ops.cmd_done(fake_camp, by="test")
+    check("ops.cmd_done clears task once live upload is submitted on CR",
+          "Scope card cleared" in buf4.getvalue() and not (fake_camp / ".task").is_file(),
+          buf4.getvalue()[:200])
+
 print()
 if fails:
     print(f"FAIL: {len(fails)} problem(s): " + ", ".join(fails))
