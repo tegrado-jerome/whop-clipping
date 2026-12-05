@@ -774,6 +774,11 @@ def shots_check(plan, clip_path, spans, events, band, dur, fixes=None):
                 where = "none" if near is None else f"{near:.2f} s"
                 res["SHOT CHECK"].append(f"reframe switch at {t:.2f} s clip sits on no camera change (nearest {where}): "
                                          "a crop jump inside one shot: move it onto the change or join the two")
+                if fixes is not None:
+                    left_i = next((j for j, o in enumerate(refs) if abs(float(o["end"]) - t) < 0.02), None)
+                    right_i = next((j for j, o in enumerate(refs) if abs(float(o["start"]) - t) < 0.02), None)
+                    if left_i is not None and right_i is not None and left_i != right_i:
+                        fixes.append(("reframe_merge", (left_i, right_i), "merge", round(t, 3)))
     if res["SHOT CHECK"] and fixes is not None:
         return res  # the shots are measured once the switches sit right (next autofix round)
     info = ed_probe(clip_path)
@@ -1206,7 +1211,11 @@ def apply_fixes(plan, fixes):
     for kind, i, field, value in fixes:
         seen[(kind, i, field)] = value
     drop = []
+    merge_refs = []
     for (kind, i, field), value in seen.items():
+        if kind == "reframe_merge":
+            merge_refs.append((i, value))
+            continue
         if kind == "reframe":
             r = plan["reframe"][i]
             if r.get(field) != value:
@@ -1239,6 +1248,17 @@ def apply_fixes(plan, fixes):
             item[field] = value
     for i in sorted(drop, reverse=True):
         plan["sfx"].pop(i)
+    if merge_refs and plan.get("reframe"):
+        refs = plan["reframe"]
+        merged_away = set()
+        for (li, ri), t_val in sorted(merge_refs, key=lambda x: -x[0][1]):
+            if li in merged_away or ri in merged_away or li >= len(refs) or ri >= len(refs):
+                continue
+            refs[li]["end"] = refs[ri]["end"]
+            merged_away.add(ri)
+            done.append(f"reframe {li + 1}+{ri + 1}: merged across non-cut switch at {t_val:.2f} s")
+        if merged_away:
+            plan["reframe"] = [r for idx, r in enumerate(refs) if idx not in merged_away]
     return done
 
 

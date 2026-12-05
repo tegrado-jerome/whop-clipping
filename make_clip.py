@@ -289,9 +289,22 @@ def texts_for(card, hook, script, title_override, source_title):
     return title, "\n".join(x for x in lines if x)
 
 
+def card_preset(card):
+    """Read declarative edit_preset flags from card.json (with top-level shorthand fallbacks)."""
+    ep = dict((card or {}).get("edit_preset") or {})
+    return {
+        "no_broll": bool(ep.get("no_broll", (card or {}).get("no_broll", False))),
+        "no_photo_card": bool(ep.get("no_photo_card", (card or {}).get("no_photo_card", False))),
+        "default_music": str(ep.get("default_music", (card or {}).get("default_music", "")) or "").strip(),
+        "music_start_s": float(ep.get("music_start_s", (card or {}).get("music_start_s", 0.0)) or 0.0),
+        "no_music": bool(ep.get("no_music", (card or {}).get("no_music", False))),
+    }
+
+
 def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override, source_title):
     """The T15 plan, all choices by fixed rules (notes say every one)."""
     plan = json.loads(json.dumps(draft))
+    preset = card_preset(card)
     words, notes = c["words"], []
     rng = line_ranges(script, cut)
     plan["hook_text"] = split_hook(hook)
@@ -304,7 +317,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
     plan["highlight_words"] = list(dict.fromkeys(strip_emoji(w["w"]).strip(".,?!") for w in keys))
     first = words[0]["s"] if words else 0.0
     events, sfx = [], []
-    photo = card_photo(script, broll)
+    photo = None if preset["no_photo_card"] else card_photo(script, broll)
     if photo:
         events.append({"type": "photo_card", "time": round(first, 2), "sync_word": "", "position": "on",
                        "duration_s": CARD["dur"], "content": "", "source_time": -1, "screen_x": 0, "screen_y": 0.22,
@@ -312,6 +325,8 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                        "sfx_file": SFX["pop"], "sfx_max_s": 0.5, "copies": f"photo card: {photo.get('shows', script['name'])}"})
         if photo.get("unchecked") or photo.get("card_only"):
             notes.append(f"LOOK: the photo card is a Wikimedia photo nobody watched yet: {photo['file']} ({photo['shows']})")
+    elif preset["no_photo_card"]:
+        notes.append("photo card skipped (card.json edit_preset.no_photo_card)")
     else:
         notes.append(f"no photo card: no photo of {script['name']} in the b-roll, the library or Wikimedia")
     card_end = first + CARD["dur"] if photo else 2.0
@@ -322,7 +337,10 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
     edit_t = lambda t: ed.to_timeline(t, spans0)
     taken = []
     fits = lambda w: w is not None and edit_t(w["s"]) is not None and w["s"] >= card_end         and edit_t(w["s"]) + 1.2 <= last_clause + prebuild.J_CUT_S and all(abs(w["s"] - t) >= 1.25 for t in taken)
-    for e in sorted(broll.get("events", []), key=lambda e: e.get("line", 1)):
+    broll_events = [] if preset["no_broll"] else sorted((broll or {}).get("events", []), key=lambda e: e.get("line", 1))
+    if preset["no_broll"]:
+        notes.append("no b-roll cutaways (card.json edit_preset.no_broll: using zoom punches + rhythm sfx)")
+    for e in broll_events:
         if photo and Path(e["file"]).as_posix() == Path(photo["file"]).as_posix():
             notes.append(f"b-roll {Path(e['file']).name} left out: it is the photo card")
             continue
@@ -364,6 +382,9 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                     "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
     keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
     plan["events"], plan["sfx"] = events, sfx
+    if preset["no_broll"]:
+        import plan_edit
+        plan_edit.apply_fill_sfx(plan)
     tune_density(plan, c, keys, notes)
     logo = campaign / "resource-materials" / "brand-assets" / "logo.png"
     if any("logo" in x.lower() for x in card.get("on_screen_must_have", [])):
@@ -372,7 +393,23 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         else:
             notes.append("HUMAN: the card wants a logo on screen but resource-materials/brand-assets/logo.png is missing")
     plan["title"], plan["caption"] = texts_for(card, hook, script, title_override, source_title)
-    plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
+    if preset["no_music"]:
+        plan["no_music"] = True
+        plan.pop("preview_song", None)
+        plan["music_file"] = None
+        notes.append("music disabled (card.json edit_preset.no_music)")
+    elif preset["default_music"]:
+        ps = plan.setdefault("preview_song", {})
+        ps["file"] = Path(preset["default_music"]).as_posix()
+        ps["start_s"] = preset["music_start_s"]
+        ps.setdefault("vs_voice_db", -10.0)
+        ps["loop"] = True
+        ps["duck"] = False
+        ps.pop("hush", None)
+        plan["in_app_song"] = Path(preset["default_music"]).stem
+        notes.append(f"music preset applied from card.json: {ps['file']}")
+    else:
+        plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
     if plan.get("preview_song"):
         plan["preview_song"].pop("hush", None)  # owner 11-30: the music never dips
     plan.update(denoise=False, vivid_colour=0, sharpen=1.0)  # owner 11-30: the camera's own clean look, crisp
@@ -837,6 +874,8 @@ def main():
     pieces_wanted = max(4, round(0.3 * (cut.get("length_s") or 15))) + 1  # one may become the card  # T15 cut density (~5.5 edges per 10 s)
 
     def do_broll():
+        if card_preset(card)["no_broll"]:
+            return {"broll": None, "skipped": "no_broll preset in card.json"}
         import prebuild
         for f in sorted((campaign / "previews" / "broll").glob("*.json"), reverse=True):  # this pick's earlier run
             try:
@@ -865,7 +904,8 @@ def main():
 
     def do_plan():
         draft = json.loads(Path(R.state["steps"]["brief"]["draft"]).read_text(encoding="utf-8"))
-        broll = json.loads(Path(R.state["steps"]["broll"]["broll"]).read_text(encoding="utf-8"))
+        broll_path = R.state["steps"]["broll"].get("broll")
+        broll = json.loads(Path(broll_path).read_text(encoding="utf-8")) if broll_path else {"events": [], "pieces": []}
         plan = make_plan(campaign, card, script, cut, broll, draft["clips"][0], c, hook, a.title, src_title)
         plan_file.write_text(json.dumps({"template": "T15", "style": "S8", "look": False, "version": 1,
                                          "clips": [plan]}, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -1001,7 +1041,15 @@ def main():
     human += [f"BUILD: {x}" for x in b["not_ready"]]
     human += [f"BUILD {x}" for x in b.get("left_out", []) if x.startswith("BLINK")]
     R.step("report", lambda: {"report": str(write_report(R, campaign, name, script, hook, clip, plan_file, human, stopped=False))})
-    fm.say(f"\nReport: {R.state['steps']['report']['report']}\nUpload file: {b['upload']}\nTotal {fm.elapsed(T0)}")
+    fm.say(f"\n=== OWNER REVIEW CARD ({name}) ===")
+    fm.say(f"  Preview MP4:   {b.get('preview') or b['upload']}")
+    fm.say(f"  Upload MP4:    {b['upload']}")
+    if R.state.get("checks_last", {}).get("broll_sheet"):
+        fm.say(f"  B-roll sheet:  {R.state['checks_last']['broll_sheet']}")
+    fm.say(f"  Report:        {R.state['steps']['report']['report']}")
+    fm.say(f"  Tweak command: python plan_edit.py \"{plan_file.as_posix()}\" --show")
+    fm.say(f"  Human items:   {len(human)} ({'NONE - ready for owner review' if not human else 'see below'})")
+    fm.say(f"  Total time:    {fm.elapsed(T0)}")
     for h in human:
         fm.say(f"  HUMAN: {h}")
 

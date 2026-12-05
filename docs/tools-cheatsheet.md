@@ -9,7 +9,9 @@ Written 2026-12-03 from the real `add_argument` / plan keys. Never grep the .py 
 - A narrow/empty-glyph hook emoji is auto-swapped to a tested round one (owner informed in the report).
 
 ## The dispatcher (any model, any CLI)
-- `python ops.py next "<campaign>" --by <label>` = THE next command from repo state (claim -> card -> live rules read -> unsubmitted CR submit first -> the exact make_clip line). `ops.py task ... --pick N --hook "..."` records the owner's pick as the scope card; `ops.py done` clears it. `docs/runbook.md` is the whole session job.
+- `python ops.py next "<campaign>" --by <label>` = THE next command from repo state (claim -> card -> live rules read -> unsubmitted CR submit first -> exact `yt-dlp` / `make_clip` / `ops.py channels` line). `ops.py task ... --pick N --hook "..."` records the owner's pick as the scope card; `ops.py channels "<campaign>"` lists eligible channels, Chrome profiles, today's upload counts, and exact post-confirmation commands; `ops.py done` clears the task card. `docs/runbook.md` is the whole session job.
+- `python plan_edit.py <plan.json> [options]` = deterministic, UTF-8-safe, schema-validated CLI plan patcher (replaces hand-editing JSON or `tmp_*.py` scripts). Options: `--show`, `--hook`, `--title`, `--word-fix "START:heard=said"`, `--drop-broll N|word`, `--no-broll`, `--drop-card`, `--card-y`, `--card-size`, `--music FILE`, `--music-start S`, `--baked-music`, `--no-music`, `--hook-y`, `--caption-y`, `--hook-size`, `--caption-size`, `--trim-start`, `--trim-end`, `--keep-pause A-B`, `--cut-out A-B[:why]`, `--reframe IDX:k=v,...`, `--fill-sfx`, `--autofix CAMPAIGN CLIP`.
+- `card.json` `edit_preset` = declarative per-campaign defaults read by `make_clip.py`: `{"no_broll": bool, "no_photo_card": bool, "default_music": "path", "music_start_s": 0.0, "no_music": bool}` (top-level shorthands also supported).
 - `python passrate.py` = campaign economics table (posted/submitted/pass/pending/rejected + PRUNE CANDIDATE verdicts).
 - `python retention.py` = retention due list; `retention.py log <url> <pct>` records it.
 
