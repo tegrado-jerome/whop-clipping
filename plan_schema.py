@@ -31,14 +31,14 @@ CLIP_KEYS = {
     "montage", "speed", "replay", "logo_badge", "lower_shots", "gameplay", "style",
     # layouts.json plan_defaults (merged into the plan at build)
     "captions", "cut_pauses_over_s", "punch_scale", "hook_stays", "density_per_10s",
-    # seen in real plans
-    "level_note", "fade_out_s",
+    # seen in real plans / written by make_clip.py
+    "level_note", "fade_out_s", "make_clip_notes",
 }
 EVENT_KEYS = {
     "type", "time", "duration_s", "sync_word", "why", "copies", "file", "source_time", "subject_x",
     "punches", "punch_scale", "shake", "fx", "fx_in", "fx_out", "fx_s", "sfx_file", "sfx_out",
     "sfx_max_s", "size", "screen_x", "screen_y", "color", "border", "pop", "pop_s", "max_s",
-    "content", "highlight_words", "text_size", "max_dur", "keep_y", "label_look", "width_px",
+    "content", "highlight_words", "text_size", "max_dur", "max_dur_s", "keep_y", "label_look", "width_px",
     "value", "label", "source", "outlet", "prefix", "suffix", "decimals", "count_s", "steps",
     # seen in real plans
     "adjust", "from", "to", "headline", "name", "position", "role", "visual", "end_word", "text",
@@ -51,7 +51,7 @@ NUMERIC_CLIP = {"caption_y", "hook_y", "hook_size", "caption_size", "caption_sol
                 "trim_end", "music_volume", "music_start_s", "music_stop_s", "music_vs_voice_db",
                 "fade_out_s"}
 NUMERIC_EVENT = {"time", "duration_s", "size", "screen_x", "screen_y", "max_s", "pop_s", "source_time",
-                 "count_s", "text_size"}
+                 "count_s", "text_size", "max_dur_s"}
 MOJIBAKE = re.compile("\ufffd|Ã[\u0080-\u00bf]|â€|Â[\u00a0-\u00bf]")  # U+FFFD or cp1252-through-a-second-codepage pairs
 
 

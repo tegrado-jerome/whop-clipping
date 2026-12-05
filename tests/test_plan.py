@@ -30,6 +30,12 @@ BASE = json.loads((ROOT / "templates" / "standard-plan-T15.json").read_text(enco
 # --- validation -------------------------------------------------------------
 check("the shipped reference plan validates", not plan_schema.validate(BASE))
 
+p_real = copy.deepcopy(BASE)
+p_real["clips"][0]["make_clip_notes"] = ["note from make_clip"]
+p_real["clips"][0]["events"] = [dict(type="cutaway_video", time=2.0, duration_s=1.5, max_dur_s=1.8)]
+check("make_clip_notes and prebuild max_dur_s validate", not plan_schema.validate(p_real),
+      str(plan_schema.validate(p_real))[:120])
+
 p = copy.deepcopy(BASE)
 p["clips"][0]["caption_pos"] = 0.2  # the invented key from the usage analysis
 check("invented clip key is caught", any("caption_pos" in x for x in plan_schema.validate(p)),
