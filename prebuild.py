@@ -378,6 +378,33 @@ def hook_emoji_check(plan):
     return out
 
 
+def polish_check(plan):
+    """Hard quality gate for spoken T15 clips: block deep-fried filters and bare unstyled drafts."""
+    out = []
+    sharpen = float(plan.get("sharpen") or 0)
+    vivid = float(plan.get("vivid_colour") or 0)
+    if sharpen > 1.5:
+        out.append(f"heavy filter: sharpen={sharpen:g} (max 1.5; use sharpen=1.0 via plan_edit.py --clean-look)")
+    if vivid > 0:
+        out.append(f"heavy filter: vivid_colour={vivid:g} (must be 0; run plan_edit.py --clean-look)")
+    for i, r in enumerate(plan.get("reframe") or []):
+        rs = float(r.get("sharpen") or 0)
+        if rs > 1.5:
+            out.append(f"heavy filter: reframe[{i}] sharpen={rs:g} (max 1.5; remove per-shot sharpen override)")
+    hook = (plan.get("hook_text") or "").strip()
+    if not hook:
+        out.append("bare draft: hook_text is empty")
+    elif not ed.EMOJI_RE.search(hook):
+        out.append("bare draft: hook_text has no emoji (add one fitting emoji)")
+    if not (plan.get("hook_highlight_words") or []):
+        out.append("bare draft: hook_highlight_words is empty (highlight 1-3 key hook words)")
+    if not (plan.get("highlight_words") or []):
+        out.append("bare draft: highlight_words is empty (add 3-5 red caption highlight words)")
+    if not (plan.get("events") or []):
+        out.append("bare draft: events is [] (add 2-4 zoom_punch / card / cutaway events)")
+    return out
+
+
 def length_check(length, layout, card, words=(), plan=None):
     """Spoken length (as the build cuts it): the template's range (T15 11-21 s), the card's own minimum wins."""
     lo, hi = layout.get("length_s") or (0, 1e9)
@@ -1159,6 +1186,8 @@ def run(plan, clip, layout, gem=None, t0=0.0, listen=True, card=None, caption_si
                 res["SHOT CHECK"] = [f"shots not measured ({str(e)[:100]})"]
         if not t15 or song:
             return res, {"length_s": round(length, 2), **density(events, beats, length)}
+        if not full.get("montage"):
+            res["POLISH CHECK"] = polish_check(full)
         preset = (card or {}).get("edit_preset") or {}
         required = preset.get("require_broll", (card or {}).get("require_broll"))
         optional = full.get("broll_optional") is True and not required

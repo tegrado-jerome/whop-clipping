@@ -204,7 +204,8 @@ def brief(campaign, clips, layout_code, style_code, t0, quick=False):
             ref = json.loads((ROOT / "templates" / "standard-plan-T15.json").read_text(encoding="utf-8"))["clips"][0]
             t15_draft = {**{k: v for k, v in ref.items() if k not in ("reframe", "word_replace", "hook_highlight_words2")},
                          **clip_part, "reframe": [], "word_replace": [], "hook_highlight_words2": [],
-                         "denoise": False, "vivid_colour": 0, "sharpen": 1.0}
+                         "denoise": False, "vivid_colour": 0, "sharpen": 1.0,
+                         "caption_on_word": True, "words_per_caption": 1}
             if isinstance(t15_draft.get("preview_song"), dict):
                 t15_draft["preview_song"] = {k: v for k, v in t15_draft["preview_song"].items() if k != "hush"}
             drafts.append(t15_draft)
