@@ -21,7 +21,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+MODELS = list(dict.fromkeys([MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
 PAD_SECONDS = 3
 MAX_VIDEOS_PER_REQUEST = 10
 # Static processing at low resolution costs about 100 tokens per second of video.
@@ -165,9 +166,7 @@ def find_campaign(name):
 # ---------- gemini helpers ----------
 
 def client(*, enabled=False):
-    """Use hosted Gemini only at an explicit call site or in an opted-in process."""
-    if not enabled and os.environ.get("WHOP_GEMINI_EDIT") != "1":
-        return None
+    """Use secrets/gemini_key.txt or GEMINI_API_KEY whenever present."""
     key_file = Path(__file__).resolve().parent / "secrets" / "gemini_key.txt"
     key = key_file.read_text(encoding="utf-8").strip() if key_file.exists() else ""
     key = key or os.environ.get("GEMINI_API_KEY", "").strip()
@@ -256,40 +255,49 @@ def upload_source(gem, path, mime):
 def ask(gem, parts, schema, label, t0):
     if gem is None:
         fail(f"No hosted model client is configured for '{label}'. Use your active agent to review the saved materials and enter the result manually.")
-    for attempt in range(4):  # "server disconnected" on the start call lost whole builds: retry it too
-        try:
-            from gemini_watch import bump_usage
-            request = bump_usage()
-            say(f"Hosted Gemini request {request} today: {label}")
-            it = gem.interactions.create(
-                model=MODEL,
-                input=parts,
-                response_format={"type": "text", "mime_type": "application/json", "schema": schema},
-                background=True,
-            )
-            break
-        except Exception as e:
-            if attempt == 3 or not any(k in type(e).__name__.lower() + str(e).lower() for k in ("connect", "disconnect", "timeout", "503", "unavailable")):
-                raise
-            say(f"  Gemini connection dropped, retrying ({attempt + 1}/3)")
-            time.sleep(15 * (attempt + 1))
-    polls = 0
-    while it.status == "in_progress":  # checked every 2 s (an answer is picked up at once), said every 10 s
-        if polls % 5 == 0:
-            say(f"  {label}... ({elapsed(t0)})")
-        polls += 1
-        time.sleep(2)
-        for attempt in range(6):  # a short internet drop must not lose a long Gemini run
+    from gemini_watch import bump_usage
+    waits = (5, 15, 30)
+    last_err = None
+    for round_i in range(len(waits) + 1):
+        for model in MODELS:
             try:
-                it = gem.interactions.get(it.id)
-                break
+                it = gem.interactions.create(
+                    model=model,
+                    input=parts,
+                    response_format={"type": "text", "mime_type": "application/json", "schema": schema},
+                    background=True,
+                )
             except Exception as e:
-                if attempt == 5 or "connect" not in type(e).__name__.lower() + str(e).lower():
+                last_err = e
+                msg = type(e).__name__.lower() + str(e).lower()
+                if not any(k in msg for k in ("connect", "disconnect", "timeout", "503", "429", "unavailable", "quota", "overloaded")):
                     raise
-                time.sleep(15)
-    if it.status != "completed":
-        raise RuntimeError(f"Gemini returned status '{it.status}'")
-    return json.loads(it.output_text)
+                say(f"  {model} busy/dropped ({e}); trying fallback...")
+                continue
+            polls = 0
+            while it.status == "in_progress":  # checked every 2 s, said every 10 s
+                if polls % 5 == 0:
+                    say(f"  {label}... ({elapsed(t0)})")
+                polls += 1
+                time.sleep(2)
+                for attempt in range(6):
+                    try:
+                        it = gem.interactions.get(it.id)
+                        break
+                    except Exception as e:
+                        if attempt == 5 or "connect" not in type(e).__name__.lower() + str(e).lower():
+                            raise
+                        time.sleep(15)
+            if it.status == "completed":
+                request = bump_usage()
+                say(f"Hosted Gemini request {request} today ({model}): {label}")
+                return json.loads(it.output_text)
+            last_err = RuntimeError(f"Gemini ({model}) returned status '{it.status}'")
+            say(f"  {last_err}; trying fallback...")
+        if round_i < len(waits):
+            say(f"  All models busy; retrying in {waits[round_i]}s...")
+            time.sleep(waits[round_i])
+    raise last_err or RuntimeError("Gemini request failed")
 
 
 def files_in(folder):

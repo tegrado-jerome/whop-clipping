@@ -161,7 +161,10 @@ Check groups printed: SAFE ZONE, TITLE, HOOK EMOJI, FRAME GAP, LENGTH, B-ROLL, T
 ## Not in the code (names agents grepped for and did not find)
 `caption_pos`, `caption_offset`, `crop_left/right/top`, `no_sfx`, `skip_density`, `no_captions`, `no_checks`, `skip_check`, `visual_only`, `plan_defaults`. (`cut_pauses_over_s` exists but only in templates/layouts.json per template, not as a plan key; an agent tried to override it per plan and had to test pause limits by hand with `efr.keep_spans`.) Real equivalents: `caption_y`, `reframe[].crop_bottom`, `--skip-prebuild`, `--skip-sound-check`, `captions_off`.
 
-## gemini_watch.py (12-04, owner's free Gemini key, moment finding only)
-`python gemini_watch.py <video> [--start S] [--end E] [--chunk 2100] [--ask "focus"]` -> Flash Lite watches+listens in chunks (360p, ~90 tokens/s; the 14 MB upload limit halves a 35-min chunk, so ~1 request per 17 min of video), prints JSON: start_s/end_s (full-video seconds), quote, famous, why, score. Counter `secrets/gemini_usage.json` stops at 450/day. Run in background. Candidates only: the active agent checks them against the transcript and applies the decision rules in `AGENTS.md`.
-
-gemini_watch.py checks (12-04): Gemini times are MM:SS from the chunk start; every quote is matched against local Whisper (base.en, CPU, no key, no VPN). Output fields: verified, real_start_s, real_end_s, real_words. Use real_* times, ignore verified:false picks. Adds some CPU time per chunk. Moment finding needs no VPN.
+## gemini_watch.py (owner's Gemini key — moment finding + edit review)
+`python gemini_watch.py <video> [--start S] [--end E] [--chunk 2100] [--ask "focus"] [--campaign <name>] [--visual] [--review]`
+- Auto-retries with backoff (5s/15s/30s) across `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` on 429/503 spikes; failed retries don't burn `secrets/gemini_usage.json`.
+- `--campaign <name>`: reads `<campaign>/status.md` so Gemini skips already-used moments.
+- `--visual`: montage/visual mode (keeps non-dialogue moments without Whisper quote matching).
+- `--review`: watches a clip at 2 fps and prints plain edit feedback (dead air, framing, captions, music) instead of JSON.
+- Normal mode still runs local Whisper to attach `real_start_s`/`real_end_s` (`verified: true`), and keeps unverified emotional/visual picks in `--out` too. Moment finding needs no VPN.

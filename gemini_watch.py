@@ -16,7 +16,22 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 KEY = os.path.join(ROOT, "secrets", "gemini_key.txt")
 USAGE = os.path.join(ROOT, "secrets", "gemini_usage.json")
 MODEL = os.environ.get("GEMINI_WATCH_MODEL", "gemini-3.5-flash-lite")
+MODELS = list(dict.fromkeys([MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
 DAILY_STOP = 450
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_WAITS = (5, 15, 30)
+REVIEW_PROMPT = (
+    "Watch and listen to this edited Short clip carefully. Give concise, practical edit feedback with exact MM:SS timestamps: "
+    "(1) dead air, awkward pauses, or weak parts to cut; (2) speaker framing/crop issues; "
+    "(3) caption timing/readability; (4) music/audio balance. {ask}"
+)
+VISUAL_PROMPT = (
+    "You watch and listen to this video chunk. Find up to 4 visually compelling moments for a 10-25 s vertical Short "
+    "(montages, transformations, strong facial acting, reactions, or action — dialogue is optional). {ask} "
+    "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS counted from the START OF THIS CHUNK), "
+    "quote (spoken words if any, or short visual description), famous (person/brand shown), "
+    "question (hook idea in one line), shape (visual), why (one short line), score (1-10)."
+)
 PROMPT = (
     "You watch and listen to this video chunk (a piece of a longer video). "
     "Find up to 4 moments for a 11-21 s vertical Short, using this method: TOPIC FIRST = the public's question "
@@ -58,40 +73,79 @@ def duration(path):
     return float(out)
 
 
-def cut(path, start, length, out):
+def cut(path, start, length, out, fps=1):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(start), "-t", str(length), "-i", path,
-                    "-vf", "scale=-2:360,fps=1", "-c:v", "libx264", "-crf", "30", "-preset", "veryfast",
+                    "-vf", f"scale=-2:360,fps={fps}", "-c:v", "libx264", "-crf", "30", "-preset", "veryfast",
                     "-c:a", "aac", "-b:a", "32k", "-ac", "1", out], check=True)
 
 
-def call(parts):
-    """ONE Gemini request (callers count it with bump_usage()); returns the parsed JSON or {"error": ...}."""
-    from pathlib import Path
-    key = (Path(KEY).read_text(encoding="utf-8").strip() if Path(KEY).is_file() else "") or os.getenv("GEMINI_API_KEY", "")
-    if not key:
-        sys.exit("STOP: configure Gemini before scanning.")
-    body = {
-        "contents": [{"parts": parts}],
-        "generationConfig": {"responseMimeType": "application/json", "mediaResolution": "MEDIA_RESOLUTION_LOW"},
-    }
+def _call_once(parts, model, key, json_mode=True):
+    gen_cfg = {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
+    if json_mode:
+        gen_cfg["responseMimeType"] = "application/json"
+    body = {"contents": [{"parts": parts}], "generationConfig": gen_cfg}
     req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=300))
     except urllib.error.HTTPError as e:
-        return {"error": f"HTTP {e.code} {e.read().decode()[:200]}"}
+        return {"error": f"HTTP {e.code} {e.read().decode()[:200]}", "status": e.code}
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        return {"error": f"Network error: {e}", "status": 503}
     print("prompt_tokens", r.get("usageMetadata", {}).get("promptTokenCount"), file=sys.stderr)
     try:
-        return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+        text = r["candidates"][0]["content"]["parts"][0]["text"]
+        return json.loads(text) if json_mode else text
     except Exception:
         return {"error": "bad reply"}
 
 
-def ask(chunk_path, off, extra):
+def call(parts, model=None, json_mode=True):
+    """ONE logical Gemini request with model fallback + backoff on transient 429/503 spikes."""
+    from pathlib import Path
+    key = (Path(KEY).read_text(encoding="utf-8").strip() if Path(KEY).is_file() else "") or os.getenv("GEMINI_API_KEY", "")
+    if not key:
+        sys.exit("STOP: configure Gemini before scanning.")
+    models = [model] if model else MODELS
+    res = {"error": "no models"}
+    for round_i in range(len(RETRY_WAITS) + 1):
+        for m in models:
+            res = _call_once(parts, m, key, json_mode=json_mode)
+            if not (isinstance(res, dict) and res.get("status") in RETRY_STATUSES):
+                return res
+            print(f"{m} returned {res.get('status')}; trying fallback...", file=sys.stderr, flush=True)
+        if round_i < len(RETRY_WAITS):
+            wait = RETRY_WAITS[round_i]
+            print(f"All models busy; retrying in {wait}s...", file=sys.stderr, flush=True)
+            time.sleep(wait)
+    return res
+
+
+def ask(chunk_path, off, extra, model=None, visual=False, review=False):
     data = base64.b64encode(open(chunk_path, "rb").read()).decode()
+    if review:
+        prompt = REVIEW_PROMPT.format(ask=extra)
+        return call([{"inline_data": {"mime_type": "video/mp4", "data": data}}, {"text": prompt}], model, json_mode=False)
+    tmpl = VISUAL_PROMPT if visual else PROMPT
     return call([{"inline_data": {"mime_type": "video/mp4", "data": data}},
-                 {"text": PROMPT.format(off=int(off), ask=extra)}])
+                 {"text": tmpl.format(off=int(off), ask=extra)}], model, json_mode=True)
+
+
+def used_moments_note(campaign):
+    """Read already-built/uploaded hooks from <campaign>/status.md so Gemini skips them."""
+    from pathlib import Path
+    status = Path(ROOT) / campaign / "status.md"
+    if not status.is_file():
+        return ""
+    lines = []
+    for ln in status.read_text(encoding="utf-8", errors="replace").splitlines():
+        low = ln.lower()
+        if any(k in low for k in ("| build |", "| upload |", "| final |", "| submitted |", "hook:")):
+            lines.append(ln.strip()[:140])
+    if not lines:
+        return ""
+    return " ALREADY USED (do NOT pick these moments/scenes again): " + " ; ".join(lines[-25:])
 
 
 _WHISPER = None
@@ -169,32 +223,52 @@ def main():
     a.add_argument("--end", type=float, default=0)
     a.add_argument("--chunk", type=float, default=2100)
     a.add_argument("--ask", default="")
-    a.add_argument("--out", help="save verified moments and source metadata for topic_scan")
+    a.add_argument("--out", help="save moments and source metadata for topic_scan")
     a.add_argument("--source-url", help="source link for the downloaded video")
+    a.add_argument("--campaign", help="campaign folder name to avoid already-used moments in status.md")
+    a.add_argument("--visual", action="store_true", help="visual/montage mode (no Whisper quote requirement)")
+    a.add_argument("--review", action="store_true", help="watch a clip and print plain edit feedback (no JSON/Whisper)")
     a = a.parse_args()
     end = a.end or duration(a.video)
+    extra = a.ask + (used_moments_note(a.campaign) if a.campaign else "")
+    fps = 2 if (a.review and end - a.start <= 180) else 1
     t = a.start
     moments, requests = [], 0
     with tempfile.TemporaryDirectory() as tmp:
         while t < end:
             length = min(a.chunk, end - t)
             out = os.path.join(tmp, "c.mp4")
-            cut(a.video, t, length, out)
+            cut(a.video, t, length, out, fps=fps)
             while os.path.getsize(out) > 14_000_000 and length > 120:
                 length /= 2
-                cut(a.video, t, length, out)
+                cut(a.video, t, length, out, fps=fps)
+            res = ask(out, t, extra, visual=a.visual, review=a.review)
+            if isinstance(res, dict) and res.get("error"):
+                sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
             n = bump_usage()
             requests += 1
-            res = ask(out, t, a.ask)
-            if not isinstance(res, list):
-                sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
-            res = verify(res, transcript(out), t)
-            moments.extend(m for m in res if m["verified"])
-            print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
+            if a.review:
+                print(res, flush=True)
+            else:
+                if not isinstance(res, list):
+                    sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
+                if a.visual:
+                    for m in res:
+                        m["verified"] = True
+                        m["visual_only"] = True
+                        s0, e0 = mmss(m.get("start")), mmss(m.get("end"))
+                        if s0 is not None:
+                            m["real_start_s"] = round(t + s0, 1)
+                        if e0 is not None:
+                            m["real_end_s"] = round(t + e0, 1)
+                else:
+                    res = verify(res, transcript(out), t)
+                moments.extend(res)
+                print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
             t += length
             if t < end:
                 time.sleep(5 + (n % 4))
-    if a.out:
+    if a.out and not a.review:
         from pathlib import Path
         from tools_lock import atomic_write
         source = Path(a.video).resolve()
