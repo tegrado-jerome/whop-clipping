@@ -1,14 +1,14 @@
 # Whop Clipping — Simple Workflow
 
-Keep it fast, short, and low-friction. Do not block the owner with claims, session locks, or `ops.py` bureaucracy.
+Keep it fast, short, and low-friction. The owner talks in plain natural language — never make them type commands or flags, and never block them with claims, session locks, or `ops.py` bureaucracy. Pick the right tool behind the scenes.
 
 The owner authorizes access to `jeromeclipping01`, `jeromeclipping02`, and `jeromeclipping03` Chrome profiles when needed for requested work (never `Jerome Main`). This does not waive channel/publish approval.
 
 ## Flow
 
-1. **Find moments**: When the owner gives a campaign name, Content Rewards link, or video link, scan moments right away with `gemini_watch.py <video> --campaign <name>` (add `--visual` for montages; create a campaign folder if needed; only ask for the CR link when needed for posting rules or submission). Show moments **1 by 1** (one moment per reply with hook options + dialogue) so the owner can review and reply 1 by 1.
-2. **Edit**: Once the owner picks a moment, start editing right away and state plainly what is running. **B-roll is OFF by default**—only add B-roll if the owner asks for it or the campaign requires it. Pass `--no-open` until the clip is checked and ready.
-3. **Pre-review check & Review**: Before opening the video for the owner, verify: captions are visible, music is on, any required logo/overlay is clearly visible, no words are cut off, and you are opening the **latest** rendered file (never an old render). Use `gemini_watch.py <clip> --review` when the owner asks Gemini to watch an edit. When the owner asks for fixes, edit the **current** plan/version (never rebuild from scratch) and apply all fixes together in one rebuild (max 2 renders per clip).
+1. **Find moments**: When the owner gives a campaign name, Content Rewards link, or video link, let our own Gemini key watch the footage right away (skip already-used moments; use visual mode for montages; create a campaign folder if needed; only ask for the CR link when needed for posting rules or submission). Show moments **1 by 1** (one moment per reply with hook options + dialogue) so the owner can review and reply 1 by 1.
+2. **Edit**: Once the owner picks a moment, start editing right away and state plainly what is running. **B-roll is OFF by default**—only add B-roll if the owner asks for it or the campaign requires it. Keep the preview closed until the clip is checked and ready.
+3. **Pre-review check & Review**: Before opening the video for the owner, verify: captions are visible, music is on, any required logo/overlay is clearly visible, no words are cut off, and you are opening the **latest** rendered file (never an old render). If the owner asks Gemini to watch an edit, review it with our Gemini key. When the owner asks for fixes, edit the **current** plan/version (never rebuild from scratch) and apply all fixes together in one rebuild (max 2 renders per clip).
 4. **Upload & Submit**: Check campaign posting rules once before uploading. After the owner approves the clip and channel, upload and immediately submit on Content Rewards.
 
 ## The 4 Hard Rules (Never Break)
