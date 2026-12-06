@@ -61,5 +61,4 @@ re-cut without music bleeding into the joins.
 
 ## Gemini key (optional)
 
-`secrets/gemini_key.txt` — one free-tier key, read by `gemini_watch.py` and the b-roll watch round of
-`broll_finder.py`. Everything else runs without it.
+`secrets/gemini_key.txt` — owner's Gemini API key, loaded automatically by `gemini_watch.py`, `find_moments.py`, `topic_scan.py`, and `broll_finder.py` with automatic retry/backoff and fallback (`gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`). Everything else runs locally without it.

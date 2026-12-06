@@ -1,7 +1,6 @@
 # whop-clipping
 
-Turn approved source moments into vertical Shorts. Start with `python ops.py next "<campaign>" --by <label>`
-in your coding agent and follow the printed action. See [AGENTS.md](AGENTS.md) for approvals and publishing rules.
+Turn approved source moments into vertical Shorts. Talk to your agent in plain natural language — no fixed commands, session claims, or `ops.py` gates. See [AGENTS.md](AGENTS.md) for the simple end-to-end flow and hard rules.
 
 This repository is the **workflow and everything learned while running it** — the tools, the editing standard, the
 agent rules, the sound method, the reference measurements and the lessons log. What it does not contain is the
@@ -42,7 +41,7 @@ the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it b
 | **Music** | plan keys `music_file` / `music_volume` / `no_music` + `in_app_song` (see `docs/assets.md`) | the track |
 | **Review** | `strip.py` (frame + waveform sheets), a neutral Whisper listen at every join, the sync table, `AGENTS.md`'s Epiphany comparison | reference frames in `benchmarks/epiphany/` |
 | **Upload** | `publish.py` (YouTube + Instagram), `phone_post.py` (phone, in-app sound), `campaign.py ip` before and at publish | OAuth tokens, a US VPN, the channel choice: one niche home per clip, 2 h apart, max 3/day, only channels whose audience is mostly Tier 1 (`AGENTS.md`, plus your own Studio geography figures — not in this repo) |
-| **Submit** | `ops.py live` records the link, submits it and verifies Content Rewards | the post link |
+| **Submit** | `cr_submit.py` / Browser MCP submits the live URL and verifies `/c/submissions` | the post link |
 | **Learn** | `retro.py` + `templates/workflow-lessons.template.md` | two days of post analytics |
 
 
@@ -52,7 +51,7 @@ the title/tag format, the VPN/IP gate and the campaign-rule hierarchy. Read it b
 - **ffmpeg** / **ffprobe** on `PATH`, plus **yt-dlp** for fetching source footage and b-roll
 - Two MediaPipe models are committed under `tools/models/`; Bandit's checkpoint is not — see `docs/models.md`
 - Optional, per stage: **adb** (phone uploads), a Chromium profile with the Browser MCP extension (Content
-  Rewards), a free Gemini API key (moment finding and b-roll selection)
+  Rewards), your own Gemini API key in `secrets/gemini_key.txt` (moment finding, edit review, and b-roll selection)
 - No NVIDIA GPU is assumed: everything runs on CPU (`lowcpu.py` caps builds at 2 and halves the ffmpeg threads)
 
 ## Setup
