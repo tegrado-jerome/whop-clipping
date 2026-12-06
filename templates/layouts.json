@@ -174,7 +174,7 @@
    "center_y": 0.0167
   },
   "caption_y": 0.055,
-  "hook_y": -0.3355,
+  "hook_y": -0.355,
   "hook_stays": true,
   "punch_scale": 1.08,
   "style": "S8",
@@ -198,10 +198,11 @@
    "end_speaker_s": 1.5
   },
   "plan_defaults": {
-   "vivid_colour": 12,
-   "sharpen": 4.0,
+   "vivid_colour": 0,
+   "sharpen": 1.0,
    "sfx_on_peak": true,
    "caption_on_word": true,
+   "words_per_caption": 1,
    "caption_solo_s": 0.35,
    "caption_pop_curve": [
     0.8,

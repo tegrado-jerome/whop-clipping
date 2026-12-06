@@ -423,7 +423,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
     if plan.get("preview_song"):
         plan["preview_song"].pop("hush", None)  # owner 11-30: the music never dips
-    plan.update(denoise=False, vivid_colour=0, sharpen=1.0)  # owner 11-30: the camera's own clean look, crisp
+    plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=True, words_per_caption=1)  # clean look + 1-word synced captions
     for r in plan.get("reframe") or []:
         r.pop("sharpen", None)
         r["adjust"] = {}
