@@ -115,6 +115,7 @@ When I send campaign links instead of folders: a read-only task in Chrome profil
 - It stops at once (status `blocked`) on CAPTCHA, unusual activity, signed out, or not joined. Then touch nothing and tell me. It never joins a campaign.
 
 ## Agent browser (fallback only)
+- **YOUTUBE "CAPTION" = TITLE (NOT DESCRIPTION) (owner 2026-12-07, HARD):** On YouTube Shorts, whenever campaign rules require a "caption", `@tag`, `#hashtag`, or specific phrase, put it in the YouTube **Title** field — NOT the Description field.
 - Browser MCP is the only browser tool (profiles 01, 02, 03). Playwright MCP is removed; don't add it back. Content Rewards is only ever used in 01 (one account per person).
 - Several profiles at once: one agent session per profile, `browser use "<profile>"` first. The pace hook gives one call at a time across all sessions with a random 1-2.5 s gap, so two profiles never act in the same second; never work around it. Profiles do different things, not mirrored steps.
 - `cr_submit.py` uses its own Chrome (`.browser-profile/`, 127.0.0.1:9333), separate from my Chrome. Starts minimized; never bring it to the front. `python browser.py` starts it; `python browser.py signin` shows it for my one-time sign-in.
