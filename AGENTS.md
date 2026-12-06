@@ -1,24 +1,26 @@
-# Whop Clipping Operator Card
+# Whop Clipping — Simple Workflow
 
-Read-only audits of existing submissions or analytics do not require source links, a claim, or `ops.py next`.
+Keep it fast, short, and low-friction. Do not block the owner with claims, session locks, or `ops.py` bureaucracy.
 
-**HARD RULE — Follow every campaign requirement.** Before downloading footage or suggesting moments, read the full live Content Rewards rules, all files in `campaign-rules/`, and any official campaign updates or attachments. Check every applicable requirement at each stage, including source selection, editing, upload, submission and proof. The card is a reference for the workflow. Verify it against the full rules. Owner approval and passing tool checks never waive a campaign requirement. If a rule is missing, unreadable, unclear or conflicts with another requirement, stop before the affected action and report the exact issue. Continue only after it is resolved.
+The owner authorizes access to `jeromeclipping01`, `jeromeclipping02`, and `jeromeclipping03` Chrome profiles when needed for requested work (never `Jerome Main`). This does not waive channel/publish approval.
 
-**Every upload must be submitted immediately and verified on Content Rewards before another upload starts.**
+## Flow
 
-1. Paste the campaign link or name. Read the full campaign rules and use its approved source links. Start or resume with `python ops.py next "<campaign>" --by <label>`. Use the same label when switching coding agents on the same job.
-2. Run the command it prints. On WAIT or STOP, relay the relevant lines. When asked for a decision, show one moment with its hook options and speaker dialogue, the review card, or eligible channels.
-3. Wait for the owner to say edit, then run the printed build command. Use the shown hook unless they choose another. At review, record the final and channel together if the owner approves both. Use `--broll` on the pick only if requested. Campaigns that require it can set `edit_preset.require_broll`.
-4. YouTube requires a verified US VPN IP. Run the IP check before opening upload or attaching the video, and again immediately before pressing Publish. Use the approved channel's own Chrome profile. After publishing, run the printed `ops.py live` command with the URL immediately. It records the upload and submits it. Keep the VPN on until one minute after Publish.
-5. Verified submission closes the task. Never ask permission to submit after uploading—if the modal shows "No new clips yet", paste the URL into the "Clip link" box and submit immediately. If automatic submission fails because the agent profile isn't joined, use the signed-in browser. Verify the exact URL on `/c/submissions`, then run `python campaign.py log "<campaign>" submitted "<url>" --verified` and `ops.py next`. Stop on CAPTCHA or unusual activity.
+1. **Find moments**: When the owner gives a campaign name, Content Rewards link, or video link, find/scan moments right away (create a campaign folder if needed; don't stop just because rules aren't saved yet—only ask for the CR link when needed for posting rules or submission). Show moments **1 by 1** (one moment per reply with hook options + dialogue) so the owner can review and reply 1 by 1.
+2. **Edit**: Once the owner picks a moment, start editing right away and state plainly what is running. **B-roll is OFF by default**—only add B-roll if the owner asks for it or the campaign requires it. Pass `--no-open` until the clip is checked and ready.
+3. **Pre-review check & Review**: Before opening the video for the owner, verify: captions are visible, music is on, any required logo/overlay is clearly visible, no words are cut off, and you are opening the **latest** rendered file (never an old render). When the owner asks for fixes, edit the **current** plan/version (never rebuild from scratch) and apply all fixes together in one rebuild (max 2 renders per clip).
+4. **Upload & Submit**: Check campaign posting rules once before uploading. After the owner approves the clip and channel, upload and immediately submit on Content Rewards.
 
-## Rules
+## The 4 Hard Rules (Never Break)
 
-- Never edit or delete `campaign-rules/` or `resource-materials/`.
-- Run `plan_edit.py` for owner-requested plan changes. Never hand-edit plans or write `tmp_*.py`. Return to `ops.py next` after a tweak. Maximum two renders per clip.
-- Use `--no-open` for non-final videos. Only open a checked final for owner review.
-- Never choose a channel or publish without explicit owner approval. Use `jeromeclipping01`, `02` or `03` as listed by the tool, never Jerome Main. Wrong country or IP lookup error means STOP.
-- The scan uses Gemini video moments and Whisper matches. Never invent moments, print credentials or bypass anti-bot checks.
-- Before editing tools, run `python tools_lock.py check`. Tool changes require `python tests/test_plan.py` and `python tests/test_edit.py` to pass.
+1. **US VPN before upload**: Check the IP before opening YouTube upload and again right before clicking Publish. Wrong country or lookup error = STOP. Keep VPN on for 1 minute after Publish.
+2. **Confirm channel first**: Never pick a channel or publish without the owner's explicit OK. Use the channel's own Chrome profile (`jeromeclipping01`, `02`, or `03`), never `Jerome Main`.
+3. **Campaign posting rules**: Check the campaign's rules once before uploading for required clickable `@tags`, hashtags, title/description rules, and platform limits.
+4. **Immediate Content Rewards submit**: The moment a clip goes live, submit the URL on Content Rewards and verify it on `/c/submissions` before starting another upload. Stop on CAPTCHA or unusual activity.
 
-[Runbook](docs/runbook.md) ? [Command options](docs/tools-cheatsheet.md) ? [Full rules for code edits and campaign onboarding](docs/rules-reference.md)
+## Keep AI Usage & Friction Low
+
+- Keep replies short. Run tools directly (check [docs/tools-cheatsheet.md](docs/tools-cheatsheet.md) instead of reading script source code).
+- Never `sleep`-poll long jobs; wait for completion or check once.
+- Never edit or delete `campaign-rules/` or `resource-materials/`, invent moments, print credentials, or bypass anti-bot checks.
+- If editing tool code, run `python tests/test_plan.py` and `python tests/test_edit.py` after changes.
