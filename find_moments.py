@@ -394,11 +394,16 @@ def video_part(v, processing):
             "resolution": "low", "processing": processing}
 
 
-def scan_footage(gem, campaign, rules, t0, uploaded, want=3, avoid=(), focus=None, only=None):
+def scan_footage(gem, campaign, rules, t0, uploaded, want=3, avoid=(), focus=None, only=None,
+                 scene_search=False, source_dir=None):
     res_dir = campaign / "resource-materials"
-    files = files_in(res_dir) if res_dir.is_dir() else []
-    if only:  # scan only the videos whose name holds one of these words (new footage); notes stay
-        files = [p for p in files if p.suffix.lower() not in VIDEO_MIME or any(w.lower() in p.name.lower() for w in only)]
+    scan_dir = (res_dir / source_dir).resolve() if source_dir else res_dir
+    if not scan_dir.is_relative_to(res_dir.resolve()):
+        fail("Source directory must be inside resource-materials.")
+    files = files_in(scan_dir) if scan_dir.is_dir() else []
+    if only:  # Match against the relative path so equally named exports can be distinguished.
+        files = [p for p in files if p.suffix.lower() not in VIDEO_MIME
+                 or any(w.casefold() in p.relative_to(res_dir).as_posix().casefold() for w in only)]
     say(f"\n[2/4] Scanning {res_dir.relative_to(ROOT)}")
 
     notes, sources, examples, problems = [], [], [], []
@@ -505,7 +510,10 @@ def scan_footage(gem, campaign, rules, t0, uploaded, want=3, avoid=(), focus=Non
         for n, v in enumerate(batch, 1):
             parts += [{"type": "text", "text": f"VIDEO {n}: {v['rel']} (length {hms(v['dur'])})"},
                       video_part(v, v["processing"])]
-        prompt = PICK_PROMPT.format(n=len(batch), k=want)
+        prompt = (SCENE_PROMPT if scene_search else PICK_PROMPT).format(n=len(batch), k=want)
+        if scene_search:
+            from gemini_watch import used_moments_note
+            prompt += used_moments_note(campaign.name)
         if focus:
             prompt += f"\nFOCUS: only return moments that are {focus}."
         if avoid:
@@ -542,7 +550,45 @@ def scan_footage(gem, campaign, rules, t0, uploaded, want=3, avoid=(), focus=Non
     picks.sort(key=lambda p: p["score"], reverse=True)
     taken = [(a["file"], a["start"], a["end"]) for a in avoid]
     picks = [p for p in picks if not any(f == p["file"] and p["start"] < e and s < p["end"] for f, s, e in taken)]
+    if scene_search and picks:
+        return review_scenes(gem, picks, sources, rules_text, t0)[:want]
     return picks[:want]
+
+
+def review_scenes(gem, picks, sources, rules_text, t0):
+    """Review proposed cuts from source video without the discovery model's pitch or scores."""
+    source_by_name = {str(v["rel"]): v for v in sources}
+    schema = {"type": "object", "properties": {
+        "approved": {"type": "array", "items": {"type": "integer"}},
+        "rejected": {"type": "array", "items": {"type": "object", "properties": {
+            "number": {"type": "integer"}, "reason": {"type": "string"}
+        }, "required": ["number", "reason"]}}
+    }, "required": ["approved", "rejected"]}
+    approved = []
+    # Respect the API video limit while keeping the original footage references.
+    for offset in range(0, len(picks), MAX_VIDEOS_PER_REQUEST):
+        batch = picks[offset:offset + MAX_VIDEOS_PER_REQUEST]
+        parts = [{"type": "text", "text": "Campaign rules:\n" + rules_text}]
+        for number, pick in enumerate(batch, 1):
+            parts += [{"type": "text", "text": f"PROPOSED CUT {number} (video below is only this cut)"},
+                      video_part(source_by_name[pick["file"]], {
+                          "type": "static", "start_offset": f"{pick['start']:g}s",
+                          "end_offset": f"{pick['end']:g}s", "fps": 3})]
+        parts.append({"type": "text", "text": (
+            "Review these proposed Shorts as a viewer who has never seen the show. "
+            "Approve a cut only if its opening creates immediate curiosity, its stakes can be understood, "
+            "and a concrete reveal, reversal or outcome actually lands before the end. "
+            "Exposition, a question whose answer is missing, general tension, and a character simply stating why "
+            "they are there are not payoffs. An action clip must show both the event and a readable consequence. "
+            "Reject major spoilers and do not invent dialogue or context. Rank approved cut numbers best first. "
+            "Reject uncertain cuts and give each rejection a specific reason. Return an empty approved list if needed."
+        )})
+        verdict = ask(gem, parts, schema, "Gemini is reviewing the proposed cuts", t0)
+        chosen = dict.fromkeys(i for i in verdict["approved"] if 1 <= i <= len(batch))
+        for rejection in verdict["rejected"]:
+            say(f"  Scene review rejected cut {offset + rejection['number']}: {rejection['reason']}")
+        approved.extend(batch[i - 1] for i in chosen)
+    return approved
 
 
 PICK_PROMPT = """You are finding short-form clips for this Whop clipping campaign.
@@ -563,6 +609,24 @@ Use the notes and labeled examples as guidance on style and what wins.
 Return up to {k} picks, best first, each from any VIDEO. Return fewer, or zero, if fewer moments truly fit.
 Timestamps are HH:MM:SS measured from the very start of that original video file.
 List any VIDEO you could not watch or hear in unusable_videos."""
+
+SCENE_PROMPT = """Watch and listen to all {n} approved numbered videos and compare them before selecting.
+Obey the campaign rules, especially spoiler limits. Find at most {k} standalone scenes, best first.
+Search for an explicit conflict or choice, a funny reversal, an unexpected reveal, a vulnerable admission
+that gets a meaningful response, or an action with an observable consequence. Consider quiet exchanges too.
+When campaign history mentions a used moment, exclude that specific beat and overlaps with it.
+A different, self-contained event from the same source scene can qualify. Do not exclude whole files on that basis.
+First locate what changes, then find the shortest continuous cut that includes its cause and consequence.
+Prefer 11–21 seconds when the complete scene fits. Preserve real dialogue and reactions in source order.
+The opening must give a new viewer a concrete reason to watch within two seconds.
+The ending must deliver a specific outcome or a clear reversal, even if the wider conflict remains unresolved.
+Reject generic exposition, unexplained lore, dialogue that only sounds dramatic, screaming or flashy action alone,
+and scenes that need a misleading hook or a missing scene. If no candidate qualifies, return an empty list.
+In opening and payoff, give the timestamp and exact audible words or observable action. In why_it_fits,
+explain what changed for the character and why a viewer who never saw the show can follow it.
+Score editorial strength against the other videos. Do not fill the quota or return alternate cuts of the same event.
+Use HH:MM:SS measured from the original video file. Use unusable_videos only for media you cannot
+watch or hear, never for footage that you watched and found unsuitable."""
 
 
 def check_pick(p, video, rules):
@@ -751,7 +815,11 @@ def main():
     ap.add_argument("--list", action="store_true", help="show the saved shortlist")
     ap.add_argument("--more", type=int, help="find this many extra moments and add them to the shortlist")
     ap.add_argument("--focus", help='kind of moment to look for, e.g. "funny and entertaining"')
-    ap.add_argument("--only", nargs="+", help="scan only videos whose file name holds one of these words")
+    ap.add_argument("--only", nargs="+", help="scan only videos matching one of these relative path fragments")
+    ap.add_argument("--source-dir", help="scan a specific directory inside resource-materials")
+    ap.add_argument("--scene-search", action="store_true", help="look for self-contained scripted scenes")
+    ap.add_argument("--scan-only", type=Path, metavar="JSON", help="save candidates without cutting or opening footage")
+    ap.add_argument("--limit", type=int, default=3, help="maximum number of candidates for a fresh scan")
     ap.add_argument("--no-open", action="store_true", help="(default now) save the rough cut without opening it")
     ap.add_argument("--open", action="store_true", help="open the rough cut (previews stay closed by default)")
     ap.add_argument("--captions", action="store_true",
@@ -761,6 +829,10 @@ def main():
                     help="add a moment selected by the active agent (seconds); score under 7 is refused; repeat for more; "
                          "then prepares them in the background")
     args = ap.parse_args()
+    if args.limit < 1:
+        ap.error("--limit must be positive")
+    if args.scan_only and (args.pick or args.more or args.list or args.open or args.add or args.captions):
+        ap.error("--scan-only is for a fresh scan")
     t0 = time.time()
     campaign = find_campaign(args.campaign)
     say(f"Campaign: {campaign.name}   Model: {MODEL}")
@@ -787,7 +859,8 @@ def main():
     try:
         rules = old.get("rules") or read_rules(gem, campaign, t0, uploaded)
         picks = scan_footage(gem, campaign, rules, t0, uploaded,
-                             want=args.more or 3, avoid=old.get("picks", []), focus=args.focus, only=args.only)
+                             want=args.more or args.limit, avoid=old.get("picks", []), focus=args.focus,
+                             only=args.only, scene_search=args.scene_search, source_dir=args.source_dir)
     finally:
         for f in uploaded:
             if f.name in kept_uploads:
@@ -796,6 +869,14 @@ def main():
                 gem.files.delete(name=f.name)
             except Exception:
                 pass
+
+    if args.scan_only:
+        args.scan_only.parent.mkdir(parents=True, exist_ok=True)
+        args.scan_only.write_text(json.dumps({"model": MODEL, "scene_search": args.scene_search,
+                                             "rules": rules, "picks": picks}, indent=2), encoding="utf-8")
+        show_picks(picks)
+        say(f"Saved {len(picks)} candidate(s) to {args.scan_only}")
+        return
 
     if args.more:
         start = len(old["picks"]) + 1

@@ -1,7 +1,8 @@
 """Find viral-moment candidates by letting Gemini 3.5 Flash Lite WATCH + LISTEN to a video.
 
 Owner's own free-tier key (secrets/gemini_key.txt). Free limit: 500 requests/day, 15/min.
-Sonnet stays the judge: this only lists candidates; topic_scan / Sonnet picks the final 3.
+Gemini scouts candidates. For dialogue, topic_scan checks the script and aligns it to the source.
+The active editor checks the footage before offering a pick.
 
   python gemini_watch.py <video> [--start S] [--end E] [--chunk 480] [--ask "extra focus"]
 
@@ -40,7 +41,7 @@ PROMPT = (
     "Line 1 must say the famous name plus an action or the question out loud, with no setup needed. "
     "The answer or twist comes last and is said once; the proof line stays. Max 2 speakers, about 65 words or less, "
     "real words in real order. Anyone must get it (any gender, non-fans), no inside lore. "
-    "Skip small talk, setup-only parts, sponsor reads. Use what you SEE (b-roll chances, reactions, on-screen text) and what you HEAR. {ask} "
+    "Skip small talk, setup-only parts, sponsor reads. Return fewer or zero if there is no clear payoff. Do not invent dialogue. Use what you SEE (b-roll chances, reactions, on-screen text) and what you HEAR. {ask} "
     "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS counted from the START OF THIS CHUNK), "
     "quote (exact words said, max 25 words), famous (the name/brand), question (the public's question in one line), "
     "shape (QA, story or then-now), why (one short line), score (1-10)."
