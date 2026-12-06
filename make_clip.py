@@ -369,7 +369,15 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
     on_speaker = lambda t: t >= card_end and not any(x - 0.35 <= t <= y + 0.35 for x, y in cuts)
     mid = [w for w in content([x for x in words if x["s"] < (ed.from_timeline(last_clause, spans0) or 1e9) - 0.05])
            if on_speaker(w["s"])]
-    picks = [max(mid, key=lambda w: len(key(w["w"])))] if mid else []
+    picks = []
+    if mid:
+        max_mid = 2 if not cuts else 1  # no-broll clips need extra punch-ins for visual rhythm
+        for w in sorted(mid, key=lambda x: -len(key(x["w"]))):
+            if len(picks) >= max_mid:
+                break
+            if all(abs(w["s"] - p["s"]) >= 2.2 for p in picks):
+                picks.append(w)
+        picks.sort(key=lambda x: x["s"])
     end_clause = next((w for w in words if edit_t(w["s"]) is not None and abs(edit_t(w["s"]) - last_clause) < 0.02), None)
     for w in picks + ([end_clause] if end_clause else []):  # 1 punch on a key word, 1 on the last clause (to the end)
         nxt = [x for x, _ in cuts if x > w["s"]]
@@ -853,7 +861,7 @@ def build_clip():
         fm.fail("STOP: the approved campaign card both requires and prohibits B-roll. Check the rule.")
     wants_broll = not preset["no_broll"] and (a.broll or preset["require_broll"])
     job_card = dict(card, edit_preset={**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
-                                     "no_photo_card": preset["no_photo_card"] or not wants_broll})
+                                     "no_photo_card": preset["no_photo_card"]})
     plan_file = out_dir / f"plan_{name}.json"
     stage = a.redo
     card_digest = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()
