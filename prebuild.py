@@ -378,6 +378,40 @@ def hook_emoji_check(plan):
     return out
 
 
+def frozen_frame_check(clip_path, spans, events=()):
+    """Fail if the source clip has a frozen still run (>=0.35 s) inside kept spans not covered by a cutaway."""
+    try:
+        res = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-i", str(clip_path), "-vf", "freezedetect=n=0.002:d=0.35", "-an", "-f", "null", "-"],
+            capture_output=True, text=True, errors="replace", timeout=30,
+        )
+    except Exception:
+        return []
+    freezes, start = [], None
+    for line in res.stderr.splitlines():
+        m1 = re.search(r"freeze_start:\s*([0-9.]+)", line)
+        if m1:
+            start = float(m1.group(1))
+        m2 = re.search(r"freeze_end:\s*([0-9.]+)", line)
+        if m2 and start is not None:
+            freezes.append((start, float(m2.group(1))))
+            start = None
+    if start is not None:
+        freezes.append((start, max((b for _, b in spans), default=start + 0.5)))
+    cuts = [(e["t"], e["t"] + e["dur"]) for e in events if e.get("type") == "cutaway_video"]
+    out = []
+    for fs, fe in freezes:
+        for a, b in spans:
+            os_, oe = max(fs, a), min(fe, b)
+            if oe - os_ >= 0.35:
+                tl_s = ed.to_timeline(os_, spans)
+                tl_e = ed.to_timeline(oe, spans)
+                covered = any(cs <= tl_s + 0.1 and ce >= tl_e - 0.1 for cs, ce in cuts)
+                if not covered:
+                    out.append(f"frozen frame at {os_:.2f}-{oe:.2f} s clip ({oe - os_:.2f} s still): never freeze frames — re-cut from original source or cover with moving B-roll")
+    return out
+
+
 def polish_check(plan):
     """Hard quality gate for spoken T15 clips: block deep-fried filters and bare unstyled drafts."""
     out = []
@@ -1171,7 +1205,8 @@ def run(plan, clip, layout, gem=None, t0=0.0, listen=True, card=None, caption_si
         res = {"SAFE ZONE": safe_check(events, caption_size, spans, fixes), "TITLE CHECK": title_check(full, card),
                "HOOK EMOJI": hook_emoji_check(full),
                "FRAME GAP": [f"frame gap at {t:.2f} s clip: a frame slot is missing (the picture runs ahead of the sound "
-                             "after it): re-cut the clip with context_clip.py" for t in context_clip.frame_gaps(clip["path"])]}
+                             "after it): re-cut the clip with context_clip.py" for t in context_clip.frame_gaps(clip["path"])],
+               "FROZEN FRAME": frozen_frame_check(clip["path"], spans, events)}
         if layout.get("band"):
             res["SAFE ZONE"] += picture_text_check(events, layout["band"], spans, fixes)
         if t15 or card:
