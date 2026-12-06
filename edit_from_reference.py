@@ -1489,7 +1489,7 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
     # Split where a zoom starts or ends and where a transition goes.
     framing = style["framing"]
     zooms = [e for e in events if e["type"] in ("zoom_punch", "zoom_smooth")]
-    if framing == "band":  # a slow push inside a fixed band would show its edges: punch instead
+    if framing == "band" and not style.get("bars_overlay"):  # a slow push inside a fixed band without overlay bars would show its edges: punch instead
         for e in zooms:
             e["type"] = "zoom_punch"
     on_frame = lambda t: round(round(t * FPS) / FPS, 4)  # cuts between frames render a black frame
@@ -1512,12 +1512,14 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
         b_ = ts[1] if ts[1] is not None else (max(ends) if ends else length)
         if a_ is not None and b_ > a_:
             reframes.append((a_, b_, r))
+    reframe_splits = {on_frame(t) for a_, b_, _ in reframes for t in (a_, b_)}
     splits = sorted({on_frame(t) for e in zooms for t in (e["t"], e["t"] + e["dur"])} |
                     {on_frame(e["t"]) for e in events if e["type"] == "transition"} |
-                    {on_frame(t) for a_, b_, _ in looks + reframes for t in (a_, b_)})
+                    {on_frame(t) for a_, b_, _ in looks for t in (a_, b_)} | reframe_splits)
     for t in splits:
+        pad = 1 / FPS if t in reframe_splits else 0.2
         for c in cc("timeline_read", path=path)["timeline"]["clips"]:
-            if c["track"] == video_lane and c["start"] + 0.2 < t < c["start"] + c["duration"] - 0.2:
+            if c["track"] == video_lane and c["start"] + pad < t < c["start"] + c["duration"] - pad:
                 cc("clips_split", path=path, clipIds=[c["id"]], time=t)
 
     # Framing and zoom per piece.
@@ -1529,7 +1531,7 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
     band = style.get("band") or {"height": 0.56, "center_y": 0.0}
 
     def place(clip_id, width, height, zoom=1.0, smooth=None, subject_x=plan["subject_x"], extra=(), refr=None, adjust=None,
-              push=False):
+              push=False, return_smooth=False):
         """Frame a picture of width x height like the reference (band or full screen), punched in by `zoom`; `extra`
         = picture-only effect ids for this piece; `refr` = a plan reframe {crop_bottom, scale, offset_y}."""
         cc("clip_frame", path=path, clipId=clip_id, framing="fill" if framing == "fill" else "fit")
@@ -1585,8 +1587,14 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
             smooth = max(1.0, min(smooth, MAX_UPSCALE / max(1e-6, scale * fw / width)))
         if smooth and smooth > 1.0005:
             cc("keyframe_set", path=path, clipId=clip_id, property="scale", at=0, value=scale)
-            cc("keyframe_set", path=path, clipId=clip_id, property="scale", at=1, value=scale * smooth,
-               ease=[0.4, 0.0, 0.6, 1.0])
+            if not push and return_smooth:
+                cc("keyframe_set", path=path, clipId=clip_id, property="scale", at=0.45, value=scale * smooth,
+                   ease=[0.4, 0.0, 0.6, 1.0])
+                cc("keyframe_set", path=path, clipId=clip_id, property="scale", at=1, value=scale,
+                   ease=[0.4, 0.0, 0.6, 1.0])
+            else:
+                cc("keyframe_set", path=path, clipId=clip_id, property="scale", at=1, value=scale * smooth,
+                   ease=[0.4, 0.0, 0.6, 1.0])
 
     for c in sorted((c for c in state["timeline"]["clips"] if c["track"] == video_lane), key=lambda c: c["start"]):
         z = next((e for e in reversed(zooms) if e["t"] - 0.05 <= c["start"] < e["t"] + e["dur"] - 0.05), None)
@@ -1594,7 +1602,9 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
         extra = [x for a_, b_, x in looks if a_ <= mid_t < b_]
         refr = next((r for a_, b_, r in reframes if a_ <= mid_t < b_), None)
         if z and z["type"] == "zoom_smooth":
-            place(c["id"], item["width"], item["height"], smooth=zoom_factor(z, 1.1), extra=extra, refr=refr)
+            at_end = (c["start"] + c["duration"]) >= length - 0.15
+            place(c["id"], item["width"], item["height"], smooth=zoom_factor(z, 1.1), extra=extra, refr=refr,
+                  return_smooth=not at_end)
         elif not z and plan.get("speaker_push") and style.get("bars_overlay") and not (refr or {}).get("no_push"):  # a slow push on the speaker (the bars
             place(c["id"], item["width"], item["height"], smooth=float(plan["speaker_push"]), extra=extra, refr=refr,  # hide the spill)
                   push=True)
@@ -1870,7 +1880,7 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
         if width is not None and ends_on_emoji:  # its emoji: a gap and an emoji as tall as the letters (ea.place)
             width += (1.5 + ea.GAP) * meas.cap_height(st) / meas.h * H / W
         return width is not None and width <= 0.84
-    for i, line in enumerate(caption_lines(cap_words, spans, max(1, min(6, cap["words_per_caption"])), length - 0.04,
+    for i, line in enumerate(caption_lines(cap_words, spans, max(1, min(6, int(plan.get("words_per_caption") or cap["words_per_caption"]))), length - 0.04,
                                            breaks=set(word_emojis) | line_breaks, fits=one_line if after else None,
                                            solo_s=plan.get("caption_solo_s"))):
         line["text"] = re.sub(r"[,.;:]+(?=\s|$)", "", EMOJI_RE.sub("", line["text"])).strip()  # captions carry no commas
