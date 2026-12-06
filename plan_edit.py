@@ -100,6 +100,68 @@ def _parse_reframe(spec):
     return idx, updates
 
 
+def _parse_words(values):
+    out = []
+    for raw in values:
+        for part in str(raw).split(","):
+            w = part.strip()
+            if w and w not in out:
+                out.append(w)
+    return out
+
+
+def _parse_zoom_punch(spec):
+    parts = [p.strip() for p in spec.split(":")]
+    if not parts or not parts[0]:
+        raise ValueError(f"bad --zoom-punch {spec!r} (expected TIME[:WORD[:DUR[:SCALE]]], e.g. 4.2:million:0.8:1.08)")
+    try:
+        t = float(parts[0])
+        dur = float(parts[2]) if len(parts) >= 3 and parts[2] else 0.8
+        scale = str(float(parts[3])) if len(parts) >= 4 and parts[3] else "1.08"
+    except ValueError:
+        raise ValueError(f"bad numeric value in --zoom-punch {spec!r}")
+    word = parts[1] if len(parts) >= 2 else ""
+    return {
+        "type": "zoom_punch",
+        "time": round(t, 2),
+        "sync_word": word,
+        "position": "on",
+        "duration_s": round(dur, 2),
+        "content": scale,
+        "source_time": -1,
+        "screen_x": 0,
+        "screen_y": 0,
+        "sfx_file": "",
+        "copies": f"punch-in on '{word}' (plan_edit)" if word else "punch-in (plan_edit)",
+    }
+
+
+def _parse_emoji_popup(spec):
+    parts = [p.strip() for p in spec.split(":")]
+    if len(parts) < 2 or not parts[0] or not parts[1]:
+        raise ValueError(f"bad --emoji-popup {spec!r} (expected TIME:EMOJI[:WORD[:DUR]], e.g. 4.2:🔥:million:1.0)")
+    try:
+        t = float(parts[0])
+        dur = float(parts[3]) if len(parts) >= 4 and parts[3] else 1.0
+    except ValueError:
+        raise ValueError(f"bad numeric value in --emoji-popup {spec!r}")
+    emoji = parts[1]
+    word = parts[2] if len(parts) >= 3 else ""
+    return {
+        "type": "emoji_popup",
+        "time": round(t, 2),
+        "sync_word": word,
+        "position": "on",
+        "duration_s": round(dur, 2),
+        "content": emoji,
+        "source_time": -1,
+        "screen_x": 0.3,
+        "screen_y": -0.02,
+        "sfx_file": "sfx/videoeditingsfx/ui/pop_sound.mp3",
+        "copies": f"emoji popup {emoji} on '{word}' (plan_edit)" if word else f"emoji popup {emoji} (plan_edit)",
+    }
+
+
 def apply_fill_sfx(clip, max_gap=2.4):
     """Fill silent SFX gaps (> max_gap s) with soft rhythm hits/whooshes."""
     end = float(clip.get("trim_end") or 15.0)
@@ -158,6 +220,31 @@ def apply_no_broll(clip):
         })
         existing_punches.append(t)
         added_punches += 1
+    if len(existing_punches) < 2:
+        start = float(clip.get("trim_start") or 0.0)
+        end = float(clip.get("trim_end") or 15.0)
+        dur = max(0.0, end - start)
+        for frac in (0.28, 0.62):
+            if len(existing_punches) >= 2 or dur < 5.0:
+                break
+            t = round(start + dur * frac, 2)
+            if any(abs(t - pt) < 1.5 for pt in existing_punches):
+                continue
+            keep.append({
+                "type": "zoom_punch",
+                "time": t,
+                "sync_word": "",
+                "position": "on",
+                "duration_s": 0.8,
+                "content": "1.08",
+                "source_time": -1,
+                "screen_x": 0,
+                "screen_y": 0,
+                "sfx_file": "",
+                "copies": "rhythm punch-in (no-broll mode)",
+            })
+            existing_punches.append(t)
+            added_punches += 1
     clip["events"] = keep
     sfx_added = apply_fill_sfx(clip)
     notes = clip.setdefault("skipped_for_rules", [])
@@ -188,7 +275,18 @@ def summarize_plan(plan, path):
     brolls = [e for e in (c.get("events") or []) if e.get("type") == "cutaway_video"]
     cards = [e for e in (c.get("events") or []) if e.get("type") == "photo_card"]
     punches = [e for e in (c.get("events") or []) if e.get("type") == "zoom_punch"]
-    lines.append(f"  Events: {len(cards)} photo_card, {len(brolls)} b-roll, {len(punches)} zoom_punch, {len(c.get('sfx') or [])} sfx")
+    emojis = [e for e in (c.get("events") or []) if e.get("type") == "emoji_popup"]
+    lines.append(
+        f"  Highlights: hook={c.get('hook_highlight_words') or []} hook2={c.get('hook_highlight_words2') or []} "
+        f"captions={c.get('highlight_words') or []}"
+    )
+    lines.append(
+        f"  Look: sharpen={c.get('sharpen')} vivid_colour={c.get('vivid_colour')} denoise={c.get('denoise')}"
+    )
+    lines.append(
+        f"  Events: {len(cards)} photo_card, {len(brolls)} b-roll, {len(punches)} zoom_punch, "
+        f"{len(emojis)} emoji_popup, {len(c.get('sfx') or [])} sfx"
+    )
     for i, e in enumerate(brolls, 1):
         lines.append(f"    b-roll #{i}: {e.get('time')}s ({e.get('duration_s')}s) word='{e.get('sync_word', '')}' file={Path(str(e.get('file', ''))).name}")
     for i, r in enumerate(c.get("reframe") or [], 1):
@@ -320,6 +418,36 @@ def patch_plan(plan, a):
         reframes[idx - 1].update(updates)
         changes.append(f"reframe #{idx} updated: {updates}")
 
+    if a.highlight:
+        c["highlight_words"] = _parse_words(a.highlight)
+        changes.append(f"highlight_words -> {c['highlight_words']}")
+
+    if a.hook_highlight:
+        c["hook_highlight_words"] = _parse_words(a.hook_highlight)
+        changes.append(f"hook_highlight_words -> {c['hook_highlight_words']}")
+
+    if a.hook_highlight2:
+        c["hook_highlight_words2"] = _parse_words(a.hook_highlight2)
+        changes.append(f"hook_highlight_words2 -> {c['hook_highlight_words2']}")
+
+    for spec in a.zoom_punch:
+        ev = _parse_zoom_punch(spec)
+        c.setdefault("events", []).append(ev)
+        changes.append(f"zoom_punch += {ev['time']}s ({ev['duration_s']}s, x{ev['content']}, word='{ev['sync_word']}')")
+
+    for spec in a.emoji_popup:
+        ev = _parse_emoji_popup(spec)
+        c.setdefault("events", []).append(ev)
+        changes.append(f"emoji_popup += {ev['time']}s {ev['content']} ({ev['duration_s']}s, word='{ev['sync_word']}')")
+
+    if a.clean_look:
+        c["sharpen"] = 1.0
+        c["vivid_colour"] = 0
+        c["denoise"] = False
+        if isinstance(c.get("preview_song"), dict):
+            c["preview_song"].pop("hush", None)
+        changes.append("clean_look applied (sharpen=1.0, vivid_colour=0, denoise=False, no music hush)")
+
     if a.fill_sfx and not a.no_broll:
         sfx_t = apply_fill_sfx(c)
         changes.append(f"fill_sfx: added {len(sfx_t)} beat(s) at {sfx_t}")
@@ -352,6 +480,12 @@ def build_parser():
     ap.add_argument("--keep-pause", action="append", default=[], help="Protect pause/word tail: START-END (repeatable)")
     ap.add_argument("--cut-out", action="append", default=[], help="Cut range: START-END[:why] (repeatable)")
     ap.add_argument("--reframe", action="append", default=[], help="IDX:key=val,key=val (1-based segment, repeatable)")
+    ap.add_argument("--highlight", action="append", default=[], help="Caption red highlight word(s), comma-separated or repeatable")
+    ap.add_argument("--hook-highlight", action="append", default=[], help="Primary colored hook word(s), comma-separated or repeatable")
+    ap.add_argument("--hook-highlight2", action="append", default=[], help="Secondary colored hook word(s), comma-separated or repeatable")
+    ap.add_argument("--zoom-punch", action="append", default=[], help="Add zoom_punch: TIME[:WORD[:DUR[:SCALE]]] (repeatable)")
+    ap.add_argument("--emoji-popup", action="append", default=[], help="Add emoji_popup: TIME:EMOJI[:WORD[:DUR]] (repeatable)")
+    ap.add_argument("--clean-look", action="store_true", help="Apply clean Epiphany look (sharpen=1.0, vivid_colour=0, denoise=False, no music hush)")
     ap.add_argument("--fill-sfx", action="store_true", help="Fill silent SFX gaps (>2.4s) with soft rhythm hits")
     ap.add_argument("--autofix", nargs=2, metavar=("CAMPAIGN", "CLIP"),
                     help="After saving, run prebuild.py <campaign> <clip> --plan <plan> --autofix")
