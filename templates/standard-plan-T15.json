@@ -345,7 +345,7 @@
       ],
       "preview_song": {
         "file": "<edits dir>/benchmarks/broll/song-memory-reboot/BX7exLYSEy8.m4a",
-        "start_s": 158.0,
+        "start_s": 145.0,
         "vs_voice_db": -9.7,
         "loop": true,
         "duck": false,

@@ -427,7 +427,7 @@ def from_timeline(t, spans):
     return spans[-1][1] if spans else t
 
 
-def caption_lines(words, spans, per, end_limit=1e9, breaks=(), fits=None, solo_s=None):
+def caption_lines(words, spans, per, end_limit=1e9, breaks=(), fits=None, solo_s=None, exact=False):
     """Caption lines of 2-3 words (4 when they fit on one line, `per` at most), split by phrase: a pause over 0.5 s,
     a cut or a sentence end starts a new one. A word whose start is in `breaks` always ends its line, `fits(words)`
     (when given) keeps every line to one line on screen, and a lone word joins its neighbour when it fits.
@@ -497,13 +497,19 @@ def caption_lines(words, spans, per, end_limit=1e9, breaks=(), fits=None, solo_s
     out = []
     for i, ln in enumerate(lines):
         start = ln[0]["t0"]
-        end = lines[i + 1][0]["t0"] if i + 1 < len(lines) and lines[i + 1][0]["t0"] - ln[-1]["t1"] < 0.6 else ln[-1]["t1"] + 0.25
-        out.append({"start": start, "end": max(end, start + 0.3), "text": " ".join(w["w"] for w in ln),
+        if exact:
+            end = ln[-1]["t1"]
+            min_end = start + 1 / FPS
+        else:
+            end = lines[i + 1][0]["t0"] if i + 1 < len(lines) and lines[i + 1][0]["t0"] - ln[-1]["t1"] < 0.6 else ln[-1]["t1"] + 0.25
+            min_end = start + 0.3
+        out.append({"start": start, "end": max(end, min_end), "text": " ".join(w["w"] for w in ln),
                     "starts": [w["t0"] for w in ln], "ends": [w["t1"] for w in ln], "last_s": ln[-1]["s"]})
     for c in out:
         c["end"] = min(c["end"], end_limit)
-    for a, b in zip(out, out[1:]):  # never two captions on screen at once; a gap under 0.1 s would blink
-        a["end"] = b["start"] if b["start"] - a["end"] < 0.1 else min(a["end"], b["start"])
+    gap_bridge = (2 / FPS + 1e-6) if exact else 0.1
+    for a, b in zip(out, out[1:]):  # never two captions on screen at once; close tiny blink gaps only
+        a["end"] = b["start"] if b["start"] - a["end"] < gap_bridge else min(a["end"], b["start"])
     merged = []
     for c in out:  # a caption shorter than 0.15 s (one-word style: 2 frames) joins the next, when both fit on one line
         joined = f"{merged[-1]['text']} {c['text']}".split() if merged else []
@@ -1732,8 +1738,8 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
             t0 = (t0 + s2) / 2 if abs(s2 - t0) <= 0.25 else min((t0, s2), key=to_onset)
         early = [o for o in onsets if t0 - 0.3 <= o < t0 and o >= last_end - 0.02]
         t0 = max(early[0] if early else t0, last, 0.0)
-        if plan.get("caption_on_word"):  # T15: on the aligned word start, 1 frame early (no second guesses)
-            t0 = max(inside(w["s"]) - 1 / FPS, last, 0.0)
+        if plan.get("caption_on_word"):  # T15: exact aligned word start (never early/advanced)
+            t0 = max(inside(w["s"]), last, 0.0)
         t1 = max(inside(w["e"]), t0 + 0.05)
         last_end = t1
         cap_words.append(dict(w, s=t0, e=t1, t0=t0, t1=t1, piece=spans.index((a, b)), src=w["s"]))
@@ -1882,7 +1888,7 @@ def build(cc, campaign, clip, plan, style, sounds, stamp):
         return width is not None and width <= 0.84
     for i, line in enumerate(caption_lines(cap_words, spans, max(1, min(6, int(plan.get("words_per_caption") or cap["words_per_caption"]))), length - 0.04,
                                            breaks=set(word_emojis) | line_breaks, fits=one_line if after else None,
-                                           solo_s=plan.get("caption_solo_s"))):
+                                           solo_s=plan.get("caption_solo_s"), exact=bool(plan.get("caption_on_word")))):
         line["text"] = re.sub(r"[,.;:]+(?=\s|$)", "", EMOJI_RE.sub("", line["text"])).strip()  # captions carry no commas
         look = {**cap, "color": cycle[i % len(cycle)]}
         if after:  # one line always: a word too long for the frame gets a smaller font for this caption only
