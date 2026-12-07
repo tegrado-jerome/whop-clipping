@@ -52,13 +52,14 @@ MOVIE_SCOUT_PROMPT = (
     "famous (actor/character/movie), question (bold 5-9 word hook), shape (movie), why (one line), score (1-10)."
 )
 JUDGE_PROMPT = (
-    "You are a ruthless YouTube Shorts Anti-Jail Judge. Score each candidate against these 5 gates (0-2 pts each = 10 max):\n"
-    "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, or visual debate (0 pts if diary/lecture/resume/slow intro).\n"
-    "2) Comment Trigger: strangers will argue, laugh, or say 'so real' (0 pts if no reaction).\n"
-    "3) Host <= 3s & Standalone: zero episode lore needed.\n"
-    "4) Tight Length & Payoff: 11-14s target (or 30-45s stand-up comedy) with complete ending.\n"
+    "You are a strict YouTube Shorts Anti-Jail Judge (mode={mode}). Score each candidate 0-10:\n"
+    "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, OR (if visual/movie) instant visual curiosity / 'Would you...?' debate (0 pts if boring intro/diary/lecture).\n"
+    "2) Comment Trigger: strangers will argue, laugh, vote, or say 'so real'.\n"
+    "3) Tight & Standalone: zero lore needed; host <= 3s for podcasts.\n"
+    "4) Length & Payoff: 11-14s target (30-45s stand-up comedy) with complete reveal/payoff.\n"
     "5) Proven Taste Match:\n{taste}\n\n"
-    "Be strict—do NOT pad weak clips. Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger).\n"
+    "Be strict on spoken filler/lectures, but do NOT penalize visual/barber/action clips for having little or no dialogue—judge their visual hook & reveal! "
+    "Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger).\n"
     "Candidates:\n{candidates}\n\n"
     "Reply ONLY with JSON list of objects keeping original index `idx` (int), `judge_score` (number 0-10), "
     "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook + 1 emoji), `judge_reason` (short line)."
@@ -358,7 +359,7 @@ def judge_moments(candidates, taste, mode):
             "quote": c.get("real_words") or c.get("quote", ""),
             "why": c.get("why", ""),
         })
-    res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
+    res = call([{"text": JUDGE_PROMPT.format(mode=mode, taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
                json_mode=True)
     bump_usage()
     if isinstance(res, list):

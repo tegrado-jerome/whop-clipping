@@ -682,6 +682,12 @@ def song_preview(mp4, cfg):
     cfg = {file, start_s, vs_voice_db}; the song sits vs_voice_db under the edit's talking level and fades out."""
     import edit_from_reference as ed_
     import numpy as np
+    song_file = str(cfg["file"])
+    if "<edits dir>/" in song_file or "<edits dir>\\" in song_file:
+        rel = song_file.split("<edits dir>", 1)[1].lstrip("/\\")
+        edits_dir = Path(os.environ.get("EDITS_DIR", Path.home() / "Videos" / "whop-clipping"))
+        song_file = str(next((p for p in (ROOT / rel, edits_dir / rel) if p.is_file()), ROOT / rel))
+    cfg = {**cfg, "file": song_file}
     out = Path(mp4).with_name(f"{Path(mp4).stem}_PREVIEW_song.mp4")
     voice = ed_.pcm16k(mp4)
     song = ed_.pcm16k(cfg["file"])[int(16000 * cfg.get("start_s", 0)):][:len(voice)]
