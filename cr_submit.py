@@ -37,6 +37,13 @@ def campaign_url(campaign):
             m = CR_LINK.search(p.read_text(encoding="utf-8", errors="replace"))
             if m:
                 return m.group(0)
+    # Fallback: check card.json and status.md when live campaign rules were checked in browser
+    for fname in ("card.json", "status.md"):
+        p = campaign / fname
+        if p.is_file():
+            m = CR_LINK.search(p.read_text(encoding="utf-8", errors="replace"))
+            if m:
+                return m.group(0)
     return None
 
 
@@ -157,15 +164,15 @@ def verify(page, link):
     return bool(vid_id and (vid_id in body or any(vid_id in u for u in urls)))
 
 
-def submit(campaign, link, dry_run=False):
+def submit(campaign, link, dry_run=False, url_override=None):
     """Returns {"status", "detail", "verified"}; status is submitted, already_submitted, failed, blocked or dry_run."""
     from tools_lock import exclusive
     with exclusive(fm.ROOT / ".cache" / "workflow" / "cr-browser.lock"):
-        return submit_locked(campaign, link, dry_run)
+        return submit_locked(campaign, link, dry_run, url_override=url_override)
 
 
-def submit_locked(campaign, link, dry_run):
-    url = campaign_url(campaign)
+def submit_locked(campaign, link, dry_run, url_override=None):
+    url = url_override or campaign_url(campaign)
     if not url:
         return {"status": "failed", "detail": "no contentrewards.com campaign link in campaign-rules/", "verified": False}
     if dry_run and not browser.running():
@@ -209,10 +216,11 @@ def main():
     ap = argparse.ArgumentParser(description="Submit a live post link on Content Rewards.")
     ap.add_argument("campaign")
     ap.add_argument("link")
+    ap.add_argument("--url", help="override Content Rewards campaign URL if not saved in campaign-rules/")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     campaign = fm.find_campaign(args.campaign)
-    r = submit(campaign, args.link, args.dry_run)
+    r = submit(campaign, args.link, args.dry_run, url_override=args.url)
     fm.say(f"{r['status']}: {r['detail']}" + ("  (seen in your submissions)" if r["verified"] else ""))
     if not args.dry_run:
         import publish
