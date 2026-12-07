@@ -117,7 +117,39 @@ def main():
     check(built_plan["words_per_caption"] == 1 and built_plan["caption_on_word"] is True, "make_plan enforces 1-word synced captions")
     check(all(r.get("adjust") == {} and "sharpen" not in r for r in built_plan.get("reframe") or []), "make_plan clears reframe sharpen/adjust")
 
-    print("\nPASS: all quality gates verified (music presets, multilingual watch, strict judge, plan_edit, make_clip)")
+    # 5. Movie mode: auto-trim 0.0s silence, no podcast zooms/SFX, 3-word captions below chin, title <= 100 chars, stuck-caption cap
+    import edit_from_reference as ed
+    movie_card = {
+        "campaign": "bladerunner-2099-final",
+        "on_screen_must_have": [],
+        "title_must_have": ["Blade Runner 2099 is now streaming on Prime Video #PrimeVideoPartner #BladeRunner2099"],
+        "edit_preset": {"no_broll": True, "no_photo_card": True, "movie_mode": True, "default_music": "memory-reboot"},
+    }
+    slow_words = {
+        "path": ROOT / "templates" / "standard-plan-T15.json",
+        "dur": 15.0,
+        "words": [
+            {"w": "Because", "s": 2.4, "e": 2.9, "p": 0.99},
+            {"w": "you", "s": 3.0, "e": 3.2, "p": 0.99},
+            {"w": "lost", "s": 3.3, "e": 3.7, "p": 0.99},
+            {"w": "everything.", "s": 3.8, "e": 4.4, "p": 0.99},
+        ],
+    }
+    movie_draft = copy.deepcopy(draft)
+    movie_draft["trim_start"] = 0.0
+    mplan = mc.make_plan(ROOT, movie_card, script, cut, None, movie_draft, slow_words, "Hunter Schafer's acting here is unreal 💔", None, "Ep8")
+    check(mplan["movie_mode"] is True and mplan["events"] == [] and mplan["sfx"] == [], "movie_mode disables podcast zooms & SFX")
+    check(mplan["trim_start"] == 2.2, "movie_mode auto-trims leading 2.4s dead silence to 2.2s")
+    check(mplan["words_per_caption"] == 3 and mplan["caption_y"] == 0.14 and mplan["cut_pauses_over_s"] == 1.8,
+          "movie_mode sets 3-word captions below chin and 1.8s pause cap")
+    check(len(mplan["title"]) <= 100 and "#BladeRunner2099" in mplan["title"], "texts_for auto-fits title <= 100 chars without cutting tags")
+    check("here" not in mplan["hook_highlight_words"], "hook_colours skips filler word 'here'")
+
+    glitched = [{"w": "I'll", "s": 1.0, "e": 5.0, "t0": 1.0, "t1": 5.0, "piece": 0}]
+    clines = ed.caption_lines(glitched, [(0.0, 10.0)], 1, 10.0, exact=True)
+    check(len(clines) == 1 and (clines[0]["end"] - clines[0]["start"]) <= 1.25, "caption_lines caps glitched single-word hold <= 1.2s")
+
+    print("\nPASS: all quality gates verified (music presets, multilingual watch, strict judge, plan_edit, make_clip, movie_mode)")
 
 
 if __name__ == "__main__":

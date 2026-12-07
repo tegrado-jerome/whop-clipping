@@ -46,7 +46,7 @@ STEPS = ["align", "cut", "brief", "broll", "plan", "checks", "build", "qa", "rep
 STOP = set("a an the to of and or but so i you he she it we they me my your is are was be am been that this these those "
            "in on at for with as do did does not just like um uh yeah oh okay ok its it's im i'm that's thats you're "
            "we're there's what's he's she's they're them their his her our us there then than what when how why who "
-           "which very really actually can can't could would should will just also all any some one ever".split())
+           "which very really actually can can't could would should will just also all any some one ever here".split())
 SFX = {"pop": "sfx/videoeditingsfx/ui/pop_sound.mp3", "snap": "sfx/videoeditingsfx/camera-fx/camera_1.mp3",
        "back": ["sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_2.mp3",
                 "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_1.mp3"],
@@ -278,7 +278,22 @@ def credit_line(rules, title):
 
 def texts_for(card, hook, script, title_override, source_title):
     must_t = card.get("title_must_have", [])
-    title = title_override or " ".join([hook] + must_t)
+    if title_override:
+        title = title_override
+    else:
+        suffix = " ".join(must_t).strip()
+        if suffix and len(hook) + 1 + len(suffix) > 100:
+            budget = max(0, 100 - len(suffix) - 1)
+            # Keep as many whole hook words as fit <= 100 chars (never cut a required campaign tag)
+            trimmed = []
+            for w in hook.split():
+                if len(" ".join(trimmed + [w])) <= budget:
+                    trimmed.append(w)
+                else:
+                    break
+            title = (" ".join(trimmed) + " " + suffix).strip() if trimmed else suffix[:100]
+        else:
+            title = " ".join([hook] + must_t).strip()
     rules = card.get("extra_rules", [])
     required = next((q for r in rules if re.search(r"caption must be exactly", r, re.I)
                      for q in re.findall(QUOTED, r)), None)
@@ -303,6 +318,7 @@ def card_preset(card):
         "default_music": str(ep.get("default_music", (card or {}).get("default_music", "")) or "").strip(),
         "music_start_s": float(ep.get("music_start_s", (card or {}).get("music_start_s", 0.0)) or 0.0),
         "no_music": bool(ep.get("no_music", (card or {}).get("no_music", False))),
+        "movie_mode": bool(ep.get("movie_mode", (card or {}).get("movie_mode", False))),
     }
 
 
@@ -390,24 +406,36 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                 picks.append(w)
         picks.sort(key=lambda x: x["s"])
     end_clause = next((w for w in words if edit_t(w["s"]) is not None and abs(edit_t(w["s"]) - last_clause) < 0.02), None)
-    for w in picks + ([end_clause] if end_clause else []):  # 1 punch on a key word, 1 on the last clause (to the end)
-        nxt = [x for x, _ in cuts if x > w["s"]]
-        last = w is end_clause
-        dur = round(9.0 if last else min(0.8, (min(nxt) - w["s"] - 0.05) if nxt else 0.8), 2)
-        events.append({"type": "zoom_punch", "time": round(w["s"], 2), "sync_word": w["w"], "position": "on",
-                       "duration_s": dur, "content": "1.08", "source_time": -1, "screen_x": 0, "screen_y": 0, "sfx_file": "",
-                       "copies": f"punch-in on {'the last clause' if last else 'the key word'} '{w['w']}'"})
-        if not last:
-            sfx.append({"time": round(w["s"], 2), "file": SFX["hit"], "sync_word": w["w"], "position": "on", "max_s": 0.5,
-                        "loudness": "soft", "why": f"the punch-in on the key word '{w['w']}'"})
-    if keys:  # the thud on the last line's key word (the payoff)
-        w = keys[-1]
-        sfx.append({"time": round(w["s"], 2), "file": SFX["thud"], "sync_word": w["w"], "position": "on", "max_s": 0.8,
-                    "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
-    keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
-    plan["events"], plan["sfx"] = events, sfx
-    if not plan["broll_optional"]:
-        tune_density(plan, c, keys, notes)
+    if preset["movie_mode"]:
+        # Movie/TV mode: no podcast zoom punches or podcast SFX; keep natural acting beats (<=1.2s) while trimming 3s dead staring
+        plan["movie_mode"] = True
+        plan["events"], plan["sfx"] = [], []
+        plan["no_auto_zoom"] = True
+        plan["cut_pauses_over_s"] = 1.8
+        plan["caption_y"] = 0.14  # below chin on cinema close-ups so actor's mouth/eyes stay unobstructed
+        if words and words[0]["s"] > 0.6 and float(plan.get("trim_start") or 0.0) == 0.0:
+            plan["trim_start"] = round(max(0.0, words[0]["s"] - 0.20), 2)
+            notes.append(f"movie_mode: auto-trimmed {plan['trim_start']}s of dead silence at 0.0s")
+        notes.append("movie_mode: podcast zooms/SFX off; cut_pauses_over_s=1.8; caption_y=0.14; 3-word cinematic captions")
+    else:
+        for w in picks + ([end_clause] if end_clause else []):  # 1 punch on a key word, 1 on the last clause (to the end)
+            nxt = [x for x, _ in cuts if x > w["s"]]
+            last = w is end_clause
+            dur = round(9.0 if last else min(0.8, (min(nxt) - w["s"] - 0.05) if nxt else 0.8), 2)
+            events.append({"type": "zoom_punch", "time": round(w["s"], 2), "sync_word": w["w"], "position": "on",
+                           "duration_s": dur, "content": "1.08", "source_time": -1, "screen_x": 0, "screen_y": 0, "sfx_file": "",
+                           "copies": f"punch-in on {'the last clause' if last else 'the key word'} '{w['w']}'"})
+            if not last:
+                sfx.append({"time": round(w["s"], 2), "file": SFX["hit"], "sync_word": w["w"], "position": "on", "max_s": 0.5,
+                            "loudness": "soft", "why": f"the punch-in on the key word '{w['w']}'"})
+        if keys:  # the thud on the last line's key word (the payoff)
+            w = keys[-1]
+            sfx.append({"time": round(w["s"], 2), "file": SFX["thud"], "sync_word": w["w"], "position": "on", "max_s": 0.8,
+                        "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
+        keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
+        plan["events"], plan["sfx"] = events, sfx
+        if not plan["broll_optional"]:
+            tune_density(plan, c, keys, notes)
     logo = campaign / "resource-materials" / "brand-assets" / "logo.png"
     if any("logo" in x.lower() for x in card.get("on_screen_must_have", [])):
         if logo.is_file():
@@ -436,7 +464,10 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
     if plan.get("preview_song"):
         plan["preview_song"].pop("hush", None)  # owner 11-30: the music never dips
-    plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=True, words_per_caption=1)  # clean look + 1-word synced captions
+    if preset["movie_mode"]:
+        plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=False, words_per_caption=3)
+    else:
+        plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=True, words_per_caption=1)  # clean look + 1-word synced captions
     for r in plan.get("reframe") or []:
         r.pop("sharpen", None)
         r["adjust"] = {}
@@ -833,6 +864,7 @@ def build_clip():
     ap.add_argument("--broll", action="store_true", help="opt into external footage and photo cards")
     ap.add_argument("--music", help="viral music preset name (e.g. memory-reboot, runway) or audio path")
     ap.add_argument("--music-start", type=float, help="override music start_s (default: preset's viral drop)")
+    ap.add_argument("--movie", action="store_true", help="cinematic movie/TV mode (auto-trim 0.0s silence, no podcast zooms/SFX, 3-word captions)")
     ap.add_argument("--lang", default="auto", help="Whisper language: 'auto', 'en' (small.en), or ISO code like 'fr' (small)")
     ap.add_argument("--job", help=argparse.SUPPRESS)
     a = ap.parse_args()
@@ -885,9 +917,13 @@ def build_clip():
     preset = card_preset(card)
     if preset["no_broll"] and preset["require_broll"]:
         fm.fail("STOP: the approved campaign card both requires and prohibits B-roll. Check the rule.")
-    wants_broll = not preset["no_broll"] and (a.broll or preset["require_broll"])
+    is_movie = a.movie or preset["movie_mode"] or any(
+        k in card_blob for k in ("prime video", "primevideopartner", "blade runner", "bladerunner", "tubi", "netflix", "movie", "film")
+    )
+    wants_broll = not preset["no_broll"] and not is_movie and (a.broll or preset["require_broll"])
     ep_override = {**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
-                   "no_photo_card": preset["no_photo_card"] or not wants_broll}
+                   "no_photo_card": preset["no_photo_card"] or not wants_broll,
+                   "movie_mode": is_movie}
     if a.music:
         resolved_m = music_presets.resolve_music(a.music, start_s=a.music_start)
         ep_override["default_music"] = resolved_m["file"]
@@ -955,7 +991,7 @@ def build_clip():
     cut = script["cut"]
     R.state["cut_input"] = cut_input(script)
     context_name = name if a.job else Path(cut["clip"]).stem.removeprefix("ctx_")
-    clip = campaign / "previews" / f"ctx_{context_name}.mp4"
+    clip = clip_path if a.clip else (campaign / "previews" / f"ctx_{context_name}.mp4")
 
     def do_cut():
         if a.clip:

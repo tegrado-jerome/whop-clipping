@@ -48,10 +48,15 @@ SPOKEN_TEXT_PROMPT = (
 )
 MOVIE_SCOUT_PROMPT = (
     "You are scouting a movie/TV episode broken into numbered SCENES with timestamps and dialogue. "
-    "Find up to 8 candidate scenes (11-25s) with: raw emotional gut-punches, heartbreaking/iconic lines, relatable dating/life awkwardness, "
-    "or mind-blowing visual reveals. SKIP lore-heavy plot exposition strangers wouldn't get. {taste} {ask} "
+    "Find up to 8 candidate scenes (10-16s) matching PROVEN 13K-51K viral movie Shorts DNA:\n"
+    "  (A) Famous actor raw acting / emotional gut-punch (crying, rage, chills, heartbreaking 1-liner)\n"
+    "  (B) Mind-blowing visual / action / futuristic world-building shock (gunfight, reveal, insane shot)\n"
+    "  (C) Universal human truth or savage comeback a cold stranger understands at 0.0s with ZERO context.\n"
+    "HARD BAN (instant 0/10): plot exposition, sci-fi/fantasy jargon ('replicant', 'index', 'baseline'), "
+    "character-name mystery ('Where is Elias?'), or slow dark scenes with 2+ seconds of dead silence before anything happens.\n"
+    "Hooks MUST use the actor's name, universal emotion, or visual curiosity — NEVER plot jargon. {ask} "
     "Reply ONLY with JSON list of objects: start_s (number), end_s (number), quote (exact dialogue or visual note), "
-    "famous (actor/character/movie), question (bold 5-9 word hook), shape (movie), why (one line), score (1-10)."
+    "famous (actor/movie name), question (bold 5-9 word hook, NO plot jargon, NO markdown **), shape (movie), why (one line), score (1-10)."
 )
 JUDGE_PROMPT = (
     "You are a ruthless 3-lens YouTube Shorts Anti-Jail Judge (mode={mode}):\n"
@@ -61,7 +66,7 @@ JUDGE_PROMPT = (
     "Score each candidate 0-10:\n"
     "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, OR (if visual/movie) instant visual curiosity / 'Would you...?' debate (0 pts if boring intro/diary/lecture).\n"
     "2) Comment Trigger: strangers will argue, laugh, vote, or say 'so real'.\n"
-    "3) Tight & Standalone: zero lore needed; host <= 3s for podcasts.\n"
+    "3) Tight & Standalone: zero lore needed; host <= 3s for podcasts. For movies/TV: INSTANT DROP (<6.0) if a cold stranger needs plot lore, sci-fi jargon ('replicant', 'index'), or character names ('Elias') to care.\n"
     "4) Length & Payoff: 11-14s target (30-45s stand-up comedy) with complete reveal/payoff.\n"
     "5) Proven Taste Match:\n{taste}\n\n"
     "Be strict on spoken filler/lectures, but do NOT penalize visual/barber/action clips for having little or no dialogue—judge their visual hook & reveal! "
@@ -257,7 +262,7 @@ def detect_scenes(video_path, start=0.0, end=0.0):
         sm.detect_scenes(video, show_progress=False)
         out = []
         for s_t, e_t in sm.get_scene_list():
-            a, b = s_t.get_seconds(), e_t.get_seconds()
+            a, b = s_t.seconds, e_t.seconds
             if end and a > end:
                 break
             if b >= start:
@@ -470,7 +475,15 @@ def judge_moments(candidates, taste, mode):
         if c.get("question"):
             c["question"] = str(c["question"]).replace("**", "").strip()
     candidates.sort(key=lambda x: ({"S": 2, "A": 1}.get(x.get("tier", "DROP"), 0), float(x.get("judge_score") or 0)), reverse=True)
-    return [c for c in candidates if c.get("tier") != "DROP"]
+    kept = [c for c in candidates if c.get("tier") != "DROP"]
+    if not kept and candidates:
+        dropped_top = [
+            {"start_s": c.get("real_start_s") or c.get("start_s"), "end_s": c.get("real_end_s") or c.get("end_s"),
+             "hook": c.get("question", ""), "judge_score": c.get("judge_score"), "judge_reason": c.get("judge_reason", "")}
+            for c in candidates[:3]
+        ]
+        print(f"JUDGE DROPPED ALL ({len(candidates)}): {json.dumps(dropped_top, ensure_ascii=False)}", file=sys.stderr, flush=True)
+    return kept
 
 
 def run_spoken(a, end, extra, taste, mode):
@@ -507,38 +520,58 @@ def run_spoken(a, end, extra, taste, mode):
 
 
 def run_movie(a, end, extra, taste):
-    """PySceneDetect + Transcript -> Pass 1 text scout -> Pass 2 2fps MEDIUM watch on top scenes."""
-    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end, lang=a.lang)
-    scenes = detect_scenes(a.video, start=a.start, end=end)
-    if not scenes:
-        scenes = [(round(t, 1), round(min(end, t + 45), 1)) for t in range(int(a.start), int(end), 45)]
-    lines = tr["lines"]
-    scene_lines = []
-    for idx, (sa, sb) in enumerate(scenes, 1):
-        txt = " ".join(ln["text"] for ln in lines if ln["end"] >= sa and ln["start"] <= sb).strip()
-        if txt or (sb - sa >= 4):
-            scene_lines.append(f"SCENE {idx} [{sa:.1f}s-{sb:.1f}s]: {txt or '(visual/action)'}")
-    # Scout in batches of 80 scenes
+    """Movie/TV pipeline: for short clips (<=6 min) watch directly at 2fps MEDIUM (don't miss silent acting/action);
+    for full episodes, PySceneDetect + Transcript -> Pass 1 text scout -> Pass 2 2fps MEDIUM watch on top scenes."""
+    total_len = end - a.start
     raw_picks, requests = [], 0
-    for i in range(0, len(scene_lines), 80):
-        batch = "\n".join(scene_lines[i:i + 80])
-        res = call([{"text": MOVIE_SCOUT_PROMPT.format(taste=taste, ask=extra) + "\n\nSCENES:\n" + batch}], json_mode=True)
-        bump_usage()
-        requests += 1
-        if isinstance(res, list):
-            raw_picks.extend(res)
-    raw_picks.sort(key=lambda x: float(x.get("score") or 0), reverse=True)
-    # Pass 2: watch top 8 short scenes at 2fps MEDIUM_RES
-    verified_picks = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for idx, p in enumerate(raw_picks[:8]):
+    if total_len > 360.0:
+        tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end, lang=a.lang)
+        scenes = detect_scenes(a.video, start=a.start, end=end)
+        if not scenes:
+            scenes = [(round(t, 1), round(min(end, t + 45), 1)) for t in range(int(a.start), int(end), 45)]
+        lines = tr["lines"]
+        scene_lines = []
+        for idx, (sa, sb) in enumerate(scenes, 1):
+            txt = " ".join(ln["text"] for ln in lines if ln["end"] >= sa and ln["start"] <= sb).strip()
+            if txt or (sb - sa >= 4):
+                scene_lines.append(f"SCENE {idx} [{sa:.1f}s-{sb:.1f}s]: {txt or '(visual/action)'}")
+        for i in range(0, len(scene_lines), 80):
+            batch = "\n".join(scene_lines[i:i + 80])
+            res = call([{"text": MOVIE_SCOUT_PROMPT.format(taste=taste, ask=extra) + "\n\nSCENES:\n" + batch}], json_mode=True)
+            bump_usage()
+            requests += 1
+            if isinstance(res, list):
+                raw_picks.extend(res)
+        raw_picks.sort(key=lambda x: float(x.get("score") or 0), reverse=True)
+
+    # Pass 2 (or direct watch for <=6 min clips / visual-heavy scenes): watch video at 2fps MEDIUM_RES
+    windows = []
+    if raw_picks:
+        for p in raw_picks[:8]:
             sa = max(a.start, float(p.get("start_s") or 0) - 3.0)
             sb = min(end, float(p.get("end_s") or sa + 20) + 3.0)
             if sb - sa < 8:
                 sb = min(end, sa + 20)
+            windows.append((sa, min(60.0, sb - sa)))
+    else:
+        t = a.start
+        while t < end:
+            windows.append((t, min(120.0, end - t)))
+            t += 120.0
+
+    verified_picks = []
+    movie_ask = (
+        "Focus ONLY on: (A) raw actor emotion/acting, (B) insane action/visual shock, or (C) universal human line with ZERO plot lore. "
+        "NEVER use sci-fi jargon ('replicant', 'index') or character names ('Elias') in hooks. " + extra
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        for idx, (sa, dur_w) in enumerate(windows):
             clip = os.path.join(tmp, f"s{idx}.mp4")
-            cut(a.video, sa, min(60.0, sb - sa), clip, fps=2)
-            wres = ask(clip, sa, extra, visual=True, mode="movie", media_res="MEDIA_RESOLUTION_MEDIUM")
+            cut(a.video, sa, dur_w, clip, fps=2)
+            while os.path.getsize(clip) > 14_000_000 and dur_w > 30:
+                dur_w /= 2
+                cut(a.video, sa, dur_w, clip, fps=2)
+            wres = ask(clip, sa, movie_ask, visual=True, mode="movie", media_res="MEDIA_RESOLUTION_MEDIUM")
             bump_usage()
             requests += 1
             if isinstance(wres, list):

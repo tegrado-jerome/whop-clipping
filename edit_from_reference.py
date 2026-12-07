@@ -497,11 +497,13 @@ def caption_lines(words, spans, per, end_limit=1e9, breaks=(), fits=None, solo_s
     out = []
     for i, ln in enumerate(lines):
         start = ln[0]["t0"]
+        max_hold = max(1.2, 0.9 * len(ln))  # never freeze a single word (e.g. "I'll") for 3s on a Whisper glitch
         if exact:
-            end = ln[-1]["t1"]
+            end = min(ln[-1]["t1"], start + max_hold)
             min_end = start + 1 / FPS
         else:
-            end = lines[i + 1][0]["t0"] if i + 1 < len(lines) and lines[i + 1][0]["t0"] - ln[-1]["t1"] < 0.6 else ln[-1]["t1"] + 0.25
+            raw_end = lines[i + 1][0]["t0"] if i + 1 < len(lines) and lines[i + 1][0]["t0"] - ln[-1]["t1"] < 0.6 else ln[-1]["t1"] + 0.25
+            end = min(raw_end, start + max_hold)
             min_end = start + 0.3
         out.append({"start": start, "end": max(end, min_end), "text": " ".join(w["w"] for w in ln),
                     "starts": [w["t0"] for w in ln], "ends": [w["t1"] for w in ln], "last_s": ln[-1]["s"]})

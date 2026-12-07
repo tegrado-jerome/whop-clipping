@@ -32,7 +32,7 @@ CLIP_KEYS = {
     # layouts.json plan_defaults (merged into the plan at build)
     "captions", "cut_pauses_over_s", "punch_scale", "hook_stays", "density_per_10s",
     # seen in real plans / written by make_clip.py
-    "level_note", "fade_out_s", "make_clip_notes", "broll_optional",
+    "level_note", "fade_out_s", "make_clip_notes", "broll_optional", "movie_mode",
 }
 EVENT_KEYS = {
     "type", "time", "duration_s", "sync_word", "why", "copies", "file", "source_time", "subject_x",
