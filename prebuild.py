@@ -432,7 +432,7 @@ def polish_check(plan):
         out.append("bare draft: hook_text has no emoji (add one fitting emoji)")
     if not (plan.get("hook_highlight_words") or []):
         out.append("bare draft: hook_highlight_words is empty (highlight 1-3 key hook words)")
-    if not (plan.get("highlight_words") or []):
+    if not (plan.get("highlight_words") or []) and not plan.get("captions_off"):
         out.append("bare draft: highlight_words is empty (add 3-5 red caption highlight words)")
     if not (plan.get("events") or []) and not plan.get("movie_mode"):
         out.append("bare draft: events is [] (add 2-4 zoom_punch / card / cutaway events)")

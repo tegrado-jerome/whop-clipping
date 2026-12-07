@@ -29,14 +29,20 @@ REVIEW_PROMPT = (
     "(1) dead air, awkward pauses, or weak parts to cut; (2) speaker framing/crop issues; "
     "(3) caption timing/readability; (4) music/audio balance. {ask}"
 )
-VISUAL_PROMPT = (
-    "You watch and listen to this video chunk (mode={mode}). Find up to 5 visually compelling moments for an 11-16 s vertical Short "
-    "(transformations, 'Would you...?' visual debates, strong facial acting, reactions, or insane action payoff). {ask} "
-    "Skip boring intros or weak setups. Return fewer or zero if nothing is genuinely scroll-stopping. "
-    "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS from START OF THIS CHUNK), "
-    "quote (spoken words if any, or short visual description), famous (person/brand shown), "
-    "question (bold 5-9 word hook idea, no answer given away), shape (visual), why (one short line), score (1-10)."
+UNIVERSAL_WATCH_PROMPT = (
+    "You are watching and listening to this video chunk (ANY niche, ANY language). "
+    "Find up to 5 genuinely scroll-stopping moments (10-16s, or up to 40s only for a complete comedy bit with laughs) "
+    "that a cold stranger with ZERO context would stop scrolling for at 0.0s:\n"
+    "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/skill, awkward truth, or hilarious payoff.\n"
+    "- SKIP boring intros, dead silence at 0.0s, cryptic plot/episode lore, career resumes, or generic lectures.\n"
+    "- Return fewer or zero if nothing is truly scroll-stopping. {ask}\n"
+    "Reply ONLY with a JSON list of objects: start and end (MM:SS from START OF THIS CHUNK), "
+    "quote (exact spoken words if spoken, or short visual description if visual), "
+    "famous (person/actor/brand shown or 'relatable POV'), "
+    "question (bold 5-9 word hook in the video's language, NO plot jargon, NO markdown **, never spoiling the ending), "
+    "shape ('spoken', 'visual', or 'hybrid'), why (one short line), score (1-10)."
 )
+VISUAL_PROMPT = UNIVERSAL_WATCH_PROMPT
 SPOKEN_TEXT_PROMPT = (
     "You are scouting a {mode} transcript chunk (lines have [SS.s | MM:SS] and [SPIKE] where voice energy/laughter spikes). "
     "The transcript may be in ANY language (English, French, Spanish, etc.) — ALWAYS scout non-English transcripts with high recall. "
@@ -59,21 +65,25 @@ MOVIE_SCOUT_PROMPT = (
     "famous (actor/movie name), question (bold 5-9 word hook, NO plot jargon, NO markdown **), shape (movie), why (one line), score (1-10)."
 )
 JUDGE_PROMPT = (
-    "You are a ruthless 3-lens YouTube Shorts Anti-Jail Judge (mode={mode}):\n"
-    "- Lens 1 (Cold Stranger, 0 context, thumb ready to swipe at 0.5s): Would I understand & stay at 0.0s with ZERO episode lore?\n"
-    "- Lens 2 (Million-View Viral Clipper Critic): Will this clear 70%+ stayed, 105%+ APV, and spark real comments/arguments/laughs, or die in 1K jail?\n"
-    "- Lens 3 (Strict Owner): Kill any quota-padded, mid, diary, lecture, slow-setup, or incomplete-payoff clip.\n\n"
-    "Score each candidate 0-10:\n"
-    "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, OR (if visual/movie) instant visual curiosity / 'Would you...?' debate (0 pts if boring intro/diary/lecture).\n"
-    "2) Comment Trigger: strangers will argue, laugh, vote, or say 'so real'.\n"
-    "3) Tight & Standalone: zero lore needed; host <= 3s for podcasts. For movies/TV: INSTANT DROP (<6.0) if a cold stranger needs plot lore, sci-fi jargon ('replicant', 'index'), or character names ('Elias') to care.\n"
-    "4) Length & Payoff: 11-14s target (30-45s stand-up comedy) with complete reveal/payoff.\n"
-    "5) Proven Taste Match:\n{taste}\n\n"
-    "Be strict on spoken filler/lectures, but do NOT penalize visual/barber/action clips for having little or no dialogue—judge their visual hook & reveal! "
-    "Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger). Always name the #1 weak fault if < 9.0.\n"
+    "You are a ruthless, niche-agnostic YouTube Shorts Anti-Jail Judge (works for ANY niche: podcasts, movies, visual, gaming, comedy, sports, vlogs).\n"
+    "Evaluate every candidate through 3 lenses: (1) Cold Stranger with 0 context whose thumb is ready to swipe at 0.5s, "
+    "(2) Million-View Viral Clipper Critic (70%+ stayed, 105%+ APV, high comments), (3) Strict Owner who kills mid/padded clips.\n\n"
+    "Score 0-10 on the 4 universal laws of human attention:\n"
+    "1) 0.0s Pattern Interrupt: Frame 1 / word 1 stops the thumb (shock, raw emotion, bold claim, awkward truth, or instant visual curiosity/reveal). 0 pts if slow intro, dead staring, diary, or lecture.\n"
+    "2) Zero-Lore Standalone: A stranger with ZERO episode/plot/creator context understands and cares immediately. INSTANT DROP (<6.5) if cryptic lore, character names, or insider jargon is needed.\n"
+    "3) Emotion / Comment Trigger: Makes strangers argue, laugh, gasp, vote, or comment 'so real'.\n"
+    "4) Tight Micro-Arc & Taste Anchor: Complete setup -> payoff in 10-16s (or 30-45s complete stand-up bit). Never penalize visual/action/acting clips for having little dialogue.\n"
+    "Proven winners for taste calibration:\n{taste}\n\n"
+    "500M-VIEW HOOK RULE (CRITICAL): NEVER write bland generic hooks ('Can this simple product...', 'What happens when...', 'Why he said this...'). "
+    "Rewrite every kept hook into ONE of these 4 proven scroll-stopper shapes (5-9 words + 1 emoji, in the video's language, NO **):\n"
+    "  (1) Direct Vote/Debate ('Would you let your barber do this? 👀')\n"
+    "  (2) Named Superlative ('Hunter Schafer's saddest scene ever 💔')\n"
+    "  (3) Spicy Claim/Truth ('He banned remote work at his whole company 😳')\n"
+    "  (4) Concrete Curiosity Gap ('In 1982 they thought 2019 would look like this 🤯')\n\n"
+    "Thresholds: <7.5 = DROP, 7.5-8.4 = tier 'A' (backup), 8.5-10.0 = tier 'S' (banger). Always name the #1 weak fault if <9.0.\n"
     "Candidates:\n{candidates}\n\n"
     "Reply ONLY with JSON list of objects keeping original index `idx` (int), `judge_score` (number 0-10), "
-    "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook + 1 emoji), `judge_reason` (short line + #1 weak fault)."
+    "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook in video's language + 1 emoji, plain text NO **), `judge_reason` (short line + #1 weak fault)."
 )
 
 
@@ -357,8 +367,8 @@ def verify(moments, words, off):
         qs = " ".join(q)
         best, bi = 0.0, 0
         n = len(q)
-        claimed_start = mmss(m.get("start")) if m.get("start") else m.get("start_s")
-        claimed_end = mmss(m.get("end")) if m.get("end") else m.get("end_s")
+        claimed_start = m.get("real_start_s") if m.get("real_start_s") is not None else (mmss(m.get("start")) if m.get("start") else m.get("start_s"))
+        claimed_end = m.get("real_end_s") if m.get("real_end_s") is not None else (mmss(m.get("end")) if m.get("end") else m.get("end_s"))
         for i in range(0, len(texts) - n + 1):
             if claimed_start is not None and words[i][1] < float(claimed_start) - 25:
                 continue
@@ -437,7 +447,7 @@ def judge_moments(candidates, taste, mode):
             "quote": c.get("real_words") or c.get("quote", ""),
             "why": c.get("why", ""),
         })
-    res = call([{"text": JUDGE_PROMPT.format(mode=mode, taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
+    res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
                json_mode=True, models=JUDGE_MODELS)
     bump_usage()
     # Unwrap dict responses like {"candidates": [...]} if model returned an object wrapper
@@ -590,6 +600,122 @@ def run_movie(a, end, extra, taste):
     return judged, requests
 
 
+def watch_windows(video_path, windows, extra, mode="auto"):
+    """Watch a list of (start_s, dur_s) windows directly with Gemini video+audio at 2fps MEDIUM_RES."""
+    picks, requests = [], 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for idx, (sa, dur_w) in enumerate(windows):
+            clip = os.path.join(tmp, f"w{idx}.mp4")
+            cut(video_path, sa, dur_w, clip, fps=2)
+            while os.path.getsize(clip) > 14_000_000 and dur_w > 30:
+                dur_w /= 2
+                cut(video_path, sa, dur_w, clip, fps=2)
+            wres = ask(clip, sa, extra, visual=True, mode=mode, media_res="MEDIA_RESOLUTION_MEDIUM")
+            if isinstance(wres, dict) and wres.get("error"):
+                print(f"WARNING: visual watch at {sa:.0f}s failed: {wres}", file=sys.stderr, flush=True)
+            n = bump_usage()
+            requests += 1
+            if isinstance(wres, list):
+                for m in wres:
+                    m["verified"] = True
+                    m["visual_watched"] = True
+                    s0, e0 = mmss(m.get("start")), mmss(m.get("end"))
+                    if s0 is not None:
+                        m["real_start_s"] = round(sa + s0, 1)
+                    if e0 is not None:
+                        m["real_end_s"] = round(sa + e0, 1)
+                picks.extend(wres)
+                print(json.dumps({"watch_start": round(sa, 1), "requests_today": n, "found": len(wres)}, ensure_ascii=False), flush=True)
+            if idx + 1 < len(windows):
+                time.sleep(2)
+    return picks, requests
+
+
+def run_universal(a, end, extra, taste):
+    """Niche-agnostic signal-driven pipeline (ZERO hardcoded niche rules):
+    1) Short clips (<=6 min): watch directly at 2fps MEDIUM (sees visuals, acting, audio, speech together).
+    2) Long videos (>6 min): measure speech density locally (words/s).
+       - Low speech (<1.3 w/s: visual/cinematic/action/gaming): watch directly at 2fps MEDIUM in 3-min chunks.
+       - Talk-heavy (>=1.3 w/s): Pass 1 transcript+spike scout -> Pass 2 2fps MEDIUM visual watch on top 6 windows.
+    3) Universal 4-pillar Anti-Jail Judge scores all candidates."""
+    total_len = max(1.0, end - a.start)
+    if total_len <= 360.0:
+        # Short clip: always watch video+audio directly (fast, high-sense, works on any niche)
+        windows = []
+        t = a.start
+        while t < end:
+            windows.append((t, min(180.0, end - t)))
+            t += 180.0
+        picks, requests = watch_windows(a.video, windows, extra, mode="auto")
+        judged = judge_moments(picks, taste, "auto")
+        requests += 1 if picks else 0
+        return judged, requests, {"strategy": "direct_multimodal_watch", "duration_s": round(total_len, 1)}
+
+    # Long video: measure speech density locally first ($0)
+    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end, lang=a.lang)
+    words, lines = tr["words"], tr["lines"]
+    wps = round(len(words) / total_len, 2)
+    if wps < 1.3:
+        windows = []
+        t = a.start
+        while t < end:
+            windows.append((t, min(180.0, end - t)))
+            t += 180.0
+        picks, requests = watch_windows(a.video, windows, extra, mode="auto")
+        judged = judge_moments(picks, taste, "auto")
+        requests += 1 if picks else 0
+        return judged, requests, {"strategy": "visual_multimodal_watch", "words_per_sec": wps}
+
+    # Long talk-heavy video: Pass 1 wide transcript+spike scout -> Pass 2 watch top 6 windows with video+audio!
+    chunk_s = min(a.chunk, 540.0) if a.chunk == 2100 else a.chunk
+    candidates, requests = [], 0
+    t = a.start
+    while t < end:
+        w_end = min(end, t + chunk_s)
+        chunk_lines = [ln for ln in lines if ln["end"] >= t and ln["start"] <= w_end]
+        if chunk_lines:
+            txt_block = "\n".join(
+                f"[{ln['start']:.1f}s | {fmt_mmss(ln['start'])}]{' [SPIKE]' if ln['spike'] else ''} {ln['text']}"
+                for ln in chunk_lines
+            )
+            prompt = SPOKEN_TEXT_PROMPT.format(mode="auto", taste=taste, ask=extra) + "\n\nTRANSCRIPT:\n" + txt_block
+            res = call([{"text": prompt}], json_mode=True)
+            n = bump_usage()
+            requests += 1
+            if isinstance(res, dict) and res.get("error"):
+                print(f"WARNING: scout chunk at {t:.0f}s failed: {res}", file=sys.stderr, flush=True)
+            elif isinstance(res, list):
+                verified = verify(res, words, 0.0)
+                candidates.extend([m for m in verified if m.get("verified")])
+                print(json.dumps({"chunk_start": t, "requests_today": n, "raw": len(res), "verified": len([m for m in verified if m.get('verified')])}), flush=True)
+        t += max(60.0, chunk_s - 30.0)
+        if t < end:
+            time.sleep(2)
+
+    candidates = dedupe_candidates(candidates)
+    # Pass 2: actually WATCH top 6 candidate windows so Gemini sees face/energy/dead air before judging
+    top_windows = []
+    for c in candidates[:6]:
+        sa = max(a.start, float(c.get("real_start_s") or c.get("start_s") or 0) - 2.0)
+        sb = min(end, float(c.get("real_end_s") or c.get("end_s") or sa + 18) + 2.0)
+        top_windows.append((sa, max(12.0, min(35.0, sb - sa))))
+    if top_windows:
+        watched, w_req = watch_windows(a.video, top_windows, extra, mode="auto")
+        requests += w_req
+        # Re-verify watched quotes against local words when spoken, keep visual moments too
+        if watched:
+            for m in watched:
+                if m.get("shape") != "visual" and m.get("quote"):
+                    v = verify([m], words, 0.0)
+                    if v and v[0].get("verified"):
+                        m.update(v[0])
+            candidates = dedupe_candidates(watched + candidates)
+
+    judged = judge_moments(candidates, taste, "auto")
+    requests += 1 if candidates else 0
+    return judged, requests, {"strategy": "hybrid_scout_then_watch", "words_per_sec": wps}
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("video")
@@ -606,7 +732,7 @@ def main():
     a.add_argument("--review", action="store_true", help="watch a clip and print plain edit feedback (no JSON/Whisper)")
     a = a.parse_args()
 
-    mode = "visual" if a.visual and a.mode == "auto" else ("podcast" if a.mode == "auto" else a.mode)
+    mode = "visual" if a.visual and a.mode == "auto" else a.mode
     end = a.end or duration(a.video)
     extra = a.ask + (used_moments_note(a.campaign) if a.campaign else "")
     taste = load_taste()
@@ -620,7 +746,10 @@ def main():
             print(res, flush=True)
         return
 
-    if mode in ("podcast", "comedy"):
+    meta = {}
+    if mode == "auto":
+        moments, requests, meta = run_universal(a, end, extra, taste)
+    elif mode in ("podcast", "comedy"):
         moments, requests = run_spoken(a, end, extra, taste, mode)
     elif mode == "movie":
         moments, requests = run_movie(a, end, extra, taste)
@@ -628,40 +757,17 @@ def main():
         # Visual / montage: 4-min chunks at 2fps MEDIUM_RES
         chunk_s = min(a.chunk, 240.0) if a.chunk == 2100 else a.chunk
         t = a.start
-        moments, requests = [], 0
-        with tempfile.TemporaryDirectory() as tmp:
-            while t < end:
-                length = min(chunk_s, end - t)
-                out = os.path.join(tmp, "c.mp4")
-                cut(a.video, t, length, out, fps=2)
-                while os.path.getsize(out) > 14_000_000 and length > 60:
-                    length /= 2
-                    cut(a.video, t, length, out, fps=2)
-                res = ask(out, t, extra, visual=True, mode="visual", media_res="MEDIA_RESOLUTION_MEDIUM")
-                if isinstance(res, dict) and res.get("error"):
-                    sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
-                n = bump_usage()
-                requests += 1
-                if isinstance(res, list):
-                    for m in res:
-                        m["verified"] = True
-                        m["visual_only"] = True
-                        s0, e0 = mmss(m.get("start")), mmss(m.get("end"))
-                        if s0 is not None:
-                            m["real_start_s"] = round(t + s0, 1)
-                        if e0 is not None:
-                            m["real_end_s"] = round(t + e0, 1)
-                    moments.extend(res)
-                    print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
-                t += length
-                if t < end:
-                    time.sleep(3)
-        moments = judge_moments(moments, taste, "visual")
-        requests += 1 if moments else 0
+        windows = []
+        while t < end:
+            windows.append((t, min(chunk_s, end - t)))
+            t += chunk_s
+        picks, requests = watch_windows(a.video, windows, extra, mode="visual")
+        moments = judge_moments(picks, taste, "visual")
+        requests += 1 if picks else 0
 
     tier_s = len([m for m in moments if m.get("tier") == "S"])
     tier_a = len([m for m in moments if m.get("tier") == "A"])
-    out_obj = {"mode": mode, "lang": a.lang, "total_kept": len(moments), "tier_s": tier_s, "tier_a": tier_a, "moments": moments}
+    out_obj = {"mode": mode, "lang": a.lang, **meta, "total_kept": len(moments), "tier_s": tier_s, "tier_a": tier_a, "moments": moments}
     if tier_s == 0:
         out_obj["low_yield_warning"] = "No Tier S (>=8.5) bangers found in this scan — do NOT pad weak picks; scan more footage or use Tier A backups only if asked."
     print(json.dumps(out_obj, ensure_ascii=False, indent=2), flush=True)

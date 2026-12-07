@@ -291,7 +291,11 @@ def texts_for(card, hook, script, title_override, source_title):
                     trimmed.append(w)
                 else:
                     break
-            title = (" ".join(trimmed) + " " + suffix).strip() if trimmed else suffix[:100]
+            # Avoid awkward 1-word chopped titles like "Hunter Blade Runner..."
+            if len(trimmed) >= 2:
+                title = (" ".join(trimmed) + " " + suffix).strip()
+            else:
+                title = suffix[:100]
         else:
             title = " ".join([hook] + must_t).strip()
     rules = card.get("extra_rules", [])
@@ -320,6 +324,20 @@ def card_preset(card):
         "no_music": bool(ep.get("no_music", (card or {}).get("no_music", False))),
         "movie_mode": bool(ep.get("movie_mode", (card or {}).get("movie_mode", False))),
     }
+
+
+def clip_pacing(words, dur):
+    """Measure clip speech density (words/sec) so the editor adapts to ANY niche with zero hardcoded genre rules.
+    - < 0.6 w/s : 'visual'    (barber, gaming, montage, silent action -> hook only, no stray captions/zooms)
+    - < 1.8 w/s : 'cinematic' (movies, dramatic acting, slow emotional -> 3-word captions below chin, 1.8s pause cap, no podcast zooms/SFX)
+    - >= 1.8 w/s: 'fast_talk' (podcasts, interviews, rants, comedy -> 1-word synced captions, tight pauses, subtle zooms + SFX)
+    """
+    wps = round(len(words or []) / max(1.0, float(dur or 1.0)), 2)
+    if wps < 0.6:
+        return "visual", wps
+    if wps < 1.8:
+        return "cinematic", wps
+    return "fast_talk", wps
 
 
 def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override, source_title):
@@ -406,17 +424,27 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                 picks.append(w)
         picks.sort(key=lambda x: x["s"])
     end_clause = next((w for w in words if edit_t(w["s"]) is not None and abs(edit_t(w["s"]) - last_clause) < 0.02), None)
-    if preset["movie_mode"]:
-        # Movie/TV mode: no podcast zoom punches or podcast SFX; keep natural acting beats (<=1.2s) while trimming 3s dead staring
+    pacing, wps = ("cinematic", round(len(words) / max(1.0, float(c.get("dur") or 1.0)), 2)) if preset["movie_mode"] else clip_pacing(words, c.get("dur"))
+    # Universal 0.0s hook: auto-trim leading dead silence on ANY spoken clip (> 0.6s before first word)
+    if words and words[0]["s"] > 0.6 and float(plan.get("trim_start") or 0.0) == 0.0:
+        plan["trim_start"] = round(max(0.0, words[0]["s"] - 0.20), 2)
+        notes.append(f"0.0s hook auto-trim: skipped {plan['trim_start']}s of leading dead silence")
+
+    if pacing == "visual":
+        # Pure visual / low-speech clip (barber, gaming, action): clean hook, no stray captions or podcast zooms
+        plan["movie_mode"] = True
+        plan["captions_off"] = True
+        plan["events"], plan["sfx"] = [], []
+        plan["no_auto_zoom"] = True
+        notes.append(f"adaptive pacing=visual ({wps} w/s): hook-only, no podcast zooms/SFX")
+    elif pacing == "cinematic":
+        # Slow emotional / cinematic pacing (movies, dramatic scenes): keep acting beats (<=1.8s), 3-word captions below chin, no podcast zooms/SFX
         plan["movie_mode"] = True
         plan["events"], plan["sfx"] = [], []
         plan["no_auto_zoom"] = True
-        plan["cut_pauses_over_s"] = 1.8
-        plan["caption_y"] = 0.14  # below chin on cinema close-ups so actor's mouth/eyes stay unobstructed
-        if words and words[0]["s"] > 0.6 and float(plan.get("trim_start") or 0.0) == 0.0:
-            plan["trim_start"] = round(max(0.0, words[0]["s"] - 0.20), 2)
-            notes.append(f"movie_mode: auto-trimmed {plan['trim_start']}s of dead silence at 0.0s")
-        notes.append("movie_mode: podcast zooms/SFX off; cut_pauses_over_s=1.8; caption_y=0.14; 3-word cinematic captions")
+        plan["cut_pauses_over_s"] = 2.0
+        plan["caption_y"] = 0.14
+        notes.append(f"adaptive pacing=cinematic ({wps} w/s): 3-word captions below chin, 2.0s pause cap, no podcast zooms/SFX")
     else:
         for w in picks + ([end_clause] if end_clause else []):  # 1 punch on a key word, 1 on the last clause (to the end)
             nxt = [x for x, _ in cuts if x > w["s"]]
@@ -436,6 +464,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         plan["events"], plan["sfx"] = events, sfx
         if not plan["broll_optional"]:
             tune_density(plan, c, keys, notes)
+        notes.append(f"adaptive pacing=fast_talk ({wps} w/s): 1-word synced captions, subtle zooms + SFX")
     logo = campaign / "resource-materials" / "brand-assets" / "logo.png"
     if any("logo" in x.lower() for x in card.get("on_screen_must_have", [])):
         if logo.is_file():
@@ -464,7 +493,7 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
     if plan.get("preview_song"):
         plan["preview_song"].pop("hush", None)  # owner 11-30: the music never dips
-    if preset["movie_mode"]:
+    if pacing in ("cinematic", "visual"):
         plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=False, words_per_caption=3)
     else:
         plan.update(denoise=False, vivid_colour=0, sharpen=1.0, caption_on_word=True, words_per_caption=1)  # clean look + 1-word synced captions
@@ -917,9 +946,7 @@ def build_clip():
     preset = card_preset(card)
     if preset["no_broll"] and preset["require_broll"]:
         fm.fail("STOP: the approved campaign card both requires and prohibits B-roll. Check the rule.")
-    is_movie = a.movie or preset["movie_mode"] or any(
-        k in card_blob for k in ("prime video", "primevideopartner", "blade runner", "bladerunner", "tubi", "netflix", "movie", "film")
-    )
+    is_movie = a.movie or preset["movie_mode"]
     wants_broll = not preset["no_broll"] and not is_movie and (a.broll or preset["require_broll"])
     ep_override = {**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
                    "no_photo_card": preset["no_photo_card"] or not wants_broll,

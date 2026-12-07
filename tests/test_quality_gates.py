@@ -94,62 +94,77 @@ def main():
         check(c["sharpen"] == 1.0 and c["vivid_colour"] == 0 and c["denoise"] is False, "--clean-look enforces HD natural look")
         check(len(ps.validate(patched)) == 0, "patched plan passes plan_schema.validate()")
 
-    # 4. make_clip: B-roll off by default, clean look, viral music preset wiring
+    # 4. make_clip: B-roll off by default, clean look, viral music preset wiring, universal adaptive pacing
+    check(mc.clip_pacing([], 12.0)[0] == "visual", "0 words / 12s -> adaptive visual pacing")
+    check(mc.clip_pacing([{"w": "hi"}] * 15, 14.0)[0] == "cinematic", "15 words / 14s (1.07 w/s) -> adaptive cinematic pacing")
+    check(mc.clip_pacing([{"w": "hi"}] * 36, 14.0)[0] == "fast_talk", "36 words / 14s (2.57 w/s) -> adaptive fast_talk pacing")
+
     card = {"campaign": "test", "on_screen_must_have": [], "title_must_have": ["#shorts"], "edit_preset": {"no_broll": True, "no_photo_card": True, "default_music": "runway"}}
     draft = copy.deepcopy(plan["clips"][0])
-    c_words = {
+    fast_words = {
         "path": ROOT / "templates" / "standard-plan-T15.json",
-        "dur": 13.0,
+        "dur": 2.5,
         "words": [
             {"w": "Never", "s": 0.1, "e": 0.4, "p": 0.99},
             {"w": "underestimate", "s": 0.5, "e": 1.1, "p": 0.99},
             {"w": "quiet", "s": 1.2, "e": 1.6, "p": 0.99},
-            {"w": "people.", "s": 1.7, "e": 2.2, "p": 0.99},
+            {"w": "people", "s": 1.7, "e": 2.0, "p": 0.99},
+            {"w": "ever.", "s": 2.1, "e": 2.4, "p": 0.99},
         ],
     }
     script = {"name": "test", "rank": 1, "hook": "Test hook", "lines": []}
-    cut = {"pieces": [(0.0, 13.0)]}
-    built_plan = mc.make_plan(ROOT, card, script, cut, {"events": [{"type": "cutaway_video", "file": "x.mp4", "sync_word": "quiet", "duration_s": 2.0}], "pieces": []}, draft, c_words, "Test hook 🔥", None, "Test")
+    cut = {"pieces": [(0.0, 2.5)]}
+    built_plan = mc.make_plan(ROOT, card, script, cut, {"events": [{"type": "cutaway_video", "file": "x.mp4", "sync_word": "quiet", "duration_s": 2.0}], "pieces": []}, draft, fast_words, "Test hook 🔥", None, "Test")
     check(not any(e.get("type") == "cutaway_video" for e in built_plan["events"]), "make_plan skips b-roll when no_broll=True")
     check(not any(e.get("type") == "photo_card" for e in built_plan["events"]), "make_plan skips photo_card when no_photo_card=True")
     check(built_plan["preview_song"]["start_s"] == 15.0, "make_plan resolves card default_music='runway' to 15.0s drop")
     check(built_plan["sharpen"] == 1.0 and built_plan["vivid_colour"] == 0 and built_plan["denoise"] is False, "make_plan enforces clean look")
-    check(built_plan["words_per_caption"] == 1 and built_plan["caption_on_word"] is True, "make_plan enforces 1-word synced captions")
+    check(built_plan["words_per_caption"] == 1 and built_plan["caption_on_word"] is True, "fast_talk pacing enforces 1-word synced captions")
     check(all(r.get("adjust") == {} and "sharpen" not in r for r in built_plan.get("reframe") or []), "make_plan clears reframe sharpen/adjust")
 
-    # 5. Movie mode: auto-trim 0.0s silence, no podcast zooms/SFX, 3-word captions below chin, title <= 100 chars, stuck-caption cap
+    # 5. Universal adaptive cinematic & visual pacing (ZERO --movie flag or genre keywords needed!)
     import edit_from_reference as ed
-    movie_card = {
-        "campaign": "bladerunner-2099-final",
+    generic_card = {
+        "campaign": "any-niche",
         "on_screen_must_have": [],
         "title_must_have": ["Blade Runner 2099 is now streaming on Prime Video #PrimeVideoPartner #BladeRunner2099"],
-        "edit_preset": {"no_broll": True, "no_photo_card": True, "movie_mode": True, "default_music": "memory-reboot"},
+        "edit_preset": {"no_broll": True, "no_photo_card": True, "default_music": "memory-reboot"},
     }
     slow_words = {
         "path": ROOT / "templates" / "standard-plan-T15.json",
-        "dur": 15.0,
+        "dur": 12.0,
         "words": [
             {"w": "Because", "s": 2.4, "e": 2.9, "p": 0.99},
             {"w": "you", "s": 3.0, "e": 3.2, "p": 0.99},
             {"w": "lost", "s": 3.3, "e": 3.7, "p": 0.99},
-            {"w": "everything.", "s": 3.8, "e": 4.4, "p": 0.99},
+            {"w": "your", "s": 3.8, "e": 4.0, "p": 0.99},
+            {"w": "family", "s": 4.1, "e": 4.6, "p": 0.99},
+            {"w": "your", "s": 5.5, "e": 5.8, "p": 0.99},
+            {"w": "home", "s": 5.9, "e": 6.4, "p": 0.99},
+            {"w": "and", "s": 7.5, "e": 7.8, "p": 0.99},
+            {"w": "everything.", "s": 7.9, "e": 8.6, "p": 0.99},
         ],
     }
-    movie_draft = copy.deepcopy(draft)
-    movie_draft["trim_start"] = 0.0
-    mplan = mc.make_plan(ROOT, movie_card, script, cut, None, movie_draft, slow_words, "Hunter Schafer's acting here is unreal 💔", None, "Ep8")
-    check(mplan["movie_mode"] is True and mplan["events"] == [] and mplan["sfx"] == [], "movie_mode disables podcast zooms & SFX")
-    check(mplan["trim_start"] == 2.2, "movie_mode auto-trims leading 2.4s dead silence to 2.2s")
-    check(mplan["words_per_caption"] == 3 and mplan["caption_y"] == 0.14 and mplan["cut_pauses_over_s"] == 1.8,
-          "movie_mode sets 3-word captions below chin and 1.8s pause cap")
-    check(len(mplan["title"]) <= 100 and "#BladeRunner2099" in mplan["title"], "texts_for auto-fits title <= 100 chars without cutting tags")
+    slow_draft = copy.deepcopy(draft)
+    slow_draft["trim_start"] = 0.0
+    mplan = mc.make_plan(ROOT, generic_card, script, cut, None, slow_draft, slow_words, "Hunter Schafer's acting here is unreal 💔", None, "Ep8")
+    check(mplan["movie_mode"] is True and mplan["events"] == [] and mplan["sfx"] == [], "slow pacing auto-disables podcast zooms & SFX with zero flags")
+    check(mplan["trim_start"] == 2.2, "universal 0.0s hook auto-trims leading 2.4s dead silence to 2.2s")
+    check(mplan["words_per_caption"] == 3 and mplan["caption_y"] == 0.14 and mplan["cut_pauses_over_s"] == 2.0,
+          "cinematic pacing auto-sets 3-word captions below chin and 2.0s pause cap")
+    check(len(mplan["title"]) <= 100 and "#BladeRunner2099" in mplan["title"] and not mplan["title"].startswith("Hunter "),
+          "texts_for auto-fits title <= 100 chars without 1-word chop or cutting tags")
     check("here" not in mplan["hook_highlight_words"], "hook_colours skips filler word 'here'")
+
+    silent_words = {"path": ROOT / "templates" / "standard-plan-T15.json", "dur": 14.0, "words": []}
+    vplan = mc.make_plan(ROOT, generic_card, script, cut, None, copy.deepcopy(slow_draft), silent_words, "Would you get this cut? 👀", None, "Barber")
+    check(vplan.get("captions_off") is True and vplan["events"] == [], "visual pacing (<0.6 w/s) sets captions_off=True and no podcast zooms")
 
     glitched = [{"w": "I'll", "s": 1.0, "e": 5.0, "t0": 1.0, "t1": 5.0, "piece": 0}]
     clines = ed.caption_lines(glitched, [(0.0, 10.0)], 1, 10.0, exact=True)
     check(len(clines) == 1 and (clines[0]["end"] - clines[0]["start"]) <= 1.25, "caption_lines caps glitched single-word hold <= 1.2s")
 
-    print("\nPASS: all quality gates verified (music presets, multilingual watch, strict judge, plan_edit, make_clip, movie_mode)")
+    print("\nPASS: all quality gates verified (universal signal routing, music presets, multilingual watch, strict judge, plan_edit, make_clip)")
 
 
 if __name__ == "__main__":
