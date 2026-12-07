@@ -5,6 +5,7 @@ Authorized Chrome profiles: `jeromeclipping01`, `jeromeclipping02`, `jeromeclipp
 
 ## 4-Step Flow (Quality Over Quantity)
 
+0. **LIVE Campaign Rules First (HARD):** Always check the **live** Content Rewards campaign rules (active status, budget, allowed platforms/footage, `@tags`, hashtags, logo/CTA, length, banned items) **before** editing or uploading—no point making a clip if it gets rejected.
 1. **Find Killer Moments (`my-taste.md`):** Scan all approved footage wide with `gemini_watch.py --mode podcast|movie|comedy|visual` (uses local `small.en` + `librosa` spikes + `PySceneDetect` + Anti-Jail Judge) and `topic_scan.py` for spoken picks. Skip used moments, kill weak/quota-padded picks (<8.5/10 go to Tier A backups), and show **Tier S** bangers **1 by 1** (hook + exact dialogue + payoff).
 2. **Bulk Edit (`make_clip.py` + `plan_edit.py`):** Spawn 1 background subagent per approved pick. Always build via **`make_clip.py`** (never hand-edit raw JSON with cheap models; use `plan_edit.py` for tweaks).
    - **Target:** **11–14s** default (30–45s only for stand-up comedy), **0.0s start**, host <=3s, natural HD look (`sharpen: 1.0`, `vivid_colour: 0`, `denoise: false`, no `reframe[].adjust`), trending music + intentional SFX, **B-roll OFF by default** (only iconic literal proof, never generic stock), and strict 100% A/V sync (no frozen frames or silent-listener splices).
