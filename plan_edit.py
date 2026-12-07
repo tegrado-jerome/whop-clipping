@@ -25,6 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import music_presets
 import plan_schema
 
 ROOT = Path(__file__).resolve().parent
@@ -36,6 +37,41 @@ RHYTHM_SFX = [
     "sfx/videoeditingsfx/impacts/deep_hit_3.mp3",
     "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_2.mp3",
 ]
+
+
+def _clean_text(text):
+    """Strip literal escape sequences (\\n, \\r, \\t) so raw code tokens never leak into titles/hooks/captions."""
+    s = str(text or "")
+    s = s.replace("\\r\\n", " ").replace("\\n", " ").replace("\\r", " ").replace("\\t", " ")
+    return " ".join(s.split()).strip()
+
+
+def _parse_reframe_set(spec):
+    """Parse semicolon-separated reframes: '0-3.36:0.62:1.0;3.36-8.0:0.34:1.18[:offset_y]'."""
+    segs = []
+    for raw in str(spec or "").split(";"):
+        part = raw.strip()
+        if not part:
+            continue
+        pieces = [p.strip() for p in part.split(":")]
+        if len(pieces) < 2 or "-" not in pieces[0]:
+            raise ValueError(f"bad --reframe-set item {part!r} (expected START-END:SUBJECT_X[:SCALE[:OFFSET_Y]])")
+        a_s, b_s = [float(x.strip()) for x in pieces[0].split("-", 1)]
+        if b_s <= a_s:
+            raise ValueError(f"reframe end must be > start: {part!r}")
+        seg = {
+            "start": round(a_s, 3),
+            "end": round(b_s, 3),
+            "subject_x": round(float(pieces[1]), 3),
+            "scale": round(float(pieces[2]), 3) if len(pieces) >= 3 and pieces[2] else 1.0,
+            "adjust": {},
+        }
+        if len(pieces) >= 4 and pieces[3]:
+            seg["offset_y"] = round(float(pieces[3]), 4)
+        segs.append(seg)
+    if not segs:
+        raise ValueError("empty --reframe-set")
+    return segs
 
 
 def _split_hook(hook):
@@ -306,7 +342,8 @@ def patch_plan(plan, a):
     changes = []
 
     if a.hook is not None:
-        fixed_hook, emoji_note = _fix_emoji(a.hook.strip())
+        clean_hook = _clean_text(a.hook)
+        fixed_hook, emoji_note = _fix_emoji(clean_hook)
         old_hook_flat = c.get("hook_text", "").replace(" / ", " ").strip()
         c["hook_text"] = _split_hook(fixed_hook)
         changes.append(f"hook_text -> {c['hook_text']!r}" + (f" ({emoji_note})" if emoji_note else ""))
@@ -316,9 +353,34 @@ def patch_plan(plan, a):
             changes.append(f"title synced -> {c['title']!r} ({len(c['title'])} chars)")
 
     if a.title is not None:
-        c["title"] = a.title.strip()
+        c["title"] = _clean_text(a.title)
         warn = " [WARNING: >100 chars!]" if len(c["title"]) > 100 else ""
         changes.append(f"title -> {c['title']!r} ({len(c['title'])} chars){warn}")
+
+    if a.caption is not None:
+        c["caption"] = _clean_text(a.caption)
+        changes.append("caption updated")
+
+    if a.l3vel3_labels:
+        start = a.trim_start if a.trim_start is not None else float(c["trim_start"])
+        end = a.trim_end if a.trim_end is not None else float(c["trim_end"])
+        duration = end - start
+        cta_y = a.l3vel3_cta_y if a.l3vel3_cta_y is not None else (0.15 if a.caption_y is not None else 0.205)
+        layout = (
+            ("Shop LV3.com", "pole", 48, 0.0, cta_y),
+            ("Ad", "chip", 42, -0.419, -0.297),
+        )
+        texts = {label[0] for label in layout}
+        events = [event for event in c.get("events", [])
+                  if event.get("type") != "label" or event.get("content") not in texts]
+        for content, box, size, x, y in layout:
+            events.append({
+                "type": "label", "time": start, "duration_s": duration, "max_s": duration,
+                "content": content, "position": "on", "screen_x": x, "screen_y": y,
+                "label_look": {"box": box, "line_px": [size]}, "pop": False, "visual": True,
+            })
+        c["events"] = events
+        changes.append("added separate Shop LV3.com and Ad labels")
 
     for spec in a.word_fix:
         wf = _parse_word_fix(spec)
@@ -373,28 +435,34 @@ def patch_plan(plan, a):
         c["music_file"] = None
         changes.append("music removed (no_music=true)")
     elif a.music is not None:
-        song_path = Path(a.music).as_posix()
+        resolved = music_presets.resolve_music(a.music, start_s=a.music_start, vs_voice_db=a.music_vs_original)
+        song_path = resolved["file"]
+        start_s = resolved["start_s"]
         if a.baked_music:
             c["no_music"] = False
             c["music_file"] = song_path
-            if a.music_start is not None:
-                c["music_start_s"] = a.music_start
-            changes.append(f"music_file -> {song_path}")
+            c["music_start_s"] = start_s
+            changes.append(f"music_file -> {song_path} (start={start_s}s)")
         else:
             ps = c.setdefault("preview_song", {})
             ps["file"] = song_path
-            ps["start_s"] = a.music_start if a.music_start is not None else float(ps.get("start_s", 0.0))
-            ps.setdefault("vs_voice_db", -10.0)
+            ps["start_s"] = start_s
+            ps["vs_voice_db"] = resolved["vs_voice_db"]
+            if a.music_vs_original is not None:
+                ps["vs_voice_lufs"] = a.music_vs_original
             ps["loop"] = True
             ps["duck"] = False
             ps.pop("hush", None)
-            c["in_app_song"] = Path(song_path).stem
-            changes.append(f"preview_song -> {song_path} (start={ps['start_s']}s)")
+            c["in_app_song"] = resolved["in_app_song"]
+            tag = f" [preset:{resolved['preset']}]" if resolved.get("preset") else ""
+            changes.append(f"preview_song -> {song_path} (start={ps['start_s']}s){tag}")
 
     for flag, key in [
         (a.hook_y, "hook_y"), (a.caption_y, "caption_y"),
         (a.hook_size, "hook_size"), (a.caption_size, "caption_size"),
         (a.trim_start, "trim_start"), (a.trim_end, "trim_end"),
+        (a.band_bottom, "band_bottom"),
+        (a.band_top, "band_top"),
     ]:
         if flag is not None:
             c[key] = flag
@@ -409,6 +477,10 @@ def patch_plan(plan, a):
         s, e, why = _parse_range(spec)
         c.setdefault("cut_out", []).append({"start": s, "end": e, "why": why or "owner tweak (plan_edit)"})
         changes.append(f"cut_out += {s}-{e}s")
+
+    if a.reframe_set is not None:
+        c["reframe"] = _parse_reframe_set(a.reframe_set)
+        changes.append(f"reframe replaced with {len(c['reframe'])} shot segment(s)")
 
     for spec in a.reframe:
         idx, updates = _parse_reframe(spec)
@@ -461,6 +533,11 @@ def build_parser():
     ap.add_argument("--show", action="store_true", help="Print a concise summary of the plan")
     ap.add_argument("--hook", help="Set hook_text (auto-splits lines & checks emoji)")
     ap.add_argument("--title", help="Set YouTube title")
+    ap.add_argument("--caption", help="Set platform description")
+    ap.add_argument("--l3vel3-labels", action="store_true", help="Add the campaign's pole CTA and Ad chip")
+    ap.add_argument("--l3vel3-cta-y", type=float, help="Set the pole CTA's vertical center relative to the frame center")
+    ap.add_argument("--band-bottom", type=float, help="Set the picture's lower edge as a fraction of frame height")
+    ap.add_argument("--band-top", type=float, help="Set the picture's upper edge as a fraction of frame height")
     ap.add_argument("--word-fix", action="append", default=[], help="START:heard=said (repeatable)")
     ap.add_argument("--drop-broll", action="append", default=[], help="1-based b-roll index or word/filename substring (repeatable)")
     ap.add_argument("--no-broll", action="store_true", help="Remove all cutaway_video, add zoom punches + rhythm SFX")
@@ -469,6 +546,7 @@ def build_parser():
     ap.add_argument("--card-size", type=float, help="Set photo_card size")
     ap.add_argument("--music", help="Set preview_song audio file path (or music_file with --baked-music)")
     ap.add_argument("--music-start", type=float, help="Music start_s in seconds")
+    ap.add_argument("--music-vs-original", type=float, help="Preview music level in dB relative to the original edit audio")
     ap.add_argument("--baked-music", action="store_true", help="Write --music to music_file instead of preview_song")
     ap.add_argument("--no-music", action="store_true", help="Disable music completely")
     ap.add_argument("--hook-y", type=float, help="Set hook_y")
@@ -480,7 +558,9 @@ def build_parser():
     ap.add_argument("--keep-pause", action="append", default=[], help="Protect pause/word tail: START-END (repeatable)")
     ap.add_argument("--cut-out", action="append", default=[], help="Cut range: START-END[:why] (repeatable)")
     ap.add_argument("--reframe", action="append", default=[], help="IDX:key=val,key=val (1-based segment, repeatable)")
-    ap.add_argument("--highlight", action="append", default=[], help="Caption red highlight word(s), comma-separated or repeatable")
+    ap.add_argument("--reframe-set", help="Replace all reframe segments: '0-3.36:0.62:1.0;3.36-8.0:0.34:1.18'")
+    ap.add_argument("--highlight", "--highlight-words", dest="highlight", action="append", default=[],
+                    help="Caption red highlight word(s), comma-separated or repeatable")
     ap.add_argument("--hook-highlight", action="append", default=[], help="Primary colored hook word(s), comma-separated or repeatable")
     ap.add_argument("--hook-highlight2", action="append", default=[], help="Secondary colored hook word(s), comma-separated or repeatable")
     ap.add_argument("--zoom-punch", action="append", default=[], help="Add zoom_punch: TIME[:WORD[:DUR[:SCALE]]] (repeatable)")

@@ -279,11 +279,15 @@ def transcribe_audio(audio, hints=(), align=True):
 
 def _transcribe_audio(audio, hints, align, model):
     from faster_whisper import WhisperModel
-    global _whisper
-    if "_whisper" not in globals():
-        _whisper = WhisperModel(model, device="cpu", compute_type="int8")
-    segments, _ = _whisper.transcribe(audio, word_timestamps=True, vad_filter=True,
-                                      hotwords=" ".join(hints) if hints else None)
+    global _whisper, _whisper_models
+    if "_whisper_models" not in globals():
+        _whisper_models = {}
+    if model not in _whisper_models:
+        _whisper_models[model] = WhisperModel(model, device="cpu", compute_type="int8")
+    _whisper = _whisper_models[model]
+    segments, info = _whisper.transcribe(audio, word_timestamps=True, vad_filter=True,
+                                         hotwords=" ".join(hints) if hints else None)
+    detected_lang = getattr(info, "language", "en") or "en"
     words = []
     for w in (w for seg in segments for w in seg.words):
         text = w.word.strip()
@@ -296,12 +300,19 @@ def _transcribe_audio(audio, hints, align, model):
         if words and re.match(r"^-\w", text):  # "two" "-time" -> "two-time"
             words[-1].update(w=words[-1]["w"] + text, e=round(w.end, 2))
             continue
+        if words and re.match(r"^['’]\w", text):  # "l" "'évolution" -> "l'évolution", "we" "'re" -> "we're"
+            words[-1].update(w=words[-1]["w"] + text, e=round(w.end, 2))
+            continue
+        if words and words[-1]["w"].endswith(("'", "’")) and re.match(r"^\w", text):  # "d'" "accord" -> "d'accord"
+            words[-1].update(w=words[-1]["w"] + text, e=round(w.end, 2))
+            continue
         if re.fullmatch(r"[-–—]+", text):  # a lone dash (cut-off speech) is not a word
             continue
         words.append({"w": text, "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 2)})
     added = relisten_gaps(audio, words, hints)  # kept out of the aligner: a quiet second voice pulls it off the words
-    words = align_words(audio, words) if align else words
-    key = lambda t: re.sub(r"[^a-z0-9']", "", t.lower())
+    use_align = align and (detected_lang == "en" or model.endswith(".en"))
+    words = align_words(audio, words) if use_align else words
+    key = lambda t: re.sub(r"[^\w']", "", t.lower())
     # A re-heard word that is already there once the words sit on the voice is the same word again: not added twice.
     added = [w for w in added if not any(key(o["w"]) == key(w["w"]) and abs((o["s"] + o["e"]) / 2 - (w["s"] + w["e"]) / 2) < 1.0
                                          for o in words)]

@@ -1,12 +1,14 @@
 # Active Guardrails (Max 15 Lines — Delete Once Enforced in Python)
 - ALWAYS check **LIVE** Content Rewards campaign rules (active/budget, tags, logo/CTA, length, banned items) before editing or uploading.
-- Never hand-edit complex plan JSON with cheap models; use `plan_edit.py` or `make_clip.py`.
-- Never open a preview for the owner before `strip.py --sound` + auto-QA pass.
-- Never upload without US IP check + verifying exact `/channel/UC...` URL in Studio.
-- Upload + Content Rewards submit + `/c/submissions` verify are ONE atomic step.
-- On YouTube Shorts, campaign "caption" = **Title** (clickable `@tags` + hashtags), not Description — ALWAYS click the channel in YouTube Studio's `ytcp-channel-picker-list-item` dropdown so `@handle` becomes a real clickable `<a class="mention-chip">`, never plain text.
+- Never hand-edit plan JSON or bypass `make_clip.py` / `plan_edit.py` (use `--music <preset>`, `--reframe-set`, `--no-broll`, `--clean-look`).
+- Never open a preview for the owner before `strip.py --sound` + visual frame inspection pass.
+- Before EVERY upload/link, remind the owner to turn ON the campaign's target-country VPN (e.g. FR/US), verify `ipinfo.io`, and keep VPN steady 1+ min after Publish.
+- Upload + Content Rewards submit + `/c/submissions` verify (exact video ID + campaign name) are ONE atomic step.
+- On YouTube Shorts, campaign "caption" = **Title** (ONLY required `@tags` + `#hashtags`) — click each `@handle` in `ytcp-channel-picker-list-item` and verify clickable `<a class="mention-chip">` live.
+- Never duplicate-upload or leave raw-filename drafts live on YouTube Studio — check the channel's Shorts list before retrying.
 - For Instagram Browser MCP uploads, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
 - Keep replies short and plain English; never make the owner type commands.
-- Always match trending clipper music to the clip's mood and start at the song's iconic viral drop (e.g. Memory Reboot for deep/emotional moods).
-- Cut out thinking pauses, stutters, and dead air, but ALWAYS let every spoken word finish cleanly (never clip mid-word or cut away too fast).
-- Always use Conventional Commits with scope: `type(scope): description` (e.g., `feat(moments): ...`, `fix(editor): ...`, `docs(workflow): ...`).
+- Cut out thinking pauses, stutters, and dead air, while letting every spoken word finish cleanly (every spoken word + slang accurately captioned).
+- Keep active speaker dead-center in every shot (frame-exact camera-cut transitions, zero 1–2 frame flashes, minimal subtle zooms) and cut right after the last spoken word.
+- Always upload on the right niche channel, with >= 2h interval from last post and max 3 uploads/day per channel.
+- Always use Conventional Commits with scope: `type(scope): description`.

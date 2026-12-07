@@ -14,7 +14,8 @@ Authorized Chrome profiles: `jeromeclipping01`, `jeromeclipping02`, `jeromeclipp
    - Verify **US IP** + **exact channel/account name** (and `/channel/UC...` URL on YouTube).
    - **Follow ALL campaign rules** (logo/watermark, CTA, length, banned items, platform-specific `@tags` and `#hashtags`).
    - **YouTube Shorts: campaign "caption" = YouTube Title** (put all required `@tags` and `#hashtags` in the **Title** so they are **clickable**, never only in Description).
-   - Keep VPN on 1 min after Publish, then **IMMEDIATELY submit on Content Rewards AND verify `/c/submissions`** (never leave an uploaded clip unsubmitted).
+   - Keep VPN on 1 min after Publish, then **IMMEDIATELY submit on Content Rewards AND verify `/c/submissions`** (never leave an uploaded clip unsubmitted, and never claim it's submitted without verifying BOTH its exact video ID AND campaign name on `/c/submissions`).
+   - **Never duplicate-upload:** Before retrying any upload, check the channel's Shorts list and delete any failed/raw-filename draft first — never leave duplicate or raw-filename uploads live.
    - For Instagram Browser MCP uploads, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
 
 ## Continuous Learning (No Prompt Bloat)

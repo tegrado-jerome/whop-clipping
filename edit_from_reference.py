@@ -1442,8 +1442,21 @@ def add_lower_shots(cc, path, clip, shots, length, band, folder):
     return len(got)
 
 
+def picture_band(band, plan):
+    """Fit the picture between the requested frame edges."""
+    if not band or (plan.get("band_top") is None and plan.get("band_bottom") is None):
+        return band
+    center = 0.5 + band["center_y"]
+    top = float(plan.get("band_top", center - band["height"] / 2))
+    bottom = float(plan.get("band_bottom", center + band["height"] / 2))
+    if not 0 <= top < bottom <= 1:
+        raise ValueError("Picture edges must be ordered fractions between 0 and 1")
+    return dict(band, height=bottom - top, center_y=(top + bottom) / 2 - 0.5)
+
+
 def build(cc, campaign, clip, plan, style, sounds, stamp):
     plan = {**(style.get("plan_defaults") or {}), **plan}  # the template's defaults (T15: Epiphany's look and moves)
+    style = dict(style, band=picture_band(style.get("band"), plan))
     if plan.get("auto_look") and not plan.get("song_only"):  # a speaker shot with no grade of its own is brought into Epiphany's measured range
         plan["reframe"] = [r if r.get("adjust") else dict(r, adjust=auto_adjust(clip["path"], r, plan["auto_look"]))
                            for r in plan.get("reframe") or []]

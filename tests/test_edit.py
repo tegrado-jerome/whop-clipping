@@ -50,6 +50,9 @@ def texts(mp4):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if not Path(CLIP).is_file() or not (ROOT / "tjr").is_dir():
+        print(f"SKIP: fixture clip/campaign not present locally ({CLIP}). Set TEST_CLIP to run.")
+        return 0
     run = subprocess.run([sys.executable, str(ROOT / "edit_template.py"), "tjr", "T3", CLIP, "--plan", str(PLAN), "--no-open",
                           "--no-listen", "--no-review", "--teaser", "--skip-sound-check"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
     m = re.search(r"^Clip 1: (.+\.mp4)$", run.stdout, re.M)

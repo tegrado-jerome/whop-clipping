@@ -19,11 +19,11 @@ import sys
 TOP_KEYS = {"template", "style", "clips", "look", "version"}
 CLIP_KEYS = {
     # cheatsheet (code-read, 12-03)
-    "clip_number", "trim_start", "trim_end", "cut_out", "keep_pauses", "subject_x", "reframe",
+    "clip_number", "trim_start", "trim_end", "cut_out", "keep_pauses", "subject_x", "reframe", "band_top", "band_bottom",
     "no_auto_zoom", "speaker_push", "events", "sfx", "sfx_on_peak", "hook_text",
     "hook_highlight_words", "hook_highlight_words2", "hook_y", "hook_size", "hook_max_lines",
     "hook_max_w", "hook_line_height", "hook_emoji_line", "highlight_words", "caption_on_word",
-    "caption_y", "caption_size", "caption_solo_s", "caption_pop_curve", "captions_on",
+    "caption_y", "caption_size", "caption_solo_s", "caption_pop_curve", "words_per_caption", "captions_on",
     "captions_off", "context_tag", "title", "caption", "skipped_for_rules", "word_fixes",
     "word_replace", "word_doubts", "flash_forward", "in_app_song", "music_file", "no_music",
     "music_volume", "music_start_s", "music_stop_at", "music_vs_voice_db", "preview_song",
@@ -47,9 +47,9 @@ EVENT_TYPES = {"cutaway_video", "photo_card", "news_card", "name_tag", "counter"
                "zoom_smooth", "shake", "label", "text_popup", "fx", "transition", "emoji_popup"}
 REFRAME_KEYS = {"start", "end", "subject_x", "scale", "offset_y", "crop_bottom", "adjust",
                 "sharpen", "checked", "why", "no_push"}
-NUMERIC_CLIP = {"caption_y", "hook_y", "hook_size", "caption_size", "caption_solo_s", "trim_start",
+NUMERIC_CLIP = {"caption_y", "hook_y", "hook_size", "caption_size", "caption_solo_s", "words_per_caption", "trim_start",
                 "trim_end", "music_volume", "music_start_s", "music_stop_s", "music_vs_voice_db",
-                "fade_out_s"}
+                "fade_out_s", "band_top", "band_bottom"}
 NUMERIC_EVENT = {"time", "duration_s", "size", "screen_x", "screen_y", "max_s", "pop_s", "source_time",
                  "count_s", "text_size", "max_dur_s"}
 MOJIBAKE = re.compile("\ufffd|Ã[\u0080-\u00bf]|â€|Â[\u00a0-\u00bf]")  # U+FFFD or cp1252-through-a-second-codepage pairs

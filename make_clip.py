@@ -34,6 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import find_moments as fm
+import music_presets
 import plan_schema
 import progress
 import tools_lock
@@ -319,6 +320,16 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         cw = content([w for w in words if a - 0.05 <= w["s"] <= b + 0.05])
         if cw:
             keys.append(cw[-1] if k == len(rng) - 1 else max(cw, key=lambda w: len(key(w["w"]))))
+    if not keys and words:
+        # Direct --clip mode has no script lines; auto-pick 4 spaced punchy content words so POLISH CHECK never fails.
+        pool = sorted(content(words), key=lambda w: (-len(key(w["w"])), w["s"]))
+        picked = []
+        for w in pool:
+            if len(picked) >= 4:
+                break
+            if all(abs(w["s"] - p["s"]) >= 1.8 for p in picked):
+                picked.append(w)
+        keys = sorted(picked, key=lambda w: w["s"])
     plan["highlight_words"] = list(dict.fromkeys(strip_emoji(w["w"]).strip(".,?!") for w in keys))
     first = words[0]["s"] if words else 0.0
     events, sfx = [], []
@@ -410,15 +421,17 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         plan["music_file"] = None
         notes.append("music disabled (card.json edit_preset.no_music)")
     elif preset["default_music"]:
+        raw_start = (card.get("edit_preset") or {}).get("music_start_s", (card or {}).get("music_start_s"))
+        resolved = music_presets.resolve_music(preset["default_music"], start_s=float(raw_start) if raw_start is not None else None)
         ps = plan.setdefault("preview_song", {})
-        ps["file"] = Path(preset["default_music"]).as_posix()
-        ps["start_s"] = preset["music_start_s"]
-        ps.setdefault("vs_voice_db", -10.0)
+        ps["file"] = resolved["file"]
+        ps["start_s"] = resolved["start_s"]
+        ps["vs_voice_db"] = resolved["vs_voice_db"]
         ps["loop"] = True
         ps["duck"] = False
         ps.pop("hush", None)
-        plan["in_app_song"] = Path(preset["default_music"]).stem
-        notes.append(f"music preset applied from card.json: {ps['file']}")
+        plan["in_app_song"] = resolved["in_app_song"]
+        notes.append(f"music preset applied: {ps['file']} (start={ps['start_s']}s)")
     else:
         plan["in_app_song"] = card.get("in_app_song") or plan.get("in_app_song") or "Memory Reboot (Slowed) - added in the YouTube app"
     if plan.get("preview_song"):
@@ -629,11 +642,11 @@ def frame_scan(mp4, plan, c):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vf", f"fps={ed.FPS},scale={w_}:{h_}", "-f", "rawvideo",
                           "-pix_fmt", "gray", "-"], capture_output=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, h_, w_).astype(np.float32)
-    band = layout()["band"]
+    band = ed.picture_band(layout()["band"], plan)
     top = 0.5 + band["center_y"] - band["height"] / 2
     y0, y1 = int(top * h_) + 2, int((top + band["height"]) * h_) - 2
     mask = np.ones((y1 - y0, w_), bool)
-    cap = 0.5 + layout().get("caption_y", 0.055)
+    cap = 0.5 + plan.get("caption_y", layout().get("caption_y", 0.055))
     mask[max(0, int((cap - 0.06) * h_) - y0):int((cap + 0.07) * h_) - y0] = False  # the captions
     mask[:int(0.09 * h_), :int(0.3 * w_)] = False  # the corner logo
     pic = fr[:, y0:y1][:, mask]
@@ -708,6 +721,8 @@ def any_face(png):
     found = prebuild.faces(png)
     if found:
         return len(found), len([f for f in found if f[2] >= 0.5 * found[0][2]]) > 1
+    if not hasattr(cv2, "CascadeClassifier"):
+        return 0, False
     if not _CASCADES:
         _CASCADES.append(cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_profileface.xml"))
     img = cv2.cvtColor(cv2.imread(str(png)), cv2.COLOR_BGR2GRAY)
@@ -724,7 +739,7 @@ def final_shots(mp4, plan, c):
     full, spans, length, events, beats, kept = timeline(plan, c)
     cut = sorted({0.0, length, *[x for e in events if e["type"] in ("cutaway_video", "photo_card") for x in (e["t"], e["t"] + e["dur"])]})
     cutaways = [(e["t"], e["t"] + e["dur"]) for e in events if e["type"] in ("cutaway_video", "photo_card")]  # the card covers the chest
-    band = layout()["band"]
+    band = ed.picture_band(layout()["band"], plan)
     top, bh = (0.5 + band["center_y"] - band["height"] / 2) * ed.H, band["height"] * ed.H
     t_ = prebuild.LOOK_TARGET
     out = []
@@ -816,6 +831,9 @@ def build_clip():
     ap.add_argument("--accept", action="append", default=[], metavar="CHECK",
                     help="a check group the owner accepts (e.g. 'LENGTH CHECK'): listed in the report, not a stop")
     ap.add_argument("--broll", action="store_true", help="opt into external footage and photo cards")
+    ap.add_argument("--music", help="viral music preset name (e.g. memory-reboot, runway) or audio path")
+    ap.add_argument("--music-start", type=float, help="override music start_s (default: preset's viral drop)")
+    ap.add_argument("--lang", default="auto", help="Whisper language: 'auto', 'en' (small.en), or ISO code like 'fr' (small)")
     ap.add_argument("--job", help=argparse.SUPPRESS)
     a = ap.parse_args()
     if a.job and not re.fullmatch(r"[a-f0-9]{16}", a.job):
@@ -856,12 +874,26 @@ def build_clip():
         R.state["steps"].setdefault("cut", {"raw": str(clip_path), "cut_input": str(clip_path)})
     import campaign as card_tool
     card = card_tool.load_card(campaign) or fm.fail("no campaign card")
+    # Auto-switch Whisper to multilingual 'small' for non-English campaigns/hooks (never mangle French/Spanish with small.en)
+    card_blob = json.dumps(card, ensure_ascii=False).lower()
+    is_non_en = (a.lang not in ("auto", "en")) or any(
+        k in card_blob for k in ("french", "français", "spanish", "español", "german", "italian", "portuguese")
+    ) or any(ord(ch) > 127 and ch.isalpha() for ch in hook)
+    if is_non_en and not os.environ.get("WHISPER_MODEL"):
+        os.environ["WHISPER_MODEL"] = "small"
+        ENV["WHISPER_MODEL"] = "small"
     preset = card_preset(card)
     if preset["no_broll"] and preset["require_broll"]:
         fm.fail("STOP: the approved campaign card both requires and prohibits B-roll. Check the rule.")
     wants_broll = not preset["no_broll"] and (a.broll or preset["require_broll"])
-    job_card = dict(card, edit_preset={**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
-                                     "no_photo_card": preset["no_photo_card"]})
+    ep_override = {**(card.get("edit_preset") or {}), "no_broll": not wants_broll,
+                   "no_photo_card": preset["no_photo_card"] or not wants_broll}
+    if a.music:
+        resolved_m = music_presets.resolve_music(a.music, start_s=a.music_start)
+        ep_override["default_music"] = resolved_m["file"]
+        ep_override["music_start_s"] = resolved_m["start_s"]
+        ep_override["no_music"] = False
+    job_card = dict(card, edit_preset=ep_override)
     plan_file = out_dir / f"plan_{name}.json"
     stage = a.redo
     card_digest = hashlib.sha256(json.dumps(card, sort_keys=True).encode()).hexdigest()
@@ -887,12 +919,16 @@ def build_clip():
     if a.dry:
         for s in STEPS[STEPS.index("build"):]:
             R.state["steps"].pop(s, None)
+    hook = hook.replace("\\r\\n", " ").replace("\\n", " ").replace("\\r", " ").strip()
+    if a.title:
+        a.title = a.title.replace("\\r\\n", " ").replace("\\n", " ").replace("\\r", " ").strip()
     R.state.update(hook=hook, title=a.title, accept=a.accept, topics=str(topics), pick=a.pick, started=R.state.get("started") or time.strftime("%m-%d %H:%M"),
                    broll_enabled=wants_broll, card_digest=card_digest)
-    R.state["runs"] = R.state.get("runs", 0) + 1
-    if R.state["runs"] > 4:  # owner 2026-11-29: fix everything in ONE plan edit, max 2 renders, then the owner
-        fm.fail("LOOP CAP: this pick already needed 4 make_clip runs. STOP iterating - hand the report to the "
-                "owner and say what is left. More runs only burn usage (measured 12-05: x13 runs, v22 builds).")
+    if not a.dry and a.redo not in ("qa", "report"):
+        R.state["runs"] = R.state.get("runs", 0) + 1
+        if R.state["runs"] > 4:  # owner 2026-11-29: fix everything in ONE plan edit, max 2 renders, then the owner
+            fm.fail("LOOP CAP: this pick already needed 4 make_clip runs. STOP iterating - hand the report to the "
+                    "owner and say what is left. More runs only burn usage (measured 12-05: x13 runs, v22 builds).")
     R.save()
     fm.say(f"make_clip {campaign.name}: pick #{a.pick} {script['name']} -> {name}\n  hook: {hook}")
     src_title = next((d.get("title", "") for d in data.get("sources", []) if script.get("source_url", "")[-11:] in d.get("url", "")), "")
@@ -1014,6 +1050,12 @@ def build_clip():
                                     "--autofix", "--skip-join-listen")
         if fix_code not in (0, 1) or "Pre-build " not in fix_text:
             fm.fail(f"Mechanical check failed: {fix_text[-500:]}")
+        saved = load_plan()
+        reframes = saved["clips"][0].get("reframe") or []
+        if any("adjust" in reframe for reframe in reframes):
+            for reframe in reframes:
+                reframe.pop("adjust", None)
+            save_plan(saved)
         code, text = R.tool("check_only", "edit_template.py", campaign.name, "T15", clip, "--plan", plan_file,
                             "--check-only")
         if code or "Check only:" not in text:

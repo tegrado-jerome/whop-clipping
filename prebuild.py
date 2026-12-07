@@ -672,6 +672,8 @@ _FACES = []
 def faces(png):
     """Face boxes (x, y, w, h) in px of the picture, biggest first (OpenCV frontal faces, like reframe.py)."""
     import cv2
+    if not hasattr(cv2, "CascadeClassifier"):
+        return []
     if not _FACES:
         _FACES.append(cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml"))
     img = cv2.imread(str(png))
@@ -1121,7 +1123,7 @@ def join_listen(gem, clip_path, plan, spans, kept, t0, final=None):
     joins = sorted(joins, key=lambda x: x[1])
     joins = [x for k, x in enumerate(joins) if not k or x[1] - joins[k - 1][1] > 0.5]
     if not joins:
-        return []
+        return [], []
     items, expect, length = [], [], sum(e - s for s, e in spans)
     for kind, j in joins:
         a = max(0.0, min(j - LISTEN_MIN_S / 2, length - LISTEN_MIN_S))  # 3 s around the join (2 s gave nonsense)
@@ -1195,6 +1197,7 @@ def run(plan, clip, layout, gem=None, t0=0.0, listen=True, card=None, caption_si
     """The pre-build checks for one clip: {check name: [problem lines]}. Every template: SAFE ZONE, TITLE, LENGTH
     (the card's range); the standard edit (a layout with broll_check, T15) adds B-ROLL, TIMING, SOUND CLASH, DENSITY,
     JOIN LISTEN. fixes (a list) collects the safe mechanical fixes for apply_fixes."""
+    layout = dict(layout, band=ed.picture_band(layout.get("band"), plan))
     tag(plan)
     try:
         full, spans, length, events, beats, kept = timeline(plan, clip["words"], layout,

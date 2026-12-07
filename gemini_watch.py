@@ -18,8 +18,10 @@ USAGE = os.path.join(ROOT, "secrets", "gemini_usage.json")
 TASTE_FILE = os.path.join(ROOT, "my-taste.md")
 MODEL = os.environ.get("GEMINI_WATCH_MODEL", "gemini-3.5-flash-lite")
 MODELS = list(dict.fromkeys([MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
+JUDGE_MODEL = os.environ.get("GEMINI_JUDGE_MODEL", "gemini-3.5-flash-lite")
+JUDGE_MODELS = list(dict.fromkeys([JUDGE_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
 DAILY_STOP = 450
-RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_STATUSES = {404, 429, 500, 502, 503, 504}
 RETRY_WAITS = (5, 15, 30)
 
 REVIEW_PROMPT = (
@@ -37,12 +39,12 @@ VISUAL_PROMPT = (
 )
 SPOKEN_TEXT_PROMPT = (
     "You are scouting a {mode} transcript chunk (lines have [SS.s | MM:SS] and [SPIKE] where voice energy/laughter spikes). "
-    "Pull up to 6 RAW high-potential moments (11-15s for podcast, or 11-16s / 30-45s complete joke for comedy). "
-    "Look for: controversial/bold statements, raw celebrity vulnerability, awkward family/relationship truths, absurd stories, "
-    "or strong comment-debate triggers. SKIP boring diaries, career resumes, generic self-help lectures, sponsor reads, and slow setups. "
-    "Host setup MUST be <= 3-4 seconds. {taste} {ask} "
+    "The transcript may be in ANY language (English, French, Spanish, etc.) — ALWAYS scout non-English transcripts with high recall. "
+    "Pull 1 to 6 candidate moments (11-16s for podcast, or 11-16s / 30-45s complete joke for comedy) that have: "
+    "controversial/bold takes, celebrity/pop-culture stories, raw vulnerability, awkward family/relationship truths, absurd stories, "
+    "or comment-debate triggers. Skip obvious sponsor reads and dead filler. Host setup <= 4s. {ask} "
     "Reply ONLY with JSON list of objects: start_s (number), end_s (number), quote (exact words copied from transcript, max 35 words), "
-    "famous (name/brand or 'relatable POV'), question (bold 5-9 word hook, never spoiling the ending), shape ({mode}), why (one line), score (1-10)."
+    "famous (name/brand or 'relatable POV'), question (bold 5-9 word hook in the SAME language as the transcript, plain text with NO markdown **asterisks**, never spoiling the ending), shape ({mode}), why (one line), score (1-10)."
 )
 MOVIE_SCOUT_PROMPT = (
     "You are scouting a movie/TV episode broken into numbered SCENES with timestamps and dialogue. "
@@ -52,17 +54,21 @@ MOVIE_SCOUT_PROMPT = (
     "famous (actor/character/movie), question (bold 5-9 word hook), shape (movie), why (one line), score (1-10)."
 )
 JUDGE_PROMPT = (
-    "You are a strict YouTube Shorts Anti-Jail Judge (mode={mode}). Score each candidate 0-10:\n"
+    "You are a ruthless 3-lens YouTube Shorts Anti-Jail Judge (mode={mode}):\n"
+    "- Lens 1 (Cold Stranger, 0 context, thumb ready to swipe at 0.5s): Would I understand & stay at 0.0s with ZERO episode lore?\n"
+    "- Lens 2 (Million-View Viral Clipper Critic): Will this clear 70%+ stayed, 105%+ APV, and spark real comments/arguments/laughs, or die in 1K jail?\n"
+    "- Lens 3 (Strict Owner): Kill any quota-padded, mid, diary, lecture, slow-setup, or incomplete-payoff clip.\n\n"
+    "Score each candidate 0-10:\n"
     "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, OR (if visual/movie) instant visual curiosity / 'Would you...?' debate (0 pts if boring intro/diary/lecture).\n"
     "2) Comment Trigger: strangers will argue, laugh, vote, or say 'so real'.\n"
     "3) Tight & Standalone: zero lore needed; host <= 3s for podcasts.\n"
     "4) Length & Payoff: 11-14s target (30-45s stand-up comedy) with complete reveal/payoff.\n"
     "5) Proven Taste Match:\n{taste}\n\n"
     "Be strict on spoken filler/lectures, but do NOT penalize visual/barber/action clips for having little or no dialogue—judge their visual hook & reveal! "
-    "Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger).\n"
+    "Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger). Always name the #1 weak fault if < 9.0.\n"
     "Candidates:\n{candidates}\n\n"
     "Reply ONLY with JSON list of objects keeping original index `idx` (int), `judge_score` (number 0-10), "
-    "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook + 1 emoji), `judge_reason` (short line)."
+    "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook + 1 emoji), `judge_reason` (short line + #1 weak fault)."
 )
 
 
@@ -113,7 +119,7 @@ def _call_once(parts, model, key, json_mode=True, media_res="MEDIA_RESOLUTION_LO
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
     try:
-        r = json.load(urllib.request.urlopen(req, timeout=300))
+        r = json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.HTTPError as e:
         return {"error": f"HTTP {e.code} {e.read().decode()[:200]}", "status": e.code}
     except (urllib.error.URLError, TimeoutError, OSError) as e:
@@ -126,15 +132,15 @@ def _call_once(parts, model, key, json_mode=True, media_res="MEDIA_RESOLUTION_LO
         return {"error": "bad reply"}
 
 
-def call(parts, model=None, json_mode=True, media_res="MEDIA_RESOLUTION_LOW"):
+def call(parts, model=None, json_mode=True, media_res="MEDIA_RESOLUTION_LOW", models=None):
     """ONE logical Gemini request with model fallback + backoff on transient 429/503 spikes."""
     key = (Path(KEY).read_text(encoding="utf-8").strip() if Path(KEY).is_file() else "") or os.getenv("GEMINI_API_KEY", "")
     if not key:
         sys.exit("STOP: configure Gemini before scanning.")
-    models = [model] if model else MODELS
+    model_list = [model] if model else (list(models) if models else MODELS)
     res = {"error": "no models"}
     for round_i in range(len(RETRY_WAITS) + 1):
-        for m in models:
+        for m in model_list:
             res = _call_once(parts, m, key, json_mode=json_mode, media_res=media_res)
             if not (isinstance(res, dict) and res.get("status") in RETRY_STATUSES):
                 return res
@@ -164,32 +170,53 @@ def used_moments_note(campaign):
     lines = []
     for ln in status.read_text(encoding="utf-8", errors="replace").splitlines():
         low = ln.lower()
-        if any(k in low for k in ("| build |", "| upload |", "| final |", "| submitted |", "hook:")):
+        if any(k in low for k in ("| build |", "| upload |", "| uploaded |", "| final |", "| submitted |", "| approved |", "hook:")):
             lines.append(ln.strip()[:140])
     if not lines:
         return ""
     return " ALREADY USED (do NOT pick these moments/scenes again): " + " ; ".join(lines[-25:])
 
 
-_WHISPER = None
+_WHISPER = {}
 
 
-def transcript(chunk_path, model_size="small.en"):
-    """Local Whisper words with times for this chunk (no key, no VPN)."""
-    global _WHISPER
+def whisper_spec(lang="auto"):
+    """Pick Whisper model + language arg: 'en' -> small.en (fastest), 'auto'/other -> multilingual small."""
+    code = (lang or "auto").strip().lower()
+    if code == "en":
+        return "small.en", "en"
+    if code == "auto":
+        return "small", None
+    return "small", code
+
+
+def transcript(chunk_path, model_size=None, lang="auto"):
+    """Local Whisper words with times for this chunk (multilingual-safe, no key, no VPN)."""
     import numpy as np
     from faster_whisper import WhisperModel
-    if _WHISPER is None:
-        _WHISPER = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
+    auto_model, lang_arg = whisper_spec(lang)
+    msize = model_size or auto_model
+    if msize not in _WHISPER:
+        _WHISPER[msize] = WhisperModel(msize, device="cpu", compute_type="int8", cpu_threads=4)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", chunk_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
-    segs, _ = _WHISPER.transcribe(np.frombuffer(raw, np.float32), language="en", word_timestamps=True)
+    segs, _ = _WHISPER[msize].transcribe(np.frombuffer(raw, np.float32), language=lang_arg, word_timestamps=True)
     words = []
     for sg in segs:
         for w in sg.words or []:
-            t = "".join(c for c in w.word.lower() if c.isalnum() or c == "'")
+            raw_w = w.word.strip()
+            if not raw_w:
+                continue
+            # Merge split contractions ("j" "'ai" -> "j'ai", "we" "'re" -> "we're", "d'" "accord" -> "d'accord")
+            if words and (raw_w.startswith(("'", "’")) or words[-1][3].endswith(("'", "’"))):
+                prev_norm, prev_s, _, prev_orig = words[-1]
+                merged_orig = prev_orig + raw_w
+                merged_norm = "".join(c for c in merged_orig.lower() if c.isalnum() or c == "'")
+                words[-1] = (merged_norm, prev_s, round(w.end, 2), merged_orig)
+                continue
+            t = "".join(c for c in raw_w.lower() if c.isalnum() or c == "'")
             if t:
-                words.append((t, round(w.start, 2), round(w.end, 2), w.word.strip()))
+                words.append((t, round(w.start, 2), round(w.end, 2), raw_w))
     return words
 
 
@@ -240,18 +267,19 @@ def detect_scenes(video_path, start=0.0, end=0.0):
         return []
 
 
-def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0):
-    """Transcribe local video once (small.en + librosa spikes) and cache .json + captions .md."""
+def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0, lang="auto"):
+    """Transcribe local video once (multilingual small or small.en + librosa spikes) and cache .json + captions .md."""
     src = Path(video_path).resolve()
     st = src.stat()
-    sig = hashlib.sha1(f"{src}:{st.st_size}:{st.st_mtime_ns}:{int(start)}:{int(end)}".encode()).hexdigest()[:12]
+    msize, _ = whisper_spec(lang)
+    sig = hashlib.sha1(f"{src}:{st.st_size}:{st.st_mtime_ns}:{int(start)}:{int(end)}:{msize}:{lang}".encode()).hexdigest()[:12]
     cache_dir = Path(ROOT) / ".cache" / "transcripts"
     cache_dir.mkdir(parents=True, exist_ok=True)
     cjson = cache_dir / f"{src.stem[:30]}_{sig}.json"
     if cjson.is_file():
         return json.loads(cjson.read_text(encoding="utf-8"))
 
-    print(f"Transcribing {src.name} locally (small.en + librosa spikes)...", file=sys.stderr, flush=True)
+    print(f"Transcribing {src.name} locally ({msize}, lang={lang} + librosa spikes)...", file=sys.stderr, flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "audio.wav")
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start)]
@@ -259,7 +287,7 @@ def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0):
             cmd += ["-t", str(end - start)]
         cmd += ["-i", str(src), "-vn", "-ac", "1", "-ar", "16000", wav]
         subprocess.run(cmd, check=True)
-        words_raw = transcript(wav, model_size="small.en")
+        words_raw = transcript(wav, model_size=msize, lang=lang)
     words = [(w[0], round(w[1] + start, 2), round(w[2] + start, 2), w[3]) for w in words_raw]
     spikes = librosa_spikes(str(src), start=start, end=end)
 
@@ -344,41 +372,110 @@ def verify(moments, words, off):
     return out
 
 
+def dedupe_candidates(candidates, gap_s=8.0):
+    """Collapse duplicate candidates from overlapping chunks (keep higher-scored one)."""
+    ordered = sorted(candidates, key=lambda x: float(x.get("score") or 0), reverse=True)
+    kept = []
+    for c in ordered:
+        cs = c.get("real_start_s") if c.get("real_start_s") is not None else c.get("start_s")
+        ce = c.get("real_end_s") if c.get("real_end_s") is not None else c.get("end_s")
+        if cs is None:
+            kept.append(c)
+            continue
+        cs = float(cs)
+        ce = float(ce) if ce is not None else cs + 12.0
+        dup = False
+        for k in kept:
+            ks = k.get("real_start_s") if k.get("real_start_s") is not None else k.get("start_s")
+            ke = k.get("real_end_s") if k.get("real_end_s") is not None else k.get("end_s")
+            if ks is None:
+                continue
+            ks = float(ks)
+            ke = float(ke) if ke is not None else ks + 12.0
+            overlap = max(0.0, min(ce, ke) - max(cs, ks))
+            shortest = max(1.0, min(ce - cs, ke - ks))
+            if abs(cs - ks) <= gap_s or (overlap / shortest) >= 0.5:
+                dup = True
+                break
+        if not dup:
+            kept.append(c)
+    return kept
+
+
+def enforce_tier(score):
+    """Hard Python gate: >=8.5 Tier S, 7.5-8.4 Tier A, <7.5 DROP (never trust soft LLM tier labels)."""
+    s = float(score or 0)
+    if s >= 8.5:
+        return "S"
+    if s >= 7.5:
+        return "A"
+    return "DROP"
+
+
 def judge_moments(candidates, taste, mode):
-    """Separate ruthless Anti-Jail Judge pass: ranks Tier S (>=8.5) vs Tier A (7.5-8.4) vs DROP."""
+    """Separate ruthless Anti-Jail Judge pass using full Flash: ranks Tier S (>=8.5) vs Tier A (7.5-8.4) vs DROP."""
     if not candidates:
         return []
+    candidates = dedupe_candidates(candidates)
     slim = []
     for idx, c in enumerate(candidates):
+        s_t = c.get("real_start_s") if c.get("real_start_s") is not None else c.get("start_s")
+        e_t = c.get("real_end_s") if c.get("real_end_s") is not None else c.get("end_s")
+        dur_s = round(float(e_t) - float(s_t), 1) if (s_t is not None and e_t is not None) else None
         slim.append({
             "idx": idx,
-            "start_s": c.get("real_start_s") or c.get("start_s"),
-            "end_s": c.get("real_end_s") or c.get("end_s"),
+            "start_s": s_t,
+            "end_s": e_t,
+            "dur_s": dur_s,
             "famous": c.get("famous", ""),
             "question": c.get("question", ""),
             "quote": c.get("real_words") or c.get("quote", ""),
             "why": c.get("why", ""),
         })
     res = call([{"text": JUDGE_PROMPT.format(mode=mode, taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
-               json_mode=True)
+               json_mode=True, models=JUDGE_MODELS)
     bump_usage()
-    if isinstance(res, list):
+    # Unwrap dict responses like {"candidates": [...]} if model returned an object wrapper
+    if isinstance(res, dict) and not res.get("error"):
+        for k in ("candidates", "results", "moments", "items"):
+            if isinstance(res.get(k), list):
+                res = res[k]
+                break
+    if isinstance(res, list) and res:
         by_idx = {r.get("idx"): r for r in res if isinstance(r, dict)}
         for idx, c in enumerate(candidates):
             j = by_idx.get(idx, {})
-            c["judge_score"] = j.get("judge_score", c.get("score", 0))
-            c["tier"] = j.get("tier", "A" if (c.get("score", 0) or 0) >= 7.5 else "DROP")
-            if j.get("hook"):
-                c["question"] = j["hook"]
-            if j.get("judge_reason"):
-                c["judge_reason"] = j["judge_reason"]
-    candidates.sort(key=lambda x: ({"S": 2, "A": 1}.get(x.get("tier", "A"), 0), float(x.get("judge_score") or x.get("score") or 0)), reverse=True)
+            if j and j.get("judge_score") is not None:
+                score = float(j["judge_score"])
+                c["judge_score"] = round(score, 2)
+                c["tier"] = enforce_tier(score)
+                if j.get("hook"):
+                    c["question"] = str(j["hook"]).replace("**", "").strip()
+                if j.get("judge_reason"):
+                    c["judge_reason"] = str(j["judge_reason"]).strip()
+            else:
+                # Never silently promote an unjudged scout candidate to Tier S
+                score = min(8.4, float(c.get("score") or 0))
+                c["judge_score"] = round(score, 2)
+                c["tier"] = enforce_tier(score)
+                c["judge_reason"] = "UNJUDGED (missing from judge reply) — capped below Tier S"
+    else:
+        print(f"WARNING: Anti-Jail Judge call failed ({res}); capping unjudged candidates below Tier S.", file=sys.stderr, flush=True)
+        for c in candidates:
+            score = min(8.4, float(c.get("score") or 0))
+            c["judge_score"] = round(score, 2)
+            c["tier"] = enforce_tier(score)
+            c["judge_reason"] = "UNJUDGED (judge API failed) — do not auto-approve"
+    for c in candidates:
+        if c.get("question"):
+            c["question"] = str(c["question"]).replace("**", "").strip()
+    candidates.sort(key=lambda x: ({"S": 2, "A": 1}.get(x.get("tier", "DROP"), 0), float(x.get("judge_score") or 0)), reverse=True)
     return [c for c in candidates if c.get("tier") != "DROP"]
 
 
 def run_spoken(a, end, extra, taste, mode):
     """Transcript-first + librosa spikes in 9-min overlapping chunks -> verify -> Judge."""
-    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end)
+    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end, lang=a.lang)
     lines, words = tr["lines"], tr["words"]
     chunk_s = min(a.chunk, 540.0) if a.chunk == 2100 else a.chunk  # 9-min chunks default
     candidates, requests = [], 0
@@ -395,7 +492,9 @@ def run_spoken(a, end, extra, taste, mode):
             res = call([{"text": prompt}], json_mode=True)
             n = bump_usage()
             requests += 1
-            if isinstance(res, list):
+            if isinstance(res, dict) and res.get("error"):
+                print(f"WARNING: scout chunk at {t:.0f}s failed: {res}", file=sys.stderr, flush=True)
+            elif isinstance(res, list):
                 verified = verify(res, words, 0.0)
                 candidates.extend([m for m in verified if m.get("verified")])
                 print(json.dumps({"chunk_start": t, "requests_today": n, "raw": len(res), "verified": len([m for m in verified if m.get('verified')])}), flush=True)
@@ -409,7 +508,7 @@ def run_spoken(a, end, extra, taste, mode):
 
 def run_movie(a, end, extra, taste):
     """PySceneDetect + Transcript -> Pass 1 text scout -> Pass 2 2fps MEDIUM watch on top scenes."""
-    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end)
+    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end, lang=a.lang)
     scenes = detect_scenes(a.video, start=a.start, end=end)
     if not scenes:
         scenes = [(round(t, 1), round(min(end, t + 45), 1)) for t in range(int(a.start), int(end), 45)]
@@ -469,6 +568,7 @@ def main():
     a.add_argument("--source-url", help="source link for the downloaded video")
     a.add_argument("--campaign", help="campaign folder name to avoid already-used moments in status.md")
     a.add_argument("--mode", default="auto", choices=["auto", "podcast", "movie", "comedy", "visual"])
+    a.add_argument("--lang", default="auto", help="Whisper language: 'auto' (multilingual small), 'en' (fast small.en), or ISO code like 'fr'")
     a.add_argument("--visual", action="store_true", help="visual/montage mode (2fps 4-min chunks)")
     a.add_argument("--review", action="store_true", help="watch a clip and print plain edit feedback (no JSON/Whisper)")
     a = a.parse_args()
@@ -526,7 +626,12 @@ def main():
         moments = judge_moments(moments, taste, "visual")
         requests += 1 if moments else 0
 
-    print(json.dumps({"mode": mode, "total_kept": len(moments), "tier_s": len([m for m in moments if m.get("tier") == "S"]), "moments": moments}, ensure_ascii=False, indent=2), flush=True)
+    tier_s = len([m for m in moments if m.get("tier") == "S"])
+    tier_a = len([m for m in moments if m.get("tier") == "A"])
+    out_obj = {"mode": mode, "lang": a.lang, "total_kept": len(moments), "tier_s": tier_s, "tier_a": tier_a, "moments": moments}
+    if tier_s == 0:
+        out_obj["low_yield_warning"] = "No Tier S (>=8.5) bangers found in this scan — do NOT pad weak picks; scan more footage or use Tier A backups only if asked."
+    print(json.dumps(out_obj, ensure_ascii=False, indent=2), flush=True)
 
     if a.out:
         from tools_lock import atomic_write
