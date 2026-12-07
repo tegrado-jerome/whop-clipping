@@ -31,7 +31,7 @@ REVIEW_PROMPT = (
 )
 UNIVERSAL_WATCH_PROMPT = (
     "You are watching and listening to this video chunk (ANY niche, ANY language — English, French, Spanish, etc.; NEVER skip a strong moment just because it is non-English). "
-    "Find up to 5 genuinely scroll-stopping moments (10-16s, or up to 40s only for a complete comedy bit with laughs) "
+    "Find up to 5 genuinely scroll-stopping moments (10-16s for punchlines/visuals/hot takes, OR 20-45s ONLY when every 2-3s escalates in an awkward exchange, stream reaction, stand-up bit, or full emotional story) "
     "that a cold stranger with ZERO context would stop scrolling for at 0.0s:\n"
     "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/skill, awkward truth, or hilarious payoff.\n"
     "- SKIP boring intros, dead silence at 0.0s, cryptic plot/episode lore, career resumes, or generic lectures.\n"
@@ -72,7 +72,7 @@ JUDGE_PROMPT = (
     "1) 0.0s Pattern Interrupt: Frame 1 / word 1 stops the thumb (shock, raw emotion, bold claim, awkward truth, or instant visual curiosity/reveal). 0 pts if slow intro, dead staring, diary, or lecture.\n"
     "2) Zero-Lore Standalone: A stranger with ZERO episode/plot/creator context understands and cares immediately. INSTANT DROP (<6.5) if cryptic lore, character names, or insider jargon is needed.\n"
     "3) Emotion / Comment Trigger: Makes strangers argue, laugh, gasp, vote, or comment 'so real'.\n"
-    "4) Tight Micro-Arc & Taste Anchor: Complete setup -> payoff in 10-16s (or 30-45s complete stand-up bit). Never penalize visual/action/acting clips for having little dialogue.\n"
+    "4) Tight Micro-Arc & Taste Anchor: Cut at the exact payoff — 10-16s for punchlines/visual reveals/hot takes (never pad a 12s point to 35s), OR 20-45s ONLY if every 2-3s escalates (awkward exchange, stream chaos, stand-up bit, or full emotional arc). Never penalize visual/action/acting clips for having little dialogue.\n"
     "Proven winners for taste calibration:\n{taste}\n\n"
     "500M-VIEW HOOK RULE (CRITICAL): Judge the ACTUAL video/spoken moment itself — NEVER drop a great visual or emotional moment just because the scout's draft hook was bland; REWRITE the hook instead! "
     "Rewrite every kept hook into ONE of these 4 proven scroll-stopper shapes (5-9 words + 1 emoji, in the video's language, NO **):\n"
