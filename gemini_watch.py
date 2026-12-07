@@ -488,7 +488,8 @@ def judge_moments(candidates, taste, mode):
     kept = [c for c in candidates if c.get("tier") != "DROP"]
     if not kept and candidates:
         dropped_top = [
-            {"start_s": c.get("real_start_s") or c.get("start_s"), "end_s": c.get("real_end_s") or c.get("end_s"),
+            {"start_s": c["real_start_s"] if c.get("real_start_s") is not None else c.get("start_s"),
+             "end_s": c["real_end_s"] if c.get("real_end_s") is not None else c.get("end_s"),
              "hook": c.get("question", ""), "judge_score": c.get("judge_score"), "judge_reason": c.get("judge_reason", "")}
             for c in candidates[:3]
         ]
@@ -593,11 +594,13 @@ def run_movie(a, end, extra, taste):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
-                    # Visual/hybrid reveals often get tagged as just the final 4-6s payoff; pad start earlier to ~12s to include BEFORE setup
+                    # Visual/hybrid reveals often get tagged as just 4-6s; pad to ~12s (backward if late, forward if at 0:00)
                     if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
                         span = m["real_end_s"] - m["real_start_s"]
                         if 2.0 <= span < 10.0:
-                            m["real_start_s"] = round(max(sa, m["real_end_s"] - 12.0), 1)
+                            new_start = round(max(sa, m["real_end_s"] - 12.0), 1)
+                            new_end = round(min(sa + dur_w, new_start + 12.0), 1) if (m["real_end_s"] - new_start) < 10.0 else m["real_end_s"]
+                            m["real_start_s"], m["real_end_s"] = new_start, new_end
                     verified_picks.append(m)
             time.sleep(2)
     judged = judge_moments(verified_picks, taste, "movie")
@@ -629,11 +632,13 @@ def watch_windows(video_path, windows, extra, mode="auto"):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
-                    # Visual/hybrid reveals often get tagged as just the final 4-6s payoff; pad start earlier to ~12s to include BEFORE setup
+                    # Visual/hybrid reveals often get tagged as just 4-6s; pad to ~12s (backward if late, forward if at 0:00)
                     if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
                         span = m["real_end_s"] - m["real_start_s"]
                         if 2.0 <= span < 10.0:
-                            m["real_start_s"] = round(max(sa, m["real_end_s"] - 12.0), 1)
+                            new_start = round(max(sa, m["real_end_s"] - 12.0), 1)
+                            new_end = round(min(sa + dur_w, new_start + 12.0), 1) if (m["real_end_s"] - new_start) < 10.0 else m["real_end_s"]
+                            m["real_start_s"], m["real_end_s"] = new_start, new_end
                 picks.extend(wres)
                 print(json.dumps({"watch_start": round(sa, 1), "requests_today": n, "found": len(wres)}, ensure_ascii=False), flush=True)
             if idx + 1 < len(windows):
@@ -706,8 +711,10 @@ def run_universal(a, end, extra, taste):
     # Pass 2: actually WATCH top 6 candidate windows so Gemini sees face/energy/dead air before judging
     top_windows = []
     for c in candidates[:6]:
-        sa = max(a.start, float(c.get("real_start_s") or c.get("start_s") or 0) - 2.0)
-        sb = min(end, float(c.get("real_end_s") or c.get("end_s") or sa + 18) + 2.0)
+        c_s = c["real_start_s"] if c.get("real_start_s") is not None else (c.get("start_s") or 0)
+        c_e = c["real_end_s"] if c.get("real_end_s") is not None else (c.get("end_s") or (float(c_s) + 18))
+        sa = max(a.start, float(c_s) - 2.0)
+        sb = min(end, float(c_e) + 2.0)
         top_windows.append((sa, max(12.0, min(35.0, sb - sa))))
     if top_windows:
         watched, w_req = watch_windows(a.video, top_windows, extra, mode="auto")

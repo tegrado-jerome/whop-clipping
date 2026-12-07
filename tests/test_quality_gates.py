@@ -164,6 +164,14 @@ def main():
     clines = ed.caption_lines(glitched, [(0.0, 10.0)], 1, 10.0, exact=True)
     check(len(clines) == 1 and (clines[0]["end"] - clines[0]["start"]) <= 1.25, "caption_lines caps glitched single-word hold <= 1.2s")
 
+    # 6. Regression tests from 22-run stress test:
+    # (a) 0.0 start_s never treated as falsy null in dedupe/judge
+    zero_dedup = gw.dedupe_candidates([{"real_start_s": 0.0, "real_end_s": 12.0, "score": 9.0, "quote": "start at zero"}])
+    check(len(zero_dedup) == 1 and zero_dedup[0]["real_start_s"] == 0.0, "0.0 real_start_s preserved (never falsy null)")
+    # (b) make_plan never puts two SFX on the same beat (<0.35s apart)
+    sfx_times = sorted(s["time"] for s in built_plan.get("sfx") or [])
+    check(all(b - a >= 0.35 for a, b in zip(sfx_times, sfx_times[1:])), "make_plan has zero SFX beat collisions (<0.35s)")
+
     print("\nPASS: all quality gates verified (universal signal routing, music presets, multilingual watch, strict judge, plan_edit, make_clip)")
 
 

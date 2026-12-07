@@ -456,10 +456,12 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
             if not last:
                 sfx.append({"time": round(w["s"], 2), "file": SFX["hit"], "sync_word": w["w"], "position": "on", "max_s": 0.5,
                             "loudness": "soft", "why": f"the punch-in on the key word '{w['w']}'"})
-        if keys:  # the thud on the last line's key word (the payoff)
+        if keys:  # the thud on the last line's key word (the payoff) — skip if another SFX already sits on this beat
             w = keys[-1]
-            sfx.append({"time": round(w["s"], 2), "file": SFX["thud"], "sync_word": w["w"], "position": "on", "max_s": 0.8,
-                        "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
+            t_thud = round(w["s"], 2)
+            if not any(abs(s["time"] - t_thud) < 0.35 for s in sfx):
+                sfx.append({"time": t_thud, "file": SFX["thud"], "sync_word": w["w"], "position": "on", "max_s": 0.8,
+                            "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
         keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
         plan["events"], plan["sfx"] = events, sfx
         if not plan["broll_optional"]:
