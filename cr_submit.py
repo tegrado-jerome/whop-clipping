@@ -64,7 +64,7 @@ def check_page(page, campaign_page=False):
     text = page.inner_text("body")[:20000]
     if STOP_WORDS.search(text):
         raise Blocked("the page shows a CAPTCHA / unusual-activity check")
-    if re.search(r"/(login|sign-?in|auth)", page.url):
+    if re.search(r"/(login|sign-?in|auth)(?:[/?#]|$)", page.url):
         raise Blocked("not signed in: run `python browser.py signin` and sign in once")
     if campaign_page and not re.search(r"submit clip", text, re.I):
         why = "not joined to this campaign (it shows Join Campaign)" if re.search(r"join campaign", text, re.I) else "no Submit clip button"
@@ -139,13 +139,22 @@ def submit_once(page, url, link):
 def verify(page, link):
     pause(2, 5)
     page.goto(SUBMISSIONS_URL, wait_until="domcontentloaded")
+    try:
+        page.wait_for_selector("a[href]", timeout=15000)
+    except Exception:
+        pass
     pause(2, 4)
     check_page(page)
     from campaign import _norm_url
     key = _norm_url(link)
+    vid_m = re.search(r"(?:shorts/|v=|youtu\.be/|reel/|video/)([A-Za-z0-9_-]{8,})", link)
+    vid_id = vid_m.group(1) if vid_m else ""
     urls = page.locator("a[href]").evaluate_all("(links) => links.map(link => link.href)")
-    urls.extend(re.findall(r"https?://[^\s<>\"]+", page.inner_text("body")))
-    return any(_norm_url(url) == key for url in urls)
+    body = page.inner_text("body")
+    urls.extend(re.findall(r"https?://[^\s<>\"]+", body))
+    if any(_norm_url(url) == key for url in urls):
+        return True
+    return bool(vid_id and (vid_id in body or any(vid_id in u for u in urls)))
 
 
 def submit(campaign, link, dry_run=False):
