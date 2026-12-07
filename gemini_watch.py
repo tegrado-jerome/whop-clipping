@@ -197,26 +197,30 @@ _WHISPER = {}
 
 
 def whisper_spec(lang="auto"):
-    """Pick Whisper model + language arg: 'en' -> small.en (fastest), 'auto'/other -> multilingual small."""
+    """Pick Whisper model + language arg: 'en' -> base.en (3.5x faster on CPU for scouting), 'auto'/other -> multilingual small."""
     code = (lang or "auto").strip().lower()
     if code == "en":
-        return "small.en", "en"
+        return "base.en", "en"
     if code == "auto":
         return "small", None
     return "small", code
 
 
-def transcript(chunk_path, model_size=None, lang="auto"):
+def transcript(chunk_path, model_size=None, lang="auto", audio_f32=None):
     """Local Whisper words with times for this chunk (multilingual-safe, no key, no VPN)."""
     import numpy as np
     from faster_whisper import WhisperModel
     auto_model, lang_arg = whisper_spec(lang)
     msize = model_size or auto_model
     if msize not in _WHISPER:
-        _WHISPER[msize] = WhisperModel(msize, device="cpu", compute_type="int8", cpu_threads=4)
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", chunk_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-                         capture_output=True, check=True).stdout
-    segs, _ = _WHISPER[msize].transcribe(np.frombuffer(raw, np.float32), language=lang_arg, word_timestamps=True)
+        threads = min(12, max(4, os.cpu_count() or 4))
+        _WHISPER[msize] = WhisperModel(msize, device="cpu", compute_type="int8", cpu_threads=threads)
+    if audio_f32 is None:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", chunk_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        audio_f32 = np.frombuffer(raw, np.float32)
+    segs, _ = _WHISPER[msize].transcribe(audio_f32, language=lang_arg, word_timestamps=True,
+                                         beam_size=1, vad_filter=True)
     words = []
     for sg in segs:
         for w in sg.words or []:
@@ -236,16 +240,19 @@ def transcript(chunk_path, model_size=None, lang="auto"):
     return words
 
 
-def librosa_spikes(video_path, start=0.0, end=0.0):
-    """Return sorted timestamps (seconds) where vocal energy/laughter spikes above 1.8x median."""
+def librosa_spikes(video_path, start=0.0, end=0.0, audio_f32=None):
+    """Return sorted timestamps (seconds) where vocal energy/laughter spikes above 1.85x median."""
     try:
         import librosa, numpy as np
-        cmd = ["ffmpeg", "-v", "error", "-ss", str(start)]
-        if end > start:
-            cmd += ["-t", str(end - start)]
-        cmd += ["-i", video_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
-        raw = subprocess.run(cmd, capture_output=True, check=True).stdout
-        y = np.frombuffer(raw, np.float32)
+        if audio_f32 is None:
+            cmd = ["ffmpeg", "-v", "error", "-ss", str(start)]
+            if end > start:
+                cmd += ["-t", str(end - start)]
+            cmd += ["-i", video_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+            raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+            y = np.frombuffer(raw, np.float32)
+        else:
+            y = audio_f32
         if len(y) < 16000:
             return []
         rms = librosa.feature.rms(y=y, frame_length=2048, hop_length=8000)[0]  # 0.5s hop
@@ -284,7 +291,8 @@ def detect_scenes(video_path, start=0.0, end=0.0):
 
 
 def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0, lang="auto"):
-    """Transcribe local video once (multilingual small or small.en + librosa spikes) and cache .json + captions .md."""
+    """Transcribe local video once (base.en or multilingual small + librosa spikes) and cache .json + captions .md."""
+    import numpy as np
     src = Path(video_path).resolve()
     st = src.stat()
     msize, _ = whisper_spec(lang)
@@ -295,17 +303,34 @@ def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0, lang=
     if cjson.is_file():
         return json.loads(cjson.read_text(encoding="utf-8"))
 
+    # Fast-path: reuse any existing cached superset transcript of the exact same video file
+    eff_end = float(end) if end > start else 0.0
+    for cand in sorted(cache_dir.glob(f"{src.stem[:30]}_*.json"), key=lambda p: p.stat().st_size, reverse=True):
+        try:
+            d = json.loads(cand.read_text(encoding="utf-8"))
+            if d.get("video") != str(src):
+                continue
+            d_start, d_end = float(d.get("start", 0.0)), float(d.get("end", 0.0))
+            if d_start <= start + 0.5 and (eff_end > 0 and (d_end == 0.0 or d_end >= eff_end - 0.5)):
+                sub_words = [w for w in d.get("words", []) if w[1] >= start - 0.1 and (eff_end == 0.0 or w[2] <= eff_end + 0.5)]
+                sub_spikes = [s for s in d.get("spikes", []) if s >= start and (eff_end == 0.0 or s <= eff_end)]
+                sub_lines = [ln for ln in d.get("lines", []) if ln[0] >= start - 0.5 and (eff_end == 0.0 or ln[0] <= eff_end + 0.5)]
+                if sub_words:
+                    print(f"Reusing cached transcript slice {src.name} ({start:.0f}-{eff_end:.0f}s) from {cand.name}", file=sys.stderr, flush=True)
+                    return {"video": str(src), "start": start, "end": eff_end, "words": sub_words, "spikes": sub_spikes, "lines": sub_lines}
+        except Exception:
+            continue
+
     print(f"Transcribing {src.name} locally ({msize}, lang={lang} + librosa spikes)...", file=sys.stderr, flush=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        wav = os.path.join(tmp, "audio.wav")
-        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start)]
-        if end > start:
-            cmd += ["-t", str(end - start)]
-        cmd += ["-i", str(src), "-vn", "-ac", "1", "-ar", "16000", wav]
-        subprocess.run(cmd, check=True)
-        words_raw = transcript(wav, model_size=msize, lang=lang)
+    cmd = ["ffmpeg", "-v", "error", "-ss", str(start)]
+    if end > start:
+        cmd += ["-t", str(end - start)]
+    cmd += ["-i", str(src), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+    audio_f32 = np.frombuffer(raw, np.float32)
+    words_raw = transcript(None, model_size=msize, lang=lang, audio_f32=audio_f32)
     words = [(w[0], round(w[1] + start, 2), round(w[2] + start, 2), w[3]) for w in words_raw]
-    spikes = librosa_spikes(str(src), start=start, end=end)
+    spikes = librosa_spikes(str(src), start=start, end=end, audio_f32=audio_f32)
 
     # Group words into ~5s utterance lines for topic_scan + LLM scouting
     lines = []

@@ -864,7 +864,7 @@ def finish_mp4(mp4, linear=False, fade_s=0.0, song=None):
         kbps = int((MAX_UPLOAD_MB - 1) * 8e3 / dur - 200)
         log = mp4.with_name(mp4.stem + "_2pass")
         for n, out in ((1, "NUL" if os.name == "nt" else "/dev/null"), (2, str(tmp))):
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "libx264", "-preset", "slow", "-b:v",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "libx264", "-preset", "medium", "-b:v",
                             f"{kbps}k", "-pass", str(n), "-passlogfile", str(log), "-pix_fmt", "yuv420p",
                             *(["-an", "-f", "mp4"] if n == 1 else ["-c:a", "copy", "-movflags", "+faststart"]), out], check=True)
         tmp.replace(mp4)
@@ -1278,16 +1278,27 @@ def broll_check(events, length, rules):
 
 
 def logo_png(folder, logo):
-    """The frame see-through with the logo at its place: plan logo_badge {file, left, top, width} as frame fractions
-    (default top-left inside the picture band, under the hook: left 0.035, top 0.195, width 0.18)."""
-    from PIL import Image
+    """The frame see-through with the logo at its place: plan logo_badge {file, left, top, width, shadow} as frame fractions
+    (default top-left inside the picture band, under the hook: left 0.04, top 0.205, width 0.26, shadow True)."""
+    from PIL import Image, ImageFilter
     out = folder / "logo_badge.png"
     folder.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     mark = Image.open(logo["file"]).convert("RGBA")
-    w = max(8, round(float(logo.get("width", 0.18)) * W))
+    w = max(8, round(float(logo.get("width", 0.24)) * W))
     mark = mark.resize((w, max(1, round(w * mark.height / mark.width))), Image.LANCZOS)
-    img.alpha_composite(mark, (round(float(logo.get("left", 0.035)) * W), round(float(logo.get("top", 0.195)) * H)))
+    x = round(float(logo.get("left", 0.04)) * W)
+    y = round(float(logo.get("top", 0.205)) * H)
+    if logo.get("shadow", True):
+        alpha = mark.getchannel("A")
+        sh = Image.new("RGBA", mark.size, (0, 0, 0, 175))
+        sh.putalpha(alpha.point(lambda a: int(a * 0.72)))
+        pad = 12
+        sh_canvas = Image.new("RGBA", (mark.width + pad * 2, mark.height + pad * 2), (0, 0, 0, 0))
+        sh_canvas.paste(sh, (pad, pad))
+        sh_canvas = sh_canvas.filter(ImageFilter.GaussianBlur(radius=4))
+        img.alpha_composite(sh_canvas, (max(0, x - pad + 2), max(0, y - pad + 3)))
+    img.alpha_composite(mark, (x, y))
     img.save(out)
     return out
 

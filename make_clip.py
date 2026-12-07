@@ -206,10 +206,14 @@ def fit_card(path):
 
 
 def hook_colours(hook, name):
-    names = {key(x) for x in name.split()} | {key(x) + "'s" for x in name.split()}
+    names = {key(x) for x in (name or "").split() if key(x)} | {key(x) + "'s" for x in (name or "").split() if key(x)}
     toks = [strip_emoji(t) for t in hook.replace(" / ", " ").split()]
     blue = [t for t in toks if key(t) in names]
-    red = [t for t in toks if key(t) and key(t) not in STOP and key(t) not in names][-2:]
+    if not blue:
+        # Universal dual-color hook fallback: highlight proper nouns / star names (mid-sentence capitalized words) in cyan/blue
+        blue = [t for i, t in enumerate(toks) if i > 0 and t and t[0].isupper() and key(t) not in STOP][:2]
+    blue_keys = {key(t) for t in blue}
+    red = [t for t in toks if key(t) and key(t) not in STOP and key(t) not in blue_keys][-2:]
     return red, blue
 
 
@@ -467,15 +471,35 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
                             "loudness": "medium", "why": f"the payoff lands on '{w['w']}' (thud on the last line's key word)"})
         keys = keys + sorted(mid, key=lambda w: -len(key(w["w"])))  # more candidates for the density tuner
         plan["events"], plan["sfx"] = events, sfx
+        plan["caption_y"] = 0.14  # below chin, above YT Shorts bottom UI (avoids FRAMING CHECK face overlap)
+        raw_dur = float(c.get("dur") or 0.0)
+        if 0 < raw_dur <= 14.5:
+            plan["cut_pauses_over_s"] = 0.50  # cut thinking pauses (>0.5s) while keeping natural rhythm
         if not plan["broll_optional"]:
             tune_density(plan, c, keys, notes)
-        notes.append(f"adaptive pacing=fast_talk ({wps} w/s): 1-word synced captions, subtle zooms + SFX")
-    logo = campaign / "resource-materials" / "brand-assets" / "logo.png"
+        elif len(plan["sfx"]) < 3:
+            # Even with B-roll off, keep crisp viral audio rhythm (at least 3 intentional hits on key words)
+            for w in keys:
+                if len(plan["sfx"]) >= 3:
+                    break
+                tw = round(w["s"], 2)
+                if all(abs(s["time"] - tw) >= 1.5 for s in plan["sfx"]):
+                    plan["sfx"].append({"time": tw, "file": SFX["soft"], "sync_word": w["w"], "position": "on",
+                                        "max_s": 0.5, "loudness": "soft", "why": f"rhythm hit on key word '{w['w']}'"})
+        notes.append(f"adaptive pacing=fast_talk ({wps} w/s): 1-word synced captions below chin, subtle zooms + SFX")
     if any("logo" in x.lower() for x in card.get("on_screen_must_have", [])):
-        if logo.is_file():
-            plan["logo_badge"] = {"file": logo.as_posix()}
+        brand_dir = campaign / "brand"
+        logo_candidates = (
+            sorted(brand_dir.glob("*logo*white*.png")) if brand_dir.is_dir() else []
+        ) + (
+            sorted(brand_dir.glob("*logo*.png")) if brand_dir.is_dir() else []
+        ) + [campaign / "resource-materials" / "brand-assets" / "logo.png"]
+        logo = next((p for p in logo_candidates if p.is_file()), None)
+        if logo is not None:
+            plan["logo_badge"] = {"file": logo.as_posix(), "left": 0.04, "top": 0.205, "width": 0.26, "shadow": True}
+            notes.append(f"brand logo auto-placed: {logo.name} (white/crisp + shadow)")
         else:
-            notes.append("HUMAN: the card wants a logo on screen but resource-materials/brand-assets/logo.png is missing")
+            notes.append("HUMAN: the card wants a logo on screen but no brand/logo*.png or resource-materials/brand-assets/logo.png found")
     plan["title"], plan["caption"] = texts_for(card, hook, script, title_override, source_title)
     if preset["no_music"]:
         plan["no_music"] = True

@@ -49,7 +49,7 @@ def main():
     check("Misdirection" in lib["file"] and lib["start_s"] == 16.0, "audio-library track resolves beat_start_s from music.json")
 
     # 2. gemini_watch: multilingual whisper spec + strict Python Anti-Jail tier + dedup
-    check(gw.whisper_spec("en") == ("small.en", "en"), "lang=en uses fast small.en")
+    check(gw.whisper_spec("en") == ("base.en", "en"), "lang=en uses ultra-fast base.en")
     check(gw.whisper_spec("auto") == ("small", None), "lang=auto uses multilingual small")
     check(gw.whisper_spec("fr") == ("small", "fr"), "lang=fr uses multilingual small with language='fr'")
 
@@ -79,6 +79,7 @@ def main():
             "--music", "memory-reboot",
             "--highlight-words", "calm,memory,take",
             "--reframe-set", "0-3.36:0.62:1.0;3.36-8.0:0.34:1.18:-0.04",
+            "--logo", "aspire-ishowspeed/brand/aspire-logo-white.png:0.04:0.205:0.26",
             "--no-broll",
             "--clean-look",
         ])
@@ -88,6 +89,7 @@ def main():
         check("\\n" not in c["hook_text"] and "\\n" not in c["title"], "literal \\n stripped from hook and title")
         check(c["preview_song"]["start_s"] == 145.0, "plan_edit --music memory-reboot sets 145.0s drop")
         check(c["highlight_words"] == ["calm", "memory", "take"], "--highlight-words alias works")
+        check(c["logo_badge"]["width"] == 0.26 and c["logo_badge"]["shadow"] is True, "plan_edit --logo sets crisp logo_badge")
         check(len(c["reframe"]) == 2 and c["reframe"][1]["subject_x"] == 0.34 and c["reframe"][1]["offset_y"] == -0.04,
               "--reframe-set replaces reframe segments cleanly")
         check(not any(e.get("type") == "cutaway_video" for e in c["events"]), "--no-broll removes all cutaway_video")

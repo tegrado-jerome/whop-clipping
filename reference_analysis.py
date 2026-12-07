@@ -283,9 +283,10 @@ def _transcribe_audio(audio, hints, align, model):
     if "_whisper_models" not in globals():
         _whisper_models = {}
     if model not in _whisper_models:
-        _whisper_models[model] = WhisperModel(model, device="cpu", compute_type="int8")
+        threads = min(12, max(4, os.cpu_count() or 4))
+        _whisper_models[model] = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=threads)
     _whisper = _whisper_models[model]
-    segments, info = _whisper.transcribe(audio, word_timestamps=True, vad_filter=True,
+    segments, info = _whisper.transcribe(audio, word_timestamps=True, vad_filter=True, beam_size=2,
                                          hotwords=" ".join(hints) if hints else None)
     detected_lang = getattr(info, "language", "en") or "en"
     words = []

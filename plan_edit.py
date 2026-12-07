@@ -457,6 +457,28 @@ def patch_plan(plan, a):
             tag = f" [preset:{resolved['preset']}]" if resolved.get("preset") else ""
             changes.append(f"preview_song -> {song_path} (start={ps['start_s']}s){tag}")
 
+    if a.logo is not None:
+        parts = a.logo.split(":")
+        # Handle Windows drive paths like C:\foo\bar.png:0.04:0.205:0.26
+        if len(parts) >= 2 and len(parts[0]) == 1 and parts[0].isalpha():
+            fpath = parts[0] + ":" + parts[1]
+            rest = parts[2:]
+        else:
+            fpath = parts[0]
+            rest = parts[1:]
+        lb = dict(c.get("logo_badge") or {})
+        if fpath:
+            lb["file"] = Path(fpath).resolve().as_posix()
+        if len(rest) >= 1 and rest[0]:
+            lb["left"] = float(rest[0])
+        if len(rest) >= 2 and rest[1]:
+            lb["top"] = float(rest[1])
+        if len(rest) >= 3 and rest[2]:
+            lb["width"] = float(rest[2])
+        lb.setdefault("shadow", True)
+        c["logo_badge"] = lb
+        changes.append(f"logo_badge -> {Path(lb['file']).name} (left={lb.get('left', 0.04)}, top={lb.get('top', 0.205)}, width={lb.get('width', 0.26)})")
+
     for flag, key in [
         (a.hook_y, "hook_y"), (a.caption_y, "caption_y"),
         (a.hook_size, "hook_size"), (a.caption_size, "caption_size"),
@@ -565,6 +587,7 @@ def build_parser():
     ap.add_argument("--hook-highlight2", action="append", default=[], help="Secondary colored hook word(s), comma-separated or repeatable")
     ap.add_argument("--zoom-punch", action="append", default=[], help="Add zoom_punch: TIME[:WORD[:DUR[:SCALE]]] (repeatable)")
     ap.add_argument("--emoji-popup", action="append", default=[], help="Add emoji_popup: TIME:EMOJI[:WORD[:DUR]] (repeatable)")
+    ap.add_argument("--logo", help="Set logo_badge: FILE[:LEFT:TOP:WIDTH] (e.g. aspire-ishowspeed/brand/aspire-logo-white.png:0.04:0.205:0.26)")
     ap.add_argument("--clean-look", action="store_true", help="Apply clean Epiphany look (sharpen=1.0, vivid_colour=0, denoise=False, no music hush)")
     ap.add_argument("--fill-sfx", action="store_true", help="Fill silent SFX gaps (>2.4s) with soft rhythm hits")
     ap.add_argument("--autofix", nargs=2, metavar=("CAMPAIGN", "CLIP"),
