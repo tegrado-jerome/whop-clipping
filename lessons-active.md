@@ -8,3 +8,4 @@
 - For Instagram Browser MCP uploads, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
 - Keep replies short and plain English; never make the owner type commands.
 - Always match trending clipper music to the clip's mood and start at the song's iconic viral drop (e.g. Memory Reboot for deep/emotional moods).
+- Always use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`) when committing and pushing.
