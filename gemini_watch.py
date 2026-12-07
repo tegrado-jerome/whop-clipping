@@ -30,7 +30,7 @@ REVIEW_PROMPT = (
     "(3) caption timing/readability; (4) music/audio balance. {ask}"
 )
 UNIVERSAL_WATCH_PROMPT = (
-    "You are watching and listening to this video chunk (ANY niche, ANY language). "
+    "You are watching and listening to this video chunk (ANY niche, ANY language — English, French, Spanish, etc.; NEVER skip a strong moment just because it is non-English). "
     "Find up to 5 genuinely scroll-stopping moments (10-16s, or up to 40s only for a complete comedy bit with laughs) "
     "that a cold stranger with ZERO context would stop scrolling for at 0.0s:\n"
     "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/skill, awkward truth, or hilarious payoff.\n"
@@ -74,7 +74,7 @@ JUDGE_PROMPT = (
     "3) Emotion / Comment Trigger: Makes strangers argue, laugh, gasp, vote, or comment 'so real'.\n"
     "4) Tight Micro-Arc & Taste Anchor: Complete setup -> payoff in 10-16s (or 30-45s complete stand-up bit). Never penalize visual/action/acting clips for having little dialogue.\n"
     "Proven winners for taste calibration:\n{taste}\n\n"
-    "500M-VIEW HOOK RULE (CRITICAL): NEVER write bland generic hooks ('Can this simple product...', 'What happens when...', 'Why he said this...'). "
+    "500M-VIEW HOOK RULE (CRITICAL): Judge the ACTUAL video/spoken moment itself — NEVER drop a great visual or emotional moment just because the scout's draft hook was bland; REWRITE the hook instead! "
     "Rewrite every kept hook into ONE of these 4 proven scroll-stopper shapes (5-9 words + 1 emoji, in the video's language, NO **):\n"
     "  (1) Direct Vote/Debate ('Would you let your barber do this? 👀')\n"
     "  (2) Named Superlative ('Hunter Schafer's saddest scene ever 💔')\n"
@@ -593,6 +593,11 @@ def run_movie(a, end, extra, taste):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
+                    # Visual/hybrid reveals often get tagged as just the final 4-6s payoff; pad start earlier to ~12s to include BEFORE setup
+                    if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
+                        span = m["real_end_s"] - m["real_start_s"]
+                        if 2.0 <= span < 10.0:
+                            m["real_start_s"] = round(max(sa, m["real_end_s"] - 12.0), 1)
                     verified_picks.append(m)
             time.sleep(2)
     judged = judge_moments(verified_picks, taste, "movie")
@@ -624,6 +629,11 @@ def watch_windows(video_path, windows, extra, mode="auto"):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
+                    # Visual/hybrid reveals often get tagged as just the final 4-6s payoff; pad start earlier to ~12s to include BEFORE setup
+                    if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
+                        span = m["real_end_s"] - m["real_start_s"]
+                        if 2.0 <= span < 10.0:
+                            m["real_start_s"] = round(max(sa, m["real_end_s"] - 12.0), 1)
                 picks.extend(wres)
                 print(json.dumps({"watch_start": round(sa, 1), "requests_today": n, "found": len(wres)}, ensure_ascii=False), flush=True)
             if idx + 1 < len(windows):
