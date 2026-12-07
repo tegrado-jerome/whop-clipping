@@ -143,6 +143,10 @@ def transcripts(campaign, specs, t0):
     for s in specs:
         if s.startswith("http"):
             files.append(fm.caption_file(s, out_dir) or fm.fail(f"No captions for {s}"))
+        elif Path(s).suffix.lower() in VIDEO_EXT and Path(s).is_file():
+            import gemini_watch
+            gemini_watch.cached_local_transcript(s, campaign=campaign.name)
+            files.append(out_dir / f"{Path(s).stem}.md")
         else:
             p = Path(s) if Path(s).is_absolute() else (campaign / s if (campaign / s).is_file() else Path.cwd() / s)
             files.append(p if p.is_file() else fm.fail(f"No such captions file: {s}"))
@@ -804,6 +808,11 @@ def main():
     creator = (campaign / "creator.md").read_text(encoding="utf-8") if (campaign / "creator.md").is_file() else "host + guest"
     made = already_made(campaign) + args.avoid
     method = METHOD.read_text(encoding="utf-8")
+    taste_path = ROOT / "my-taste.md"
+    if taste_path.is_file():
+        method += "\n\nOWNER TASTE & ANTI-JAIL RULES (prioritize 11-14s high-comment moments):\n" + "\n".join(
+            taste_path.read_text(encoding="utf-8", errors="replace").splitlines()[:40]
+        )
     if args.moments:
         watched = [verified_windows(path, docs) for path in args.moments]
         docs = [doc for _, limited, _, _ in watched for doc in limited if doc[3]]

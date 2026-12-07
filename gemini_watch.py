@@ -1,50 +1,67 @@
-"""Find viral-moment candidates by letting Gemini 3.5 Flash Lite WATCH + LISTEN to a video.
+"""Find viral-moment candidates using niche-aware local-file + Gemini pipelines anchored to my-taste.md.
 
-Owner's own free-tier key (secrets/gemini_key.txt). Free limit: 500 requests/day, 15/min.
-Gemini scouts candidates. For dialogue, topic_scan checks the script and aligns it to the source.
-The active editor checks the footage before offering a pick.
+Modes (--mode):
+  podcast : Local faster-whisper small.en transcript + librosa [SPIKE] markers in 9-min chunks -> Anti-Jail Judge
+  comedy  : Same spoken+spike pipeline tuned for taboo/awkward/laugh stand-up & banter (11-16s or 30-45s bits)
+  movie   : PySceneDetect scene boundaries + transcript -> Pass 1 text scout -> Pass 2 2fps MEDIUM watch on top scenes
+  visual  : PySceneDetect + 4-min chunks at 2fps MEDIUM -> Anti-Jail Judge (montages, barber, action)
 
-  python gemini_watch.py <video> [--start S] [--end E] [--chunk 480] [--ask "extra focus"]
-
-Long videos are cut into chunks (default 35 min = 1 request for most episodes), shrunk to 360p, sent one by one
-(spaced out, daily counter in secrets/gemini_usage.json, stops at 450/day).
-Prints JSON lines: video time in seconds, quote, famous name, why.
+Owner's free-tier key (secrets/gemini_key.txt). Free limit: 500 requests/day, stops at 450/day.
 """
-import argparse, base64, json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import argparse, base64, hashlib, json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KEY = os.path.join(ROOT, "secrets", "gemini_key.txt")
 USAGE = os.path.join(ROOT, "secrets", "gemini_usage.json")
+TASTE_FILE = os.path.join(ROOT, "my-taste.md")
 MODEL = os.environ.get("GEMINI_WATCH_MODEL", "gemini-3.5-flash-lite")
 MODELS = list(dict.fromkeys([MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
 DAILY_STOP = 450
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 RETRY_WAITS = (5, 15, 30)
+
 REVIEW_PROMPT = (
     "Watch and listen to this edited Short clip carefully. Give concise, practical edit feedback with exact MM:SS timestamps: "
     "(1) dead air, awkward pauses, or weak parts to cut; (2) speaker framing/crop issues; "
     "(3) caption timing/readability; (4) music/audio balance. {ask}"
 )
 VISUAL_PROMPT = (
-    "You watch and listen to this video chunk. Find up to 4 visually compelling moments for a 10-25 s vertical Short "
-    "(montages, transformations, strong facial acting, reactions, or action — dialogue is optional). {ask} "
-    "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS counted from the START OF THIS CHUNK), "
+    "You watch and listen to this video chunk (mode={mode}). Find up to 5 visually compelling moments for an 11-16 s vertical Short "
+    "(transformations, 'Would you...?' visual debates, strong facial acting, reactions, or insane action payoff). {ask} "
+    "Skip boring intros or weak setups. Return fewer or zero if nothing is genuinely scroll-stopping. "
+    "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS from START OF THIS CHUNK), "
     "quote (spoken words if any, or short visual description), famous (person/brand shown), "
-    "question (hook idea in one line), shape (visual), why (one short line), score (1-10)."
+    "question (bold 5-9 word hook idea, no answer given away), shape (visual), why (one short line), score (1-10)."
 )
-PROMPT = (
-    "You watch and listen to this video chunk (a piece of a longer video). "
-    "Find up to 4 moments for a 11-21 s vertical Short, using this method: TOPIC FIRST = the public's question "
-    "about a famous name, brand or show said in the video (not just a funny anecdote, never a name glued onto a general point). "
-    "Shapes: Question then Answer; mini story (who, rise, peak, twist); Then, Now, Prediction. "
-    "Line 1 must say the famous name plus an action or the question out loud, with no setup needed. "
-    "The answer or twist comes last and is said once; the proof line stays. Max 2 speakers, about 65 words or less, "
-    "real words in real order. Anyone must get it (any gender, non-fans), no inside lore. "
-    "Skip small talk, setup-only parts, sponsor reads. Return fewer or zero if there is no clear payoff. Do not invent dialogue. Use what you SEE (b-roll chances, reactions, on-screen text) and what you HEAR. {ask} "
-    "Reply ONLY with JSON: a list of objects with keys start and end (MM:SS counted from the START OF THIS CHUNK), "
-    "quote (exact words said, max 25 words), famous (the name/brand), question (the public's question in one line), "
-    "shape (QA, story or then-now), why (one short line), score (1-10)."
+SPOKEN_TEXT_PROMPT = (
+    "You are scouting a {mode} transcript chunk (lines have [SS.s | MM:SS] and [SPIKE] where voice energy/laughter spikes). "
+    "Pull up to 6 RAW high-potential moments (11-15s for podcast, or 11-16s / 30-45s complete joke for comedy). "
+    "Look for: controversial/bold statements, raw celebrity vulnerability, awkward family/relationship truths, absurd stories, "
+    "or strong comment-debate triggers. SKIP boring diaries, career resumes, generic self-help lectures, sponsor reads, and slow setups. "
+    "Host setup MUST be <= 3-4 seconds. {taste} {ask} "
+    "Reply ONLY with JSON list of objects: start_s (number), end_s (number), quote (exact words copied from transcript, max 35 words), "
+    "famous (name/brand or 'relatable POV'), question (bold 5-9 word hook, never spoiling the ending), shape ({mode}), why (one line), score (1-10)."
+)
+MOVIE_SCOUT_PROMPT = (
+    "You are scouting a movie/TV episode broken into numbered SCENES with timestamps and dialogue. "
+    "Find up to 8 candidate scenes (11-25s) with: raw emotional gut-punches, heartbreaking/iconic lines, relatable dating/life awkwardness, "
+    "or mind-blowing visual reveals. SKIP lore-heavy plot exposition strangers wouldn't get. {taste} {ask} "
+    "Reply ONLY with JSON list of objects: start_s (number), end_s (number), quote (exact dialogue or visual note), "
+    "famous (actor/character/movie), question (bold 5-9 word hook), shape (movie), why (one line), score (1-10)."
+)
+JUDGE_PROMPT = (
+    "You are a ruthless YouTube Shorts Anti-Jail Judge. Score each candidate against these 5 gates (0-2 pts each = 10 max):\n"
+    "1) 0.0s Hook: instant shock, bold rule, raw emotion, awkward truth, or visual debate (0 pts if diary/lecture/resume/slow intro).\n"
+    "2) Comment Trigger: strangers will argue, laugh, or say 'so real' (0 pts if no reaction).\n"
+    "3) Host <= 3s & Standalone: zero episode lore needed.\n"
+    "4) Tight Length & Payoff: 11-14s target (or 30-45s stand-up comedy) with complete ending.\n"
+    "5) Proven Taste Match:\n{taste}\n\n"
+    "Be strict—do NOT pad weak clips. Anything < 7.5 is DROP; 7.5-8.4 is tier 'A' (backup); 8.5-10.0 is tier 'S' (banger).\n"
+    "Candidates:\n{candidates}\n\n"
+    "Reply ONLY with JSON list of objects keeping original index `idx` (int), `judge_score` (number 0-10), "
+    "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook + 1 emoji), `judge_reason` (short line)."
 )
 
 
@@ -53,7 +70,6 @@ def pacific_day():
 
 
 def bump_usage(n=1):
-    from pathlib import Path
     from tools_lock import atomic_write, exclusive
     path = Path(USAGE)
     with exclusive(Path(ROOT) / ".cache" / "gemini-usage.lock", wait=True):
@@ -68,6 +84,13 @@ def bump_usage(n=1):
         return u["n"]
 
 
+def load_taste():
+    if not os.path.isfile(TASTE_FILE):
+        return ""
+    lines = Path(TASTE_FILE).read_text(encoding="utf-8", errors="replace").splitlines()
+    return "\n".join(lines[:45])
+
+
 def duration(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                          capture_output=True, text=True).stdout.strip()
@@ -76,12 +99,12 @@ def duration(path):
 
 def cut(path, start, length, out, fps=1):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(start), "-t", str(length), "-i", path,
-                    "-vf", f"scale=-2:360,fps={fps}", "-c:v", "libx264", "-crf", "30", "-preset", "veryfast",
-                    "-c:a", "aac", "-b:a", "32k", "-ac", "1", out], check=True)
+                    "-vf", f"scale=-2:360,fps={fps}", "-c:v", "libx264", "-crf", "28", "-preset", "veryfast",
+                    "-c:a", "aac", "-b:a", "48k", "-ac", "1", out], check=True)
 
 
-def _call_once(parts, model, key, json_mode=True):
-    gen_cfg = {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
+def _call_once(parts, model, key, json_mode=True, media_res="MEDIA_RESOLUTION_LOW"):
+    gen_cfg = {"mediaResolution": media_res}
     if json_mode:
         gen_cfg["responseMimeType"] = "application/json"
     body = {"contents": [{"parts": parts}], "generationConfig": gen_cfg}
@@ -102,9 +125,8 @@ def _call_once(parts, model, key, json_mode=True):
         return {"error": "bad reply"}
 
 
-def call(parts, model=None, json_mode=True):
+def call(parts, model=None, json_mode=True, media_res="MEDIA_RESOLUTION_LOW"):
     """ONE logical Gemini request with model fallback + backoff on transient 429/503 spikes."""
-    from pathlib import Path
     key = (Path(KEY).read_text(encoding="utf-8").strip() if Path(KEY).is_file() else "") or os.getenv("GEMINI_API_KEY", "")
     if not key:
         sys.exit("STOP: configure Gemini before scanning.")
@@ -112,7 +134,7 @@ def call(parts, model=None, json_mode=True):
     res = {"error": "no models"}
     for round_i in range(len(RETRY_WAITS) + 1):
         for m in models:
-            res = _call_once(parts, m, key, json_mode=json_mode)
+            res = _call_once(parts, m, key, json_mode=json_mode, media_res=media_res)
             if not (isinstance(res, dict) and res.get("status") in RETRY_STATUSES):
                 return res
             print(f"{m} returned {res.get('status')}; trying fallback...", file=sys.stderr, flush=True)
@@ -123,19 +145,18 @@ def call(parts, model=None, json_mode=True):
     return res
 
 
-def ask(chunk_path, off, extra, model=None, visual=False, review=False):
+def ask(chunk_path, off, extra, model=None, visual=False, review=False, mode="visual", media_res="MEDIA_RESOLUTION_LOW"):
     data = base64.b64encode(open(chunk_path, "rb").read()).decode()
     if review:
         prompt = REVIEW_PROMPT.format(ask=extra)
-        return call([{"inline_data": {"mime_type": "video/mp4", "data": data}}, {"text": prompt}], model, json_mode=False)
-    tmpl = VISUAL_PROMPT if visual else PROMPT
+        return call([{"inline_data": {"mime_type": "video/mp4", "data": data}}, {"text": prompt}], model, json_mode=False, media_res=media_res)
+    tmpl = VISUAL_PROMPT
     return call([{"inline_data": {"mime_type": "video/mp4", "data": data}},
-                 {"text": tmpl.format(off=int(off), ask=extra)}], model, json_mode=True)
+                 {"text": tmpl.format(off=int(off), ask=extra, mode=mode)}], model, json_mode=True, media_res=media_res)
 
 
 def used_moments_note(campaign):
     """Read already-built/uploaded hooks from <campaign>/status.md so Gemini skips them."""
-    from pathlib import Path
     status = Path(ROOT) / campaign / "status.md"
     if not status.is_file():
         return ""
@@ -152,13 +173,13 @@ def used_moments_note(campaign):
 _WHISPER = None
 
 
-def transcript(chunk_path):
+def transcript(chunk_path, model_size="small.en"):
     """Local Whisper words with times for this chunk (no key, no VPN)."""
     global _WHISPER
     import numpy as np
     from faster_whisper import WhisperModel
     if _WHISPER is None:
-        _WHISPER = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4)
+        _WHISPER = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", chunk_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     segs, _ = _WHISPER.transcribe(np.frombuffer(raw, np.float32), language="en", word_timestamps=True)
@@ -167,8 +188,108 @@ def transcript(chunk_path):
         for w in sg.words or []:
             t = "".join(c for c in w.word.lower() if c.isalnum() or c == "'")
             if t:
-                words.append((t, w.start, w.end))
+                words.append((t, round(w.start, 2), round(w.end, 2), w.word.strip()))
     return words
+
+
+def librosa_spikes(video_path, start=0.0, end=0.0):
+    """Return sorted timestamps (seconds) where vocal energy/laughter spikes above 1.8x median."""
+    try:
+        import librosa, numpy as np
+        cmd = ["ffmpeg", "-v", "error", "-ss", str(start)]
+        if end > start:
+            cmd += ["-t", str(end - start)]
+        cmd += ["-i", video_path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"]
+        raw = subprocess.run(cmd, capture_output=True, check=True).stdout
+        y = np.frombuffer(raw, np.float32)
+        if len(y) < 16000:
+            return []
+        rms = librosa.feature.rms(y=y, frame_length=2048, hop_length=8000)[0]  # 0.5s hop
+        med = float(np.median(rms)) or 1e-6
+        spikes = []
+        last = -10.0
+        for i, val in enumerate(rms):
+            sec = start + i * 0.5
+            if val > med * 1.85 and sec - last >= 6.0:
+                spikes.append(round(sec, 1))
+                last = sec
+        return spikes
+    except Exception:
+        return []
+
+
+def detect_scenes(video_path, start=0.0, end=0.0):
+    """Detect shot boundaries using PySceneDetect (CPU-fast)."""
+    try:
+        from scenedetect import open_video, SceneManager
+        from scenedetect.detectors import ContentDetector
+        video = open_video(str(video_path))
+        sm = SceneManager()
+        sm.add_detector(ContentDetector(threshold=27.0))
+        sm.detect_scenes(video, show_progress=False)
+        out = []
+        for s_t, e_t in sm.get_scene_list():
+            a, b = s_t.get_seconds(), e_t.get_seconds()
+            if end and a > end:
+                break
+            if b >= start:
+                out.append((round(max(a, start), 1), round(min(b, end or b), 1)))
+        return out
+    except Exception:
+        return []
+
+
+def cached_local_transcript(video_path, campaign=None, start=0.0, end=0.0):
+    """Transcribe local video once (small.en + librosa spikes) and cache .json + captions .md."""
+    src = Path(video_path).resolve()
+    st = src.stat()
+    sig = hashlib.sha1(f"{src}:{st.st_size}:{st.st_mtime_ns}:{int(start)}:{int(end)}".encode()).hexdigest()[:12]
+    cache_dir = Path(ROOT) / ".cache" / "transcripts"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cjson = cache_dir / f"{src.stem[:30]}_{sig}.json"
+    if cjson.is_file():
+        return json.loads(cjson.read_text(encoding="utf-8"))
+
+    print(f"Transcribing {src.name} locally (small.en + librosa spikes)...", file=sys.stderr, flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "audio.wav")
+        cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(start)]
+        if end > start:
+            cmd += ["-t", str(end - start)]
+        cmd += ["-i", str(src), "-vn", "-ac", "1", "-ar", "16000", wav]
+        subprocess.run(cmd, check=True)
+        words_raw = transcript(wav, model_size="small.en")
+    words = [(w[0], round(w[1] + start, 2), round(w[2] + start, 2), w[3]) for w in words_raw]
+    spikes = librosa_spikes(str(src), start=start, end=end)
+
+    # Group words into ~5s utterance lines for topic_scan + LLM scouting
+    lines = []
+    cur, cur_s = [], None
+    spike_set = set(spikes)
+    for norm, ws, we, orig in words:
+        if cur_s is None:
+            cur_s = ws
+        cur.append((ws, we, orig))
+        if we - cur_s >= 5.0 or orig.endswith((".", "?", "!")):
+            has_spike = any(cur_s - 1.0 <= sp <= we + 1.0 for sp in spike_set)
+            lines.append({"start": cur_s, "end": we, "spike": has_spike, "text": " ".join(x[2] for x in cur)})
+            cur, cur_s = [], None
+    if cur:
+        lines.append({"start": cur_s, "end": cur[-1][1], "spike": False, "text": " ".join(x[2] for x in cur)})
+
+    data = {"source": str(src), "words": words, "spikes": spikes, "lines": lines}
+    cjson.write_text(json.dumps(data), encoding="utf-8")
+
+    # Also write previews/captions/<stem>.md so topic_scan.py works natively on local files
+    if campaign:
+        cap_dir = Path(ROOT) / campaign / "previews" / "captions"
+        cap_dir.mkdir(parents=True, exist_ok=True)
+        md = cap_dir / f"{src.stem}.md"
+        md_lines = [f"# {src.stem}", str(src), ""]
+        for ln in lines:
+            md_lines.append(f"{ln['start']:.1f}  {ln['text']}")
+        md.write_text("\n".join(md_lines), encoding="utf-8")
+    return data
 
 
 def mmss(x):
@@ -180,6 +301,11 @@ def mmss(x):
     for p in parts:
         sec = sec * 60 + p
     return sec
+
+
+def fmt_mmss(s):
+    s = max(0, int(round(s)))
+    return f"{s // 60:02d}:{s % 60:02d}"
 
 
 def verify(moments, words, off):
@@ -197,17 +323,17 @@ def verify(moments, words, off):
         qs = " ".join(q)
         best, bi = 0.0, 0
         n = len(q)
-        claimed_start = mmss(m.get("start"))
-        claimed_end = mmss(m.get("end"))
+        claimed_start = mmss(m.get("start")) if m.get("start") else m.get("start_s")
+        claimed_end = mmss(m.get("end")) if m.get("end") else m.get("end_s")
         for i in range(0, len(texts) - n + 1):
-            if claimed_start is not None and words[i][1] < claimed_start - 20:
+            if claimed_start is not None and words[i][1] < float(claimed_start) - 25:
                 continue
-            if claimed_end is not None and words[i + n - 1][2] > claimed_end + 20:
+            if claimed_end is not None and words[i + n - 1][2] > float(claimed_end) + 25:
                 break
             r = difflib.SequenceMatcher(None, qs, " ".join(texts[i:i + n])).ratio()
             if r > best:
                 best, bi = r, i
-        m["verified"] = best >= 0.7
+        m["verified"] = best >= 0.68
         m["match"] = round(best, 2)
         if m["verified"]:
             m["real_start_s"] = round(off + words[bi][1], 1)
@@ -215,6 +341,120 @@ def verify(moments, words, off):
             m["real_words"] = " ".join(texts[bi:bi + n])
         out.append(m)
     return out
+
+
+def judge_moments(candidates, taste, mode):
+    """Separate ruthless Anti-Jail Judge pass: ranks Tier S (>=8.5) vs Tier A (7.5-8.4) vs DROP."""
+    if not candidates:
+        return []
+    slim = []
+    for idx, c in enumerate(candidates):
+        slim.append({
+            "idx": idx,
+            "start_s": c.get("real_start_s") or c.get("start_s"),
+            "end_s": c.get("real_end_s") or c.get("end_s"),
+            "famous": c.get("famous", ""),
+            "question": c.get("question", ""),
+            "quote": c.get("real_words") or c.get("quote", ""),
+            "why": c.get("why", ""),
+        })
+    res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
+               json_mode=True)
+    bump_usage()
+    if isinstance(res, list):
+        by_idx = {r.get("idx"): r for r in res if isinstance(r, dict)}
+        for idx, c in enumerate(candidates):
+            j = by_idx.get(idx, {})
+            c["judge_score"] = j.get("judge_score", c.get("score", 0))
+            c["tier"] = j.get("tier", "A" if (c.get("score", 0) or 0) >= 7.5 else "DROP")
+            if j.get("hook"):
+                c["question"] = j["hook"]
+            if j.get("judge_reason"):
+                c["judge_reason"] = j["judge_reason"]
+    candidates.sort(key=lambda x: ({"S": 2, "A": 1}.get(x.get("tier", "A"), 0), float(x.get("judge_score") or x.get("score") or 0)), reverse=True)
+    return [c for c in candidates if c.get("tier") != "DROP"]
+
+
+def run_spoken(a, end, extra, taste, mode):
+    """Transcript-first + librosa spikes in 9-min overlapping chunks -> verify -> Judge."""
+    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end)
+    lines, words = tr["lines"], tr["words"]
+    chunk_s = min(a.chunk, 540.0) if a.chunk == 2100 else a.chunk  # 9-min chunks default
+    candidates, requests = [], 0
+    t = a.start
+    while t < end:
+        w_end = min(end, t + chunk_s)
+        chunk_lines = [ln for ln in lines if ln["end"] >= t and ln["start"] <= w_end]
+        if chunk_lines:
+            txt_block = "\n".join(
+                f"[{ln['start']:.1f}s | {fmt_mmss(ln['start'])}]{' [SPIKE]' if ln['spike'] else ''} {ln['text']}"
+                for ln in chunk_lines
+            )
+            prompt = SPOKEN_TEXT_PROMPT.format(mode=mode, taste=taste, ask=extra) + "\n\nTRANSCRIPT:\n" + txt_block
+            res = call([{"text": prompt}], json_mode=True)
+            n = bump_usage()
+            requests += 1
+            if isinstance(res, list):
+                verified = verify(res, words, 0.0)
+                candidates.extend([m for m in verified if m.get("verified")])
+                print(json.dumps({"chunk_start": t, "requests_today": n, "raw": len(res), "verified": len([m for m in verified if m.get('verified')])}), flush=True)
+        t += max(60.0, chunk_s - 30.0)  # 30s overlap so boundary moments aren't split
+        if t < end:
+            time.sleep(2)
+    judged = judge_moments(candidates, taste, mode)
+    requests += 1 if candidates else 0
+    return judged, requests
+
+
+def run_movie(a, end, extra, taste):
+    """PySceneDetect + Transcript -> Pass 1 text scout -> Pass 2 2fps MEDIUM watch on top scenes."""
+    tr = cached_local_transcript(a.video, campaign=a.campaign, start=a.start, end=end)
+    scenes = detect_scenes(a.video, start=a.start, end=end)
+    if not scenes:
+        scenes = [(round(t, 1), round(min(end, t + 45), 1)) for t in range(int(a.start), int(end), 45)]
+    lines = tr["lines"]
+    scene_lines = []
+    for idx, (sa, sb) in enumerate(scenes, 1):
+        txt = " ".join(ln["text"] for ln in lines if ln["end"] >= sa and ln["start"] <= sb).strip()
+        if txt or (sb - sa >= 4):
+            scene_lines.append(f"SCENE {idx} [{sa:.1f}s-{sb:.1f}s]: {txt or '(visual/action)'}")
+    # Scout in batches of 80 scenes
+    raw_picks, requests = [], 0
+    for i in range(0, len(scene_lines), 80):
+        batch = "\n".join(scene_lines[i:i + 80])
+        res = call([{"text": MOVIE_SCOUT_PROMPT.format(taste=taste, ask=extra) + "\n\nSCENES:\n" + batch}], json_mode=True)
+        bump_usage()
+        requests += 1
+        if isinstance(res, list):
+            raw_picks.extend(res)
+    raw_picks.sort(key=lambda x: float(x.get("score") or 0), reverse=True)
+    # Pass 2: watch top 8 short scenes at 2fps MEDIUM_RES
+    verified_picks = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for idx, p in enumerate(raw_picks[:8]):
+            sa = max(a.start, float(p.get("start_s") or 0) - 3.0)
+            sb = min(end, float(p.get("end_s") or sa + 20) + 3.0)
+            if sb - sa < 8:
+                sb = min(end, sa + 20)
+            clip = os.path.join(tmp, f"s{idx}.mp4")
+            cut(a.video, sa, min(60.0, sb - sa), clip, fps=2)
+            wres = ask(clip, sa, extra, visual=True, mode="movie", media_res="MEDIA_RESOLUTION_MEDIUM")
+            bump_usage()
+            requests += 1
+            if isinstance(wres, list):
+                for m in wres:
+                    m["verified"] = True
+                    m["visual_only"] = True
+                    s0, e0 = mmss(m.get("start")), mmss(m.get("end"))
+                    if s0 is not None:
+                        m["real_start_s"] = round(sa + s0, 1)
+                    if e0 is not None:
+                        m["real_end_s"] = round(sa + e0, 1)
+                    verified_picks.append(m)
+            time.sleep(2)
+    judged = judge_moments(verified_picks, taste, "movie")
+    requests += 1 if verified_picks else 0
+    return judged, requests
 
 
 def main():
@@ -227,33 +467,48 @@ def main():
     a.add_argument("--out", help="save moments and source metadata for topic_scan")
     a.add_argument("--source-url", help="source link for the downloaded video")
     a.add_argument("--campaign", help="campaign folder name to avoid already-used moments in status.md")
-    a.add_argument("--visual", action="store_true", help="visual/montage mode (no Whisper quote requirement)")
+    a.add_argument("--mode", default="auto", choices=["auto", "podcast", "movie", "comedy", "visual"])
+    a.add_argument("--visual", action="store_true", help="visual/montage mode (2fps 4-min chunks)")
     a.add_argument("--review", action="store_true", help="watch a clip and print plain edit feedback (no JSON/Whisper)")
     a = a.parse_args()
+
+    mode = "visual" if a.visual and a.mode == "auto" else ("podcast" if a.mode == "auto" else a.mode)
     end = a.end or duration(a.video)
     extra = a.ask + (used_moments_note(a.campaign) if a.campaign else "")
-    fps = 2 if (a.review and end - a.start <= 180) else 1
-    t = a.start
-    moments, requests = [], 0
-    with tempfile.TemporaryDirectory() as tmp:
-        while t < end:
-            length = min(a.chunk, end - t)
+    taste = load_taste()
+
+    if a.review:
+        with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "c.mp4")
-            cut(a.video, t, length, out, fps=fps)
-            while os.path.getsize(out) > 14_000_000 and length > 120:
-                length /= 2
-                cut(a.video, t, length, out, fps=fps)
-            res = ask(out, t, extra, visual=a.visual, review=a.review)
-            if isinstance(res, dict) and res.get("error"):
-                sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
-            n = bump_usage()
-            requests += 1
-            if a.review:
-                print(res, flush=True)
-            else:
-                if not isinstance(res, list):
+            cut(a.video, a.start, min(180.0, end - a.start), out, fps=2)
+            res = ask(out, a.start, extra, review=True, media_res="MEDIA_RESOLUTION_MEDIUM")
+            bump_usage()
+            print(res, flush=True)
+        return
+
+    if mode in ("podcast", "comedy"):
+        moments, requests = run_spoken(a, end, extra, taste, mode)
+    elif mode == "movie":
+        moments, requests = run_movie(a, end, extra, taste)
+    else:
+        # Visual / montage: 4-min chunks at 2fps MEDIUM_RES
+        chunk_s = min(a.chunk, 240.0) if a.chunk == 2100 else a.chunk
+        t = a.start
+        moments, requests = [], 0
+        with tempfile.TemporaryDirectory() as tmp:
+            while t < end:
+                length = min(chunk_s, end - t)
+                out = os.path.join(tmp, "c.mp4")
+                cut(a.video, t, length, out, fps=2)
+                while os.path.getsize(out) > 14_000_000 and length > 60:
+                    length /= 2
+                    cut(a.video, t, length, out, fps=2)
+                res = ask(out, t, extra, visual=True, mode="visual", media_res="MEDIA_RESOLUTION_MEDIUM")
+                if isinstance(res, dict) and res.get("error"):
                     sys.exit(f"STOP: Gemini scan failed at {t:.0f}s: {res}")
-                if a.visual:
+                n = bump_usage()
+                requests += 1
+                if isinstance(res, list):
                     for m in res:
                         m["verified"] = True
                         m["visual_only"] = True
@@ -262,21 +517,23 @@ def main():
                             m["real_start_s"] = round(t + s0, 1)
                         if e0 is not None:
                             m["real_end_s"] = round(t + e0, 1)
-                else:
-                    res = verify(res, transcript(out), t)
-                moments.extend(res)
-                print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
-            t += length
-            if t < end:
-                time.sleep(5 + (n % 4))
-    if a.out and not a.review:
-        from pathlib import Path
+                    moments.extend(res)
+                    print(json.dumps({"chunk_start": t, "requests_today": n, "moments": res}, ensure_ascii=False), flush=True)
+                t += length
+                if t < end:
+                    time.sleep(3)
+        moments = judge_moments(moments, taste, "visual")
+        requests += 1 if moments else 0
+
+    print(json.dumps({"mode": mode, "total_kept": len(moments), "tier_s": len([m for m in moments if m.get("tier") == "S"]), "moments": moments}, ensure_ascii=False, indent=2), flush=True)
+
+    if a.out:
         from tools_lock import atomic_write
         source = Path(a.video).resolve()
         stat = source.stat()
-        atomic_write(Path(a.out), json.dumps({"source": str(source), "url": a.source_url,
+        atomic_write(Path(a.out), json.dumps({"source": str(source), "url": a.source_url, "mode": mode,
                      "size": stat.st_size, "mtime_ns": stat.st_mtime_ns,
-                     "moments": moments, "requests": requests}, ensure_ascii=False))
+                     "moments": moments, "requests": requests}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
