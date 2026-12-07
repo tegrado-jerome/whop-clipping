@@ -10,7 +10,12 @@ Authorized Chrome profiles: `jeromeclipping01`, `jeromeclipping02`, `jeromeclipp
 2. **Bulk Edit (`make_clip.py` + `plan_edit.py`):** Spawn 1 background subagent per approved pick. Always build via **`make_clip.py`** (never hand-edit raw JSON with cheap models; use `plan_edit.py` for tweaks).
    - **Target:** **11–14s** default (30–45s only for stand-up comedy), **0.0s start**, host <=3s, natural HD look (`sharpen: 1.0`, `vivid_colour: 0`, `denoise: false`, no `reframe[].adjust`), trending music + intentional SFX, **B-roll OFF by default** (only iconic literal proof, never generic stock), and strict 100% A/V sync (no frozen frames or silent-listener splices).
 3. **Pre-review & Review:** Run `strip.py --sound` and visually inspect PNG frames (face framing, captions below chin, hook inside top bar, music, every word synced, no frozen/out-of-sync frames) before opening the latest render. Batch all fixes in one `plan_edit.py` pass.
-4. **Hands-Off Upload & CR Submit:** Check campaign rules once. After owner confirms clip + channel, upload in background: verify US IP + **exact channel name & `/channel/UC...` URL**, put campaign "caption"/tags in **YouTube Title** (clickable `@tags`), keep VPN on 1 min after Publish, then **immediately submit on CR and verify `/c/submissions`** before next upload. For Instagram, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
+4. **Hands-Off Upload & CR Submit (HARD — ONE ATOMIC STEP):** Check live campaign rules first. After owner confirms clip + channel, upload in background:
+   - Verify **US IP** + **exact channel/account name** (and `/channel/UC...` URL on YouTube).
+   - **Follow ALL campaign rules** (logo/watermark, CTA, length, banned items, platform-specific `@tags` and `#hashtags`).
+   - **YouTube Shorts: campaign "caption" = YouTube Title** (put all required `@tags` and `#hashtags` in the **Title** so they are **clickable**, never only in Description).
+   - Keep VPN on 1 min after Publish, then **IMMEDIATELY submit on Content Rewards AND verify `/c/submissions`** (never leave an uploaded clip unsubmitted).
+   - For Instagram Browser MCP uploads, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
 
 ## Continuous Learning (No Prompt Bloat)
 - Keep `AGENTS.md` short. Read [my-taste.md](my-taste.md) for moment finding (auto-updated by `python sync_winners.py`) and [lessons-active.md](lessons-active.md) for temporary guardrails (max 15 lines; move repeat bugs into Python checks/tests, then prune).
