@@ -145,7 +145,7 @@ def _call_once(parts, model, key, json_mode=True, media_res="MEDIA_RESOLUTION_LO
         text = r["candidates"][0]["content"]["parts"][0]["text"]
         return json.loads(text) if json_mode else text
     except Exception:
-        return {"error": "bad reply"}
+        return {"error": "bad reply", "status": 502}
 
 
 def call(parts, model=None, json_mode=True, media_res="MEDIA_RESOLUTION_LOW", models=None):
