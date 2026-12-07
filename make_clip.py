@@ -46,7 +46,10 @@ STEPS = ["align", "cut", "brief", "broll", "plan", "checks", "build", "qa", "rep
 STOP = set("a an the to of and or but so i you he she it we they me my your is are was be am been that this these those "
            "in on at for with as do did does not just like um uh yeah oh okay ok its it's im i'm that's thats you're "
            "we're there's what's he's she's they're them their his her our us there then than what when how why who "
-           "which very really actually can can't could would should will just also all any some one ever here let".split())
+           "which very really actually can can't could would should will just also all any some one ever here let "
+           "le la les un une des du de d' au aux ce cet cette ces mon ma mes ton ta tes son sa ses notre nos leur "
+           "et ou mais donc car ni que qui quoi dont où est sont ont fait dans sur sous par pour avec sans pas plus "
+           "el los las una unos unas del al con por para sin pero como que quien donde esta estan son".split())
 SFX = {"pop": "sfx/videoeditingsfx/ui/pop_sound.mp3", "snap": "sfx/videoeditingsfx/camera-fx/camera_1.mp3",
        "back": ["sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_2.mp3",
                 "sfx/videoeditingsfx/whoosh-transitions/simple_whoosh_1.mp3"],

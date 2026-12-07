@@ -171,6 +171,11 @@ def main():
     # (b) make_plan never puts two SFX on the same beat (<0.35s apart)
     sfx_times = sorted(s["time"] for s in built_plan.get("sfx") or [])
     check(all(b - a >= 0.35 for a, b in zip(sfx_times, sfx_times[1:])), "make_plan has zero SFX beat collisions (<0.35s)")
+    # (c) multilingual hook_colours skips French/Spanish filler stopwords ('du', 'sa', 'le', 'para')
+    fr_hi, _ = mc.hook_colours("Ses chiens ont dévoré le buffet du maire 😂", "test")
+    check(all(w.lower() not in ("ses", "ont", "le", "du") for w in fr_hi), f"French hook_colours skips stopwords (got {fr_hi})")
+    es_hi, _ = mc.hook_colours("Quítate esa gorra para ver el cambio 😳", "test")
+    check(all(w.lower() not in ("para", "el") for w in es_hi), f"Spanish hook_colours skips stopwords (got {es_hi})")
 
     print("\nPASS: all quality gates verified (universal signal routing, music presets, multilingual watch, strict judge, plan_edit, make_clip)")
 
