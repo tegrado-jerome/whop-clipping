@@ -844,6 +844,9 @@ def run_universal(a, end, extra, taste):
 
 
 def main():
+    # Windows pipes can default to a code page that cannot print hooks or quotes.
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     a = argparse.ArgumentParser()
     a.add_argument("video")
     a.add_argument("--start", type=float, default=0)
@@ -897,8 +900,6 @@ def main():
     out_obj = {"mode": mode, "lang": a.lang, **meta, "total_kept": len(moments), "tier_s": tier_s, "tier_a": tier_a, "moments": moments}
     if tier_s == 0:
         out_obj["low_yield_warning"] = "No Tier S (>=8.5) bangers found in this scan — do NOT pad weak picks; scan more footage or use Tier A backups only if asked."
-    print(json.dumps(out_obj, ensure_ascii=False, indent=2), flush=True)
-
     if a.out:
         from tools_lock import atomic_write
         source = Path(a.video).resolve()
@@ -906,6 +907,7 @@ def main():
         atomic_write(Path(a.out), json.dumps({"source": str(source), "url": a.source_url, "mode": mode,
                      "size": stat.st_size, "mtime_ns": stat.st_mtime_ns,
                      "moments": moments, "requests": requests}, ensure_ascii=False, indent=2))
+    print(json.dumps(out_obj, ensure_ascii=False, indent=2), flush=True)
 
 
 if __name__ == "__main__":
