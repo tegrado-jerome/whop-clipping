@@ -31,15 +31,15 @@ REVIEW_PROMPT = (
 )
 UNIVERSAL_WATCH_PROMPT = (
     "You are watching and listening to this video chunk (ANY niche, ANY language — English, French, Spanish, etc.; NEVER skip a strong moment just because it is non-English). "
-    "Find up to 5 genuinely scroll-stopping moments (10-16s for punchlines/visuals/hot takes, OR 20-45s ONLY when every 2-3s escalates in an awkward exchange, stream reaction, stand-up bit, or full emotional story) "
-    "that a cold stranger with ZERO context would stop scrolling for at 0.0s:\n"
-    "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/skill, awkward truth, or hilarious payoff.\n"
-    "- SKIP boring intros, dead silence at 0.0s, cryptic plot/episode lore, career resumes, or generic lectures.\n"
+    "Find up to 6 genuinely scroll-stopping moments (10-16s for punchlines/visuals/hot takes/ability reveals/hype action, OR 20-45s ONLY when every 2-3s escalates in an awkward exchange, stream reaction, stand-up bit, or full emotional story) "
+    "that stop the scroll at 0.0s:\n"
+    "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/ability/skill showcase, mythic/cosmetic reveal, awkward truth, or hilarious payoff.\n"
+    "- SKIP boring intros, dead silence at 0.0s, title/date/end cards, cryptic plot/episode lore, career resumes, or generic lectures.\n"
     "- Return fewer or zero if nothing is truly scroll-stopping. {ask}\n"
     "Reply ONLY with a JSON list of objects: start and end (MM:SS from START OF THIS CHUNK), "
-    "quote (exact spoken words if spoken, or short visual description if visual), "
-    "famous (person/actor/brand shown or 'relatable POV'), "
-    "question (bold 5-9 word hook in the video's language, NO plot jargon, NO markdown **, never spoiling the ending), "
+    "quote (exact spoken words if spoken, or vivid visual description of what happens on screen if visual), "
+    "famous (person/actor/hero/game/brand shown or 'relatable POV'), "
+    "question (bold 5-9 word hook in the video's language, NO plot lore, NO markdown **, never spoiling the ending), "
     "shape ('spoken', 'visual', or 'hybrid'), why (one short line), score (1-10)."
 )
 VISUAL_PROMPT = UNIVERSAL_WATCH_PROMPT
@@ -69,10 +69,11 @@ JUDGE_PROMPT = (
     "Evaluate every candidate through 3 lenses: (1) Cold Stranger with 0 context whose thumb is ready to swipe at 0.5s, "
     "(2) Million-View Viral Clipper Critic (70%+ stayed, 105%+ APV, high comments), (3) Strict Owner who kills mid/padded clips.\n\n"
     "Score 0-10 on the 4 universal laws of human attention:\n"
-    "1) 0.0s Pattern Interrupt: Frame 1 / word 1 stops the thumb (shock, raw emotion, bold claim, awkward truth, or instant visual curiosity/reveal). 0 pts if slow intro, dead staring, diary, or lecture.\n"
-    "2) Zero-Lore Standalone: A stranger with ZERO episode/plot/creator context understands and cares immediately. INSTANT DROP (<6.5) if cryptic lore, character names, or insider jargon is needed.\n"
-    "3) Emotion / Comment Trigger: Makes strangers argue, laugh, gasp, vote, or comment 'so real'.\n"
-    "4) Tight Micro-Arc & Taste Anchor: Cut at the exact payoff — 10-16s for punchlines/visual reveals/hot takes (never pad a 12s point to 35s), OR 20-45s ONLY if every 2-3s escalates (awkward exchange, stream chaos, stand-up bit, or full emotional arc). Never penalize visual/action/acting clips for having little dialogue.\n"
+    "1) 0.0s Pattern Interrupt: Frame 1 / word 1 stops the thumb (shock, raw emotion, bold claim, awkward truth, insane action/ability, or instant visual curiosity/reveal). 0 pts if slow intro, title/date card, dead staring, diary, or lecture.\n"
+    "2) Standalone Hook (Niche-Aware): A viewer understands and cares immediately with ZERO episode/plot lore. For visual/gaming/trailer/product clips (`shape`: 'visual' or 'hybrid'), DO NOT penalize for lacking a real human talking head or for naming the game/hero/skin/product — judge on visual hype, action/reveal payoff, and fan/viewer debate trigger (just like 12K-25K visual/gaming winners). Still DROP cryptic plot/lore exposition or slow title cards.\n"
+    "3) Emotion / Comment Trigger: Makes viewers argue, rate, vote, hype, laugh, gasp, or comment 'so real' / 'cop or drop' / 'insane'.\n"
+    "4) Tight Micro-Arc & Taste Anchor: Cut at the exact payoff — 10-16s for punchlines/visual reveals/action/hot takes (never pad a 12s point to 35s), OR 20-45s ONLY if every 2-3s escalates (awkward exchange, stream chaos, stand-up bit, or full emotional arc). Never penalize visual/action/acting clips for having little dialogue.\n"
+    "CAMPAIGN RULES (HARD — NEVER violate in hook or selection; DROP any candidate that violates a banned rule like date cards or lore):\n{rules}\n\n"
     "Proven winners for taste calibration:\n{taste}\n\n"
     "500M-VIEW HOOK RULE (CRITICAL): Judge the ACTUAL video/spoken moment itself — NEVER drop a great visual or emotional moment just because the scout's draft hook was bland; REWRITE the hook instead! "
     "Every hook MUST be 100% SPECIFIC to what is happening in THIS exact clip (mention the actual hair color/style/action/quote/person — NEVER reuse a generic template like 'Would you let your barber do this?'). "
@@ -191,6 +192,27 @@ def used_moments_note(campaign):
     if not lines:
         return ""
     return " ALREADY USED (do NOT pick these moments/scenes again): " + " ; ".join(lines[-25:])
+
+
+def campaign_rules_note(campaign):
+    """Read banned items + extra_rules + length_s from <campaign>/card.json so scout & judge obey them."""
+    if not campaign:
+        return ""
+    card_path = Path(ROOT) / campaign / "card.json"
+    if not card_path.is_file():
+        return ""
+    try:
+        card = json.loads(card_path.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    parts = []
+    if card.get("banned"):
+        parts.append("BANNED: " + "; ".join(str(x) for x in card["banned"]))
+    if card.get("extra_rules"):
+        parts.append("RULES: " + "; ".join(str(x) for x in card["extra_rules"]))
+    if card.get("length_s"):
+        parts.append(f"LENGTH: {card['length_s'][0]}-{card['length_s'][1]}s")
+    return (" CAMPAIGN CARD: " + " | ".join(parts)) if parts else ""
 
 
 _WHISPER = {}
@@ -453,7 +475,7 @@ def enforce_tier(score):
     return "DROP"
 
 
-def judge_moments(candidates, taste, mode):
+def judge_moments(candidates, taste, mode, rules=""):
     """Separate ruthless Anti-Jail Judge pass using full Flash: ranks Tier S (>=8.5) vs Tier A (7.5-8.4) vs DROP."""
     if not candidates:
         return []
@@ -468,12 +490,14 @@ def judge_moments(candidates, taste, mode):
             "start_s": s_t,
             "end_s": e_t,
             "dur_s": dur_s,
+            "shape": c.get("shape", mode),
+            "visual_watched": bool(c.get("visual_watched") or c.get("visual_only")),
             "famous": c.get("famous", ""),
             "question": c.get("question", ""),
             "quote": c.get("real_words") or c.get("quote", ""),
             "why": c.get("why", ""),
         })
-    res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
+    res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", rules=rules or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
                json_mode=True, models=JUDGE_MODELS)
     bump_usage()
     # Unwrap dict responses like {"candidates": [...]} if model returned an object wrapper
@@ -551,7 +575,7 @@ def run_spoken(a, end, extra, taste, mode):
         t += max(60.0, chunk_s - 30.0)  # 30s overlap so boundary moments aren't split
         if t < end:
             time.sleep(2)
-    judged = judge_moments(candidates, taste, mode)
+    judged = judge_moments(candidates, taste, mode, rules=extra)
     requests += 1 if candidates else 0
     return judged, requests
 
@@ -620,16 +644,18 @@ def run_movie(a, end, extra, taste):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
-                    # Visual/hybrid reveals often get tagged as just 4-6s; pad to ~12s (backward if late, forward if at 0:00)
+                    # Visual/hybrid reveals often get tagged as just 4-6s; pad FORWARD first so 0.0s stays on the reveal (pull back only near chunk end)
                     if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
                         span = m["real_end_s"] - m["real_start_s"]
                         if 2.0 <= span < 10.0:
-                            new_start = round(max(sa, m["real_end_s"] - 12.0), 1)
-                            new_end = round(min(sa + dur_w, new_start + 12.0), 1) if (m["real_end_s"] - new_start) < 10.0 else m["real_end_s"]
+                            new_start = m["real_start_s"]
+                            new_end = round(min(sa + dur_w, new_start + 12.0), 1)
+                            if (new_end - new_start) < 10.0:
+                                new_start = round(max(sa, new_end - 12.0), 1)
                             m["real_start_s"], m["real_end_s"] = new_start, new_end
                     verified_picks.append(m)
             time.sleep(2)
-    judged = judge_moments(verified_picks, taste, "movie")
+    judged = judge_moments(verified_picks, taste, "movie", rules=extra)
     requests += 1 if verified_picks else 0
     return judged, requests
 
@@ -658,12 +684,14 @@ def watch_windows(video_path, windows, extra, mode="auto"):
                         m["real_start_s"] = round(sa + s0, 1)
                     if e0 is not None:
                         m["real_end_s"] = round(sa + e0, 1)
-                    # Visual/hybrid reveals often get tagged as just 4-6s; pad to ~12s (backward if late, forward if at 0:00)
+                    # Visual/hybrid reveals often get tagged as just 4-6s; pad FORWARD first so 0.0s stays on the reveal (pull back only near chunk end)
                     if m.get("real_start_s") is not None and m.get("real_end_s") is not None:
                         span = m["real_end_s"] - m["real_start_s"]
                         if 2.0 <= span < 10.0:
-                            new_start = round(max(sa, m["real_end_s"] - 12.0), 1)
-                            new_end = round(min(sa + dur_w, new_start + 12.0), 1) if (m["real_end_s"] - new_start) < 10.0 else m["real_end_s"]
+                            new_start = m["real_start_s"]
+                            new_end = round(min(sa + dur_w, new_start + 12.0), 1)
+                            if (new_end - new_start) < 10.0:
+                                new_start = round(max(sa, new_end - 12.0), 1)
                             m["real_start_s"], m["real_end_s"] = new_start, new_end
                 picks.extend(wres)
                 print(json.dumps({"watch_start": round(sa, 1), "requests_today": n, "found": len(wres)}, ensure_ascii=False), flush=True)
@@ -688,7 +716,7 @@ def run_universal(a, end, extra, taste):
             windows.append((t, min(180.0, end - t)))
             t += 180.0
         picks, requests = watch_windows(a.video, windows, extra, mode="auto")
-        judged = judge_moments(picks, taste, "auto")
+        judged = judge_moments(picks, taste, "auto", rules=extra)
         requests += 1 if picks else 0
         return judged, requests, {"strategy": "direct_multimodal_watch", "duration_s": round(total_len, 1)}
 
@@ -703,7 +731,7 @@ def run_universal(a, end, extra, taste):
             windows.append((t, min(180.0, end - t)))
             t += 180.0
         picks, requests = watch_windows(a.video, windows, extra, mode="auto")
-        judged = judge_moments(picks, taste, "auto")
+        judged = judge_moments(picks, taste, "auto", rules=extra)
         requests += 1 if picks else 0
         return judged, requests, {"strategy": "visual_multimodal_watch", "words_per_sec": wps}
 
@@ -754,7 +782,7 @@ def run_universal(a, end, extra, taste):
                         m.update(v[0])
             candidates = dedupe_candidates(watched + candidates)
 
-    judged = judge_moments(candidates, taste, "auto")
+    judged = judge_moments(candidates, taste, "auto", rules=extra)
     requests += 1 if candidates else 0
     return judged, requests, {"strategy": "hybrid_scout_then_watch", "words_per_sec": wps}
 
@@ -777,7 +805,7 @@ def main():
 
     mode = "visual" if a.visual and a.mode == "auto" else a.mode
     end = a.end or duration(a.video)
-    extra = a.ask + (used_moments_note(a.campaign) if a.campaign else "")
+    extra = a.ask + (campaign_rules_note(a.campaign) if a.campaign else "") + (used_moments_note(a.campaign) if a.campaign else "")
     taste = load_taste()
 
     if a.review:
@@ -805,7 +833,7 @@ def main():
             windows.append((t, min(chunk_s, end - t)))
             t += chunk_s
         picks, requests = watch_windows(a.video, windows, extra, mode="visual")
-        moments = judge_moments(picks, taste, "visual")
+        moments = judge_moments(picks, taste, "visual", rules=extra)
         requests += 1 if picks else 0
 
     tier_s = len([m for m in moments if m.get("tier") == "S"])

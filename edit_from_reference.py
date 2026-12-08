@@ -822,7 +822,11 @@ def export(cc, path, out, name):
 
 def pause_limit(plan, pause):
     """The pause length the build cuts: none on a song_only plan (the song plays whole, never cut inside)."""
-    return None if plan.get("song_only") else pause
+    if plan.get("song_only"):
+        return None
+    if "cut_pauses_over_s" in plan:
+        return plan["cut_pauses_over_s"]
+    return pause
 
 
 def linear_loudnorm(mp4, target=-14.0, tp=-1.0, seek=()):

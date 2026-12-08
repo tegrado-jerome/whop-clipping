@@ -715,9 +715,9 @@ def look_fix(st, adj):
     if now["y"] < LOOK_DARK:  # owner 11-30: keep the camera's own look; only a too-dark shot is lifted, never darkened
         bad.append(f"too dark: brightness {now['y']:.0f} (lift to {LOOK_DARK}+)")
         new["brightness"] = round((LOOK_DARK + 5 - st["y"] - LOOK_CHAIN["y"]) / BRIGHT_PER, 1)
-    if now["sat"] < min(5.5, t["sat"][0] * (1 - LOOK_TOL)):
+    if now["sat"] < min(5.5, t["sat"][0] * (1 - LOOK_TOL)) and st["sat"] >= 0.05:
         bad.append(f"grey: saturation {now['sat']:.1f} (min 5.5)")
-        new["saturation"] = round(min(60.0, (5.5 / (st["sat"] * LOOK_CHAIN["sat"]) - 1) * 100), 1)
+        new["saturation"] = round(min(60.0, (5.5 / max(0.05, st["sat"] * LOOK_CHAIN["sat"]) - 1) * 100), 1)
     want = t["yhigh"] - t["ylow"]
     if now["yhigh"] - now["ylow"] < want * 0.6:  # a washed-out shot only: slight contrast at most (owner 11-30)
         bad.append(f"flat range {now['ylow']:.0f}-{now['yhigh']:.0f} ({t['ylow']}-{t['yhigh']})")

@@ -12,3 +12,4 @@
 - Keep active speaker dead-center in every shot (frame-exact camera-cut transitions, zero 1–2 frame flashes, minimal subtle zooms) and cut right after the last spoken word.
 - Always upload on the right niche channel, with >= 2h interval from last post and max 3 uploads/day per channel.
 - Always use Conventional Commits with scope: `type(scope): description`.
+- Use Browser MCP (already signed in on `jeromeclipping01`/`02`/`03` Chrome) for Content Rewards rules, submissions, and uploads — never ask to sign in to `.browser-profile`.

@@ -165,6 +165,28 @@ def pending_uploads(root):
             for url in unsubmitted_live(folder)]
 
 
+def _live_checked_ts(card):
+    """Parse card['live_checked_at'] whether Unix float/int or ISO date string ('2026-12-08')."""
+    v = (card or {}).get("live_checked_at")
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str) and v.strip():
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+            try:
+                return time.mktime(time.strptime(v.strip()[:19], fmt))
+            except ValueError:
+                pass
+    return 0.0
+
+
+DATE_RE = re.compile(
+    r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|"
+    r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}\b|"
+    r"\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b|\b202[4-9]\b",
+    re.I,
+)
+
+
 def summary(card):
     s = card.get("style") or {}
     sfx = f", {s['sfx_per_20s'][0]}-{s['sfx_per_20s'][1]} sfx/20 s" if s.get("sfx_per_20s") else ""
@@ -182,8 +204,8 @@ def summary(card):
         *([f"  edit preset: " + ", ".join(f"{k}={v}" for k, v in (card.get("edit_preset") or {}).items() if v)]
           if any((card.get("edit_preset") or {}).values()) else []),
         f"  approved plan (copy its style): {card['approved_plan'] or 'none yet (clip 1 sets it)'}",
-        f"  live CR page checked: " + (time.strftime('%m-%d %H:%M', time.localtime(card['live_checked_at']))
-                                       if card.get("live_checked_at") else "NEVER"),
+        f"  live CR page checked: " + (time.strftime('%m-%d %H:%M', time.localtime(_live_checked_ts(card)))
+                                       if _live_checked_ts(card) else "NEVER"),
     ])
 
 
@@ -254,7 +276,7 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
                          + ", ".join(f"{name}: {url}" for name, url in pending))
     if not card.get("approved_by_owner") and not (qa or approved_job):
         notes.append("card.json not marked approved_by_owner (continuing — verify campaign posting rules once before upload)")
-    age = (time.time() - card.get("live_checked_at", 0)) / 3600
+    age = (time.time() - _live_checked_ts(card)) / 3600
     if age > LIVE_HOURS:
         notes.append(f"live Content Rewards rules not logged in the last {LIVE_HOURS} h (check once before uploading)")
     if card["platforms"] and dest not in card["platforms"]:
@@ -264,6 +286,25 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
     for t in card["title_must_have"]:
         if t.lower() not in title.lower():
             fails.append(f"title is missing {t}")
+    # Enforce FTC first-hashtag order when extra_rules specifies "<#Tag> must be the FIRST hashtag"
+    for r in card.get("extra_rules") or []:
+        m_first = re.search(r"(#[A-Za-z0-9_]+)\s+must be the first hashtag", r, re.I)
+        if m_first:
+            req_first = m_first.group(1)
+            for field, text in (("title", title), ("description", description or "")):
+                if field == "description" and description is None:
+                    continue
+                tags_in = re.findall(r"#[A-Za-z0-9_]+", text)
+                if tags_in and tags_in[0].lower() != req_first.lower():
+                    fails.append(f"{field} must put {req_first} as the FIRST hashtag (found {tags_in[0]} first)")
+    no_dates = any("date" in str(b).lower() for b in (card.get("banned") or []))
+    if no_dates:
+        for field, text in (("title", title), ("description", description or "")):
+            if field == "description" and description is None:
+                continue
+            m_dt = DATE_RE.search(text)
+            if m_dt:
+                fails.append(f"banned date {m_dt.group(0)!r} found in {field}")
     if description is None:
         notes.append("no --description given: the description was not checked")
     else:
@@ -306,6 +347,7 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
     else:
         notes.append("no edit .json next to the MP4: source/duplicate not checked (check CR submissions by hand)")
     # VPN = IP check, EVERY campaign (owner 2026-11-30): the card's country = go by itself; else phone ping, no upload
+    country = ""
     if not qa:
         vpn_on, country = ip_gate(campaign.name, "before opening upload or attaching a file", youtube=dest == "youtube")
         if not vpn_on:
@@ -319,6 +361,10 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
     if ocr:
         burned = None  # text already in the footage (a sign, the show's own caption) is not ours: read only when needed
         for t, txt, top, bottom, right in text_boxes(mp4):
+            if no_dates:
+                m_dt = DATE_RE.search(txt)
+                if m_dt:
+                    fails.append(f"banned date {m_dt.group(0)!r} on screen at {t:.1f}s ('{txt}')")
             where = [n for n, bad in (("top edge", top < SAFE["top"]), ("bottom 20%", bottom > SAFE["bottom"]),
                                       ("right edge", right > SAFE["right"])) if bad]
             if where and burned is None:

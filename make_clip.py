@@ -56,7 +56,7 @@ SFX = {"pop": "sfx/videoeditingsfx/ui/pop_sound.mp3", "snap": "sfx/videoeditings
        "hit": "sfx/videoeditingsfx/impacts/deep_hit_2.mp3", "soft": "sfx/videoeditingsfx/impacts/deep_hit_3.mp3",
        "thud": "sfx/videoeditingsfx/cinematic/cinematic_heavy_hit.mp3"}
 STILL = (".jpg", ".jpeg", ".png", ".webp")
-NOT_FAILS = ("CHECK BY EAR", "ACCEPT SMALLER FACE", "LENGTH")  # listed for a human, never a stop
+NOT_FAILS = ("CHECK BY EAR", "ACCEPT SMALLER FACE", "LENGTH CHECK")  # listed for a human, never a stop
 CARD = {"dur": 2.4, "size": 0.46, "gap": 0.015}
 QUOTED = r"'(.{8,}?)'(?=[\s;),.+]|$)"  # a quoted rule text (an inner apostrophe like Ghekiere's stays in)
 
@@ -438,20 +438,21 @@ def make_plan(campaign, card, script, cut, broll, draft, c, hook, title_override
         notes.append(f"0.0s hook auto-trim: skipped {plan['trim_start']}s of leading dead silence")
 
     if pacing == "visual":
-        # Pure visual / low-speech clip (barber, gaming, action): clean hook, no stray captions or podcast zooms
+        # Pure visual / low-speech clip (barber, gaming, action): clean hook, uncut visual/audio flow, no stray captions or podcast zooms
         plan["movie_mode"] = True
         plan["captions_off"] = True
         plan["events"], plan["sfx"] = [], []
         plan["no_auto_zoom"] = True
-        notes.append(f"adaptive pacing=visual ({wps} w/s): hook-only, no podcast zooms/SFX")
+        plan["cut_pauses_over_s"] = None
+        notes.append(f"adaptive pacing=visual ({wps} w/s): hook-only, uncut audio/visuals, no podcast zooms/SFX")
     elif pacing == "cinematic":
-        # Slow emotional / cinematic pacing (movies, dramatic scenes): keep acting beats (<=1.8s), 3-word captions below chin, no podcast zooms/SFX
+        # Slow emotional / cinematic / trailer pacing: keep dramatic & musical beats uncut (null = no pause slicing), 3-word captions below chin, no podcast zooms/SFX
         plan["movie_mode"] = True
         plan["events"], plan["sfx"] = [], []
         plan["no_auto_zoom"] = True
-        plan["cut_pauses_over_s"] = 2.0
+        plan["cut_pauses_over_s"] = None
         plan["caption_y"] = 0.14
-        notes.append(f"adaptive pacing=cinematic ({wps} w/s): 3-word captions below chin, 2.0s pause cap, no podcast zooms/SFX")
+        notes.append(f"adaptive pacing=cinematic ({wps} w/s): 3-word captions below chin, uncut trailer/scene audio, no podcast zooms/SFX")
     else:
         for w in picks + ([end_clause] if end_clause else []):  # 1 punch on a key word, 1 on the last clause (to the end)
             nxt = [x for x, _ in cuts if x > w["s"]]
@@ -888,7 +889,7 @@ def main():
     campaign = fm.find_campaign(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
     if campaign is None:
         return build_clip()
-    with tools_lock.exclusive(ROOT / ".cache" / "workflow" / campaign.name / "edit.lock"):
+    with tools_lock.exclusive(ROOT / ".cache" / "workflow" / campaign.name / "edit.lock", wait=True):
         tools_lock.held(campaign, "make_clip", build_clip)
 
 
@@ -1158,11 +1159,15 @@ def build_clip():
         if preset["require_broll"] and not any(e["type"] == "cutaway_video" for e in load_plan()["clips"][0]["events"]):
             groups["REQUIRED FOOTAGE"] = ["Campaign requires usable B-roll in the final cut."]
         advisory = set(NOT_FAILS) | accepted
-        if load_plan()["clips"][0].get("broll_optional"):
+        saved_plan = load_plan()
+        if not saved_plan.get("look", True):
+            advisory.add("LOOK CHECK")
+        if saved_plan["clips"][0].get("broll_optional"):
             advisory |= {"FRAMING CHECK", "LOOK CHECK"}
         advisory.discard("REQUIRED FOOTAGE")
         fails = {g: v for g, v in groups.items() if v and g not in advisory}
-        info = {g: v for g, v in groups.items() if v and g in advisory}
+        info = {g: v for g, v in groups.items() if v and g in advisory
+                and not (g == "LOOK CHECK" and not saved_plan.get("look", True))}
         ok = not fails  # only accepted groups left: build (their lines stay human items in the report)
         sheet = broll_sheet(load_plan()["clips"][0], out_dir / f"{name}_broll_sheet.png")
         return {"done": ok, "ok": ok, "fails": fails, "info": info, "log": log,
