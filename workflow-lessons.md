@@ -1111,5 +1111,6 @@ Repeated steps: context clip x9, brief x4, pre-build x85, build x26 (target: 1 e
 
 ## 2026-12-08 Frame.io 75GB raw download bottleneck -> 1080p HLS scan + 4K HLS clip cut
 - Bottleneck: Frame.io `Download Asset` serves ~1 GB/min raw 4K camera files (`AI subs.MP4` 54s = 1 GB = 30 min download). Also cinema-aspect (`2.4:1`) 1080p HLS is `1920x800` (1.62x vertical upscale).
-- Fix: Open asset in Frame.io via Browser MCP (`call_mcp_tool(browsermcp, browser)`), grab `sahls.frame.io/...` from `performance.getEntriesByType('resource')`: download `h264_1080_best` with `ffmpeg -c copy` for scanning (~30x faster), then cut approved clips directly from `h264_2160` 4K HLS (`ffmpeg -ss <t1> -to <t2> -i .../h264_2160/media-vid.m3u8`, ~20s per clip, 3840x1600 = zero upscale).
+- Fix: Open asset in Frame.io via Browser MCP (`call_mcp_tool(browsermcp, browser)`), grab `sahls.frame.io/...` from `performance.getEntriesByType('resource')`: use `python tools/frameio_hls.py "<base>" "<out.mp4>" --quality h264_1080_best` to scan all footage wide, then cut approved clips directly from `h264_2160` 4K (or `h264_1080_best`) HLS (`ffmpeg -ss <t1> -to <t2>`, ~20s per clip).
 
+- A partial MP4 can look finished by file size. Stage Frame.io downloads and publish the MP4 only after the audio/video mux exits successfully. Match each file to the share duration with ffprobe before scanning. Review the full footage pool and show zero picks if none has an instant hook and a standalone payoff.
