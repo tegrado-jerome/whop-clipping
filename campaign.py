@@ -400,13 +400,26 @@ TIER1 = {"US", "GB", "CA", "AU"}
 
 
 def ip_country():
-    """This PC's public IP country (2 letters), or '' when the lookup fails: shows if the VPN is really on."""
+    """This PC's public IP country (2 letters), or '' when all lookups fail: shows if the VPN is really on."""
+    import urllib.request
+    for url in ("https://ipinfo.io/country", "https://ifconfig.co/country-iso", "https://ip2c.org/s"):
+        try:
+            with urllib.request.urlopen(url, timeout=5) as r:
+                raw = r.read().decode("utf-8", "replace").strip().upper()
+            if url.endswith("/s") and ";" in raw:
+                parts = raw.split(";")
+                raw = parts[1] if len(parts) > 1 else ""
+            if re.fullmatch(r"[A-Z]{2}", raw):
+                return raw
+        except Exception:
+            pass
     try:
-        out = subprocess.run(["curl", "-s", "-m", "6", "https://ipinfo.io/country"], capture_output=True, text=True).stdout
+        out = subprocess.run(["curl", "-s", "-m", "6", "https://ipinfo.io/country"], capture_output=True, text=True).stdout.strip().upper()
+        if re.fullmatch(r"[A-Z]{2}", out):
+            return out
     except OSError:
-        return ""
-    out = out.strip().upper()
-    return out if re.fullmatch(r"[A-Z]{2}", out) else ""
+        pass
+    return ""
 
 
 def vpn_countries(card):
