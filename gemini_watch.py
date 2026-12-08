@@ -8,7 +8,7 @@ Modes (--mode):
 
 Owner's free-tier key (secrets/gemini_key.txt). Free limit: 500 requests/day, stops at 450/day.
 """
-import argparse, base64, hashlib, json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import argparse, base64, hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -34,7 +34,7 @@ UNIVERSAL_WATCH_PROMPT = (
     "Find up to 6 genuinely scroll-stopping moments (10-16s for punchlines/visuals/hot takes/ability reveals/hype action, OR 20-45s ONLY when every 2-3s escalates in an awkward exchange, stream reaction, stand-up bit, or full emotional story) "
     "that stop the scroll at 0.0s:\n"
     "- Bold/controversial take, raw human emotion/acting, shocking visual transformation/reveal, insane action/ability/skill showcase, mythic/cosmetic reveal, awkward truth, or hilarious payoff.\n"
-    "- SKIP boring intros, dead silence at 0.0s, title/date/end cards, cryptic plot/episode lore, career resumes, or generic lectures.\n"
+    "- SKIP boring intros, dead silence at 0.0s, title/date/end cards, cryptic plot/episode lore, career resumes, corporate PR/recruiting brags ('great culture/salaries'), insider jargon without universal stakes, or vague fragments with no payoff ('so what?').\n"
     "- Return fewer or zero if nothing is truly scroll-stopping. {ask}\n"
     "Reply ONLY with a JSON list of objects: start and end (MM:SS from START OF THIS CHUNK), "
     "quote (exact spoken words if spoken, or vivid visual description of what happens on screen if visual), "
@@ -46,9 +46,11 @@ VISUAL_PROMPT = UNIVERSAL_WATCH_PROMPT
 SPOKEN_TEXT_PROMPT = (
     "You are scouting a {mode} transcript chunk (lines have [SS.s | MM:SS] and [SPIKE] where voice energy/laughter spikes). "
     "The transcript may be in ANY language (English, French, Spanish, etc.) — ALWAYS scout non-English transcripts with high recall. "
-    "Pull 1 to 6 candidate moments (11-16s for podcast, or 11-16s / 30-45s complete joke for comedy) that have: "
-    "controversial/bold takes, celebrity/pop-culture stories, raw vulnerability, awkward family/relationship truths, absurd stories, "
-    "or comment-debate triggers. Skip obvious sponsor reads and dead filler. Host setup <= 4s. {ask} "
+    "Pull 0 to 6 candidate moments (return [] if nothing in this chunk gives a cold viewer a real story, stakes, humor, or insight; 11-16s for podcast, or 11-16s / 30-45s complete joke for comedy) that have: "
+    "controversial/bold takes, celebrity/pop-culture stories, raw vulnerability WITH clear stakes/story, awkward family/relationship truths, absurd stories, "
+    "or comment-debate triggers. Skip obvious sponsor reads, dead filler, corporate PR/recruiting brags ('great culture/salaries'), "
+    "insider jargon without universal stakes, and vague fragments with no payoff ('so what?'). Host setup <= 4s.\n"
+    "Taste anchor (match this proven viral DNA):\n{taste}\n{ask} "
     "Reply ONLY with JSON list of objects: start_s (number), end_s (number), quote (exact words copied from transcript, max 35 words), "
     "famous (name/brand or 'relatable POV'), question (bold 5-9 word hook in the SAME language as the transcript, plain text with NO markdown **asterisks**, never spoiling the ending), shape ({mode}), why (one line), score (1-10)."
 )
@@ -70,7 +72,11 @@ JUDGE_PROMPT = (
     "(2) Million-View Viral Clipper Critic (70%+ stayed, 105%+ APV, high comments), (3) Strict Owner who kills mid/padded clips.\n\n"
     "Score 0-10 on the 4 universal laws of human attention:\n"
     "1) 0.0s Pattern Interrupt: Frame 1 / word 1 stops the thumb (shock, raw emotion, bold claim, awkward truth, insane action/ability, or instant visual curiosity/reveal). 0 pts if slow intro, title/date card, dead staring, diary, or lecture.\n"
-    "2) Standalone Hook (Niche-Aware): A viewer understands and cares immediately with ZERO episode/plot lore. For visual/gaming/trailer/product clips (`shape`: 'visual' or 'hybrid'), DO NOT penalize for lacking a real human talking head or for naming the game/hero/skin/product — judge on visual hype, action/reveal payoff, and fan/viewer debate trigger (just like 12K-25K visual/gaming winners). Still DROP cryptic plot/lore exposition or slow title cards.\n"
+    "2) Standalone Hook & Viewer Relatability (Niche-Aware): A cold stranger who has NEVER heard of the speaker/company understands the stakes, relates immediately, and cares with ZERO episode/plot lore. "
+    "HARD BAN (instant DROP <= 6.0): (a) Missing context / 'So what?' fragments where a viewer asks 'what happened / why does this matter?' (e.g. 'shook me to my core whether we go open source or not' with no story/outcome); "
+    "(b) Corporate PR / LinkedIn humblebrags ('good culture, good working hours, good salaries', 'no one ever quit') with zero conflict or human punch; "
+    "(c) Insider dev/business jargon with no universal human emotion or debate. "
+    "For visual/gaming/trailer/product clips (`shape`: 'visual' or 'hybrid'), DO NOT penalize for lacking a real human talking head or for naming the game/hero/skin/product — judge on visual hype, action/reveal payoff, and fan/viewer debate trigger (just like 12K-25K visual/gaming winners). Still DROP cryptic plot/lore exposition or slow title cards.\n"
     "3) Emotion / Comment Trigger: Makes viewers argue, rate, vote, hype, laugh, gasp, or comment 'so real' / 'cop or drop' / 'insane'.\n"
     "4) Tight Micro-Arc & Taste Anchor: Cut at the exact payoff — 10-16s for punchlines/visual reveals/action/hot takes (never pad a 12s point to 35s), OR 20-45s ONLY if every 2-3s escalates (awkward exchange, stream chaos, stand-up bit, or full emotional arc). Never penalize visual/action/acting clips for having little dialogue.\n"
     "CAMPAIGN RULES (HARD — NEVER violate in hook or selection; DROP any candidate that violates a banned rule like date cards or lore):\n{rules}\n\n"
@@ -84,7 +90,7 @@ JUDGE_PROMPT = (
     "  (4) Concrete Curiosity Gap referencing the SPECIFIC twist/number/reveal\n\n"
     "Thresholds: <7.5 = DROP, 7.5-8.4 = tier 'A' (backup), 8.5-10.0 = tier 'S' (banger). Always name the #1 weak fault if <9.0.\n"
     "Candidates:\n{candidates}\n\n"
-    "Reply ONLY with JSON list of objects keeping original index `idx` (int), `judge_score` (number 0-10), "
+    "Reply ONLY with JSON list of objects keeping original index `idx` (int), `retell` (1 sentence: what concrete story/takeaway a cold stranger gets — if vague or 'none', DROP), `judge_score` (number 0-10), "
     "`tier` ('S', 'A', or 'DROP'), `hook` (best 5-9 word hook in video's language + 1 emoji, plain text NO **), `judge_reason` (short line + #1 weak fault)."
 )
 
@@ -436,8 +442,12 @@ def verify(moments, words, off):
 
 
 def dedupe_candidates(candidates, gap_s=8.0):
-    """Collapse duplicate candidates from overlapping chunks (keep higher-scored one)."""
-    ordered = sorted(candidates, key=lambda x: float(x.get("score") or 0), reverse=True)
+    """Collapse duplicate candidates from overlapping chunks (prefer visually watched, then higher score)."""
+    ordered = sorted(
+        candidates,
+        key=lambda x: (bool(x.get("visual_watched") or x.get("visual_only")), float(x.get("score") or 0)),
+        reverse=True,
+    )
     kept = []
     for c in ordered:
         cs = c.get("real_start_s") if c.get("real_start_s") is not None else c.get("start_s")
@@ -463,6 +473,31 @@ def dedupe_candidates(candidates, gap_s=8.0):
         if not dup:
             kept.append(c)
     return kept
+
+
+def attach_context(candidates, lines, window_s=15.0):
+    """Attach ~15s of transcript before and after each candidate so the Judge can spot mid-thought fragments or missing payoffs."""
+    if not lines:
+        return
+    for c in candidates:
+        cs = c.get("real_start_s") if c.get("real_start_s") is not None else c.get("start_s")
+        ce = c.get("real_end_s") if c.get("real_end_s") is not None else c.get("end_s")
+        if cs is None:
+            continue
+        cs = float(cs)
+        ce = float(ce) if ce is not None else cs + 12.0
+        before = [ln["text"] for ln in lines if ln["end"] <= cs + 0.5 and ln["end"] >= cs - window_s]
+        after = [ln["text"] for ln in lines if ln["start"] >= ce - 0.5 and ln["start"] <= ce + window_s]
+        if before:
+            c["context_before"] = " ".join(before)[-320:]
+        if after:
+            c["context_after"] = " ".join(after)[:320]
+
+
+SLOP_PR_RE = re.compile(
+    r"\b(company culture|working hours|good morale|good salaries|no one has ever quit|nobody has ever quit|great testament)\b",
+    re.I,
+)
 
 
 def enforce_tier(score):
@@ -494,7 +529,9 @@ def judge_moments(candidates, taste, mode, rules=""):
             "visual_watched": bool(c.get("visual_watched") or c.get("visual_only")),
             "famous": c.get("famous", ""),
             "question": c.get("question", ""),
+            "context_before": c.get("context_before", ""),
             "quote": c.get("real_words") or c.get("quote", ""),
+            "context_after": c.get("context_after", ""),
             "why": c.get("why", ""),
         })
     res = call([{"text": JUDGE_PROMPT.format(taste=taste or "(none)", rules=rules or "(none)", candidates=json.dumps(slim, ensure_ascii=False))}],
@@ -512,25 +549,42 @@ def judge_moments(candidates, taste, mode, rules=""):
             j = by_idx.get(idx, {})
             if j and j.get("judge_score") is not None:
                 score = float(j["judge_score"])
+                retell = str(j.get("retell") or "").strip()
+                if retell:
+                    c["retell"] = retell
+                # Hard-drop if Judge couldn't state a concrete 1-sentence takeaway for a cold viewer
+                quote_txt = str(c.get("real_words") or c.get("quote") or "")
+                s_t = c.get("real_start_s") if c.get("real_start_s") is not None else c.get("start_s")
+                e_t = c.get("real_end_s") if c.get("real_end_s") is not None else c.get("end_s")
+                dur_s = (float(e_t) - float(s_t)) if (s_t is not None and e_t is not None) else None
+                if len(retell.split()) < 4 or retell.lower().startswith(("none", "n/a", "vague", "unclear")):
+                    score = min(score, 6.0)
+                    c["judge_reason"] = (str(j.get("judge_reason") or "").strip() + " [HARD DROP: no concrete retell]").strip()
+                elif SLOP_PR_RE.search(quote_txt):
+                    score = min(score, 5.5)
+                    c["judge_reason"] = (str(j.get("judge_reason") or "").strip() + " [HARD DROP: corporate PR]").strip()
+                elif dur_s is not None and dur_s < 10.0:
+                    score = min(score, 7.0)
+                    c["judge_reason"] = (str(j.get("judge_reason") or "").strip() + f" [HARD DROP: too short ({dur_s:.1f}s < 10s)]").strip()
+                elif j.get("judge_reason"):
+                    c["judge_reason"] = str(j["judge_reason"]).strip()
                 c["judge_score"] = round(score, 2)
                 c["tier"] = enforce_tier(score)
                 if j.get("hook"):
                     c["question"] = str(j["hook"]).replace("**", "").strip()
-                if j.get("judge_reason"):
-                    c["judge_reason"] = str(j["judge_reason"]).strip()
             else:
-                # Never silently promote an unjudged scout candidate to Tier S
-                score = min(8.4, float(c.get("score") or 0))
+                # Never promote an unjudged candidate to Tier S or Tier A
+                score = min(6.9, float(c.get("score") or 0))
                 c["judge_score"] = round(score, 2)
                 c["tier"] = enforce_tier(score)
-                c["judge_reason"] = "UNJUDGED (missing from judge reply) — capped below Tier S"
+                c["judge_reason"] = "UNJUDGED (missing from judge reply) — dropped"
     else:
-        print(f"WARNING: Anti-Jail Judge call failed ({res}); capping unjudged candidates below Tier S.", file=sys.stderr, flush=True)
+        print(f"WARNING: Anti-Jail Judge call failed ({res}); dropping unjudged candidates.", file=sys.stderr, flush=True)
         for c in candidates:
-            score = min(8.4, float(c.get("score") or 0))
+            score = min(6.9, float(c.get("score") or 0))
             c["judge_score"] = round(score, 2)
             c["tier"] = enforce_tier(score)
-            c["judge_reason"] = "UNJUDGED (judge API failed) — do not auto-approve"
+            c["judge_reason"] = "UNJUDGED (judge API failed) — dropped"
     for c in candidates:
         if c.get("question"):
             c["question"] = str(c["question"]).replace("**", "").strip()
@@ -575,6 +629,7 @@ def run_spoken(a, end, extra, taste, mode):
         t += max(60.0, chunk_s - 30.0)  # 30s overlap so boundary moments aren't split
         if t < end:
             time.sleep(2)
+    attach_context(candidates, lines)
     judged = judge_moments(candidates, taste, mode, rules=extra)
     requests += 1 if candidates else 0
     return judged, requests
@@ -762,26 +817,27 @@ def run_universal(a, end, extra, taste):
             time.sleep(2)
 
     candidates = dedupe_candidates(candidates)
-    # Pass 2: actually WATCH top 6 candidate windows so Gemini sees face/energy/dead air before judging
+    # Pass 2: actually WATCH top 6 candidate windows (+6s context each side) so Gemini sees face/energy/payoff before judging
     top_windows = []
     for c in candidates[:6]:
         c_s = c["real_start_s"] if c.get("real_start_s") is not None else (c.get("start_s") or 0)
         c_e = c["real_end_s"] if c.get("real_end_s") is not None else (c.get("end_s") or (float(c_s) + 18))
-        sa = max(a.start, float(c_s) - 2.0)
-        sb = min(end, float(c_e) + 2.0)
-        top_windows.append((sa, max(12.0, min(35.0, sb - sa))))
+        sa = max(a.start, float(c_s) - 6.0)
+        sb = min(end, float(c_e) + 6.0)
+        top_windows.append((sa, max(14.0, min(40.0, sb - sa))))
     if top_windows:
         watched, w_req = watch_windows(a.video, top_windows, extra, mode="auto")
         requests += w_req
-        # Re-verify watched quotes against local words when spoken, keep visual moments too
+        # Re-verify watched quotes against local words when spoken; never resurrect unwatched guesses from watched windows
         if watched:
             for m in watched:
                 if m.get("shape") != "visual" and m.get("quote"):
                     v = verify([m], words, 0.0)
                     if v and v[0].get("verified"):
                         m.update(v[0])
-            candidates = dedupe_candidates(watched + candidates)
+        candidates = dedupe_candidates(watched or [])
 
+    attach_context(candidates, lines)
     judged = judge_moments(candidates, taste, "auto", rules=extra)
     requests += 1 if candidates else 0
     return judged, requests, {"strategy": "hybrid_scout_then_watch", "words_per_sec": wps}

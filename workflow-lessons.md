@@ -1109,3 +1109,7 @@ Repeated steps: context clip x9, brief x4, pre-build x85, build x26 (target: 1 e
 - What worked (keep): hand-cut b-roll, 11 s clips, song picked per clip (runway), title checked against the transcript
 - Top problem -> fix: helper copied default song; pick song by clip mood and say it before upload (rule added); save plans as UTF-8
 
+## 2026-12-08 Frame.io 75GB raw download bottleneck -> 1080p HLS scan + 4K HLS clip cut
+- Bottleneck: Frame.io `Download Asset` serves ~1 GB/min raw 4K camera files (`AI subs.MP4` 54s = 1 GB = 30 min download). Also cinema-aspect (`2.4:1`) 1080p HLS is `1920x800` (1.62x vertical upscale).
+- Fix: Open asset in Frame.io via Browser MCP (`call_mcp_tool(browsermcp, browser)`), grab `sahls.frame.io/...` from `performance.getEntriesByType('resource')`: download `h264_1080_best` with `ffmpeg -c copy` for scanning (~30x faster), then cut approved clips directly from `h264_2160` 4K HLS (`ffmpeg -ss <t1> -to <t2> -i .../h264_2160/media-vid.m3u8`, ~20s per clip, 3840x1600 = zero upscale).
+

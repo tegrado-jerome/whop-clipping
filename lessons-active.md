@@ -7,10 +7,9 @@
 - On YouTube Shorts, campaign "caption" = **Title** (ONLY required `@tags` + `#hashtags`) — click each `@handle` in `ytcp-channel-picker-list-item` and verify clickable `<a class="mention-chip">` live.
 - Never duplicate-upload or leave raw-filename drafts live on YouTube Studio — check the channel's Shorts list before retrying.
 - For Instagram Browser MCP uploads, re-wrap `input[type="file"].files[0]` as `video/mp4` via `DataTransfer`.
-- Keep replies short and plain English; never make the owner type commands.
+- Keep replies short and plain English; never make the owner type commands. Always use Conventional Commits (`type(scope): description`).
 - Cut out thinking pauses, stutters, and dead air, while letting every spoken word finish cleanly (every spoken word + slang accurately captioned).
 - Keep active speaker dead-center in every shot (frame-exact camera-cut transitions, zero 1–2 frame flashes, minimal subtle zooms) and cut right after the last spoken word.
-- Always upload on the right niche channel, with >= 2h interval from last post and max 3 uploads/day per channel.
-- Always use Conventional Commits with scope: `type(scope): description`.
-- Use Browser MCP (already signed in on `jeromeclipping01`/`02`/`03` Chrome) for Content Rewards rules, submissions, and uploads — never ask to sign in to `.browser-profile`.
-- Act autonomously on obvious routine actions (submitting unsubmitted live clips, picking the right niche/Tier-1 channel, building & uploading next banger) without asking — only stop for genuine blockers or ambiguity.
+- Always upload on the right niche channel, check the channel's last post time before uploading, max 3 vids/day per channel, >= 2h interval, never upload multiple at once, and never re-upload the same vid.
+- Use `call_mcp_tool(browsermcp, browser)` (signed in on `jeromeclipping01`/`02`/`03` Chrome) for CR rules, Frame.io, uploads, and submissions — close browser tabs after using them, and never use `.browser-profile` to check CR or ask to sign in.
+- NEVER upload or submit any clip without owner confirmation of the clip + channel, and kill vague/no-point fragments (every clip must have a real story, sharp insight, or clear payoff).

@@ -275,7 +275,7 @@ def check(campaign, mp4, title, description, dest, vpn_on=None, ocr=True,
             fails.append("Submit and verify outstanding uploads immediately: "
                          + ", ".join(f"{name}: {url}" for name, url in pending))
     if not card.get("approved_by_owner") and not (qa or approved_job):
-        notes.append("card.json not marked approved_by_owner (continuing — verify campaign posting rules once before upload)")
+        fails.append("card.json not marked approved_by_owner (get owner approval on card/clip first)")
     age = (time.time() - _live_checked_ts(card)) / 3600
     if age > LIVE_HOURS:
         notes.append(f"live Content Rewards rules not logged in the last {LIVE_HOURS} h (check once before uploading)")
