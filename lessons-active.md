@@ -13,3 +13,4 @@
 - Always upload on the right niche channel, with >= 2h interval from last post and max 3 uploads/day per channel.
 - Always use Conventional Commits with scope: `type(scope): description`.
 - Use Browser MCP (already signed in on `jeromeclipping01`/`02`/`03` Chrome) for Content Rewards rules, submissions, and uploads — never ask to sign in to `.browser-profile`.
+- Act autonomously on obvious routine actions (submitting unsubmitted live clips, picking the right niche/Tier-1 channel, building & uploading next banger) without asking — only stop for genuine blockers or ambiguity.
